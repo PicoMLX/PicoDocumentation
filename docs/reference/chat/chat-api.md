@@ -9,7 +9,8 @@ Send chat requests through either the OpenAI-compatible or Ollama-compatible sur
 ## Endpoints
 - `POST /v1/chat/completions`
 - `POST /api/chat`
-- `POST /api/generate`
+
+To send a single prompt in Ollama's generate format, use the [Generate API](./generate-api.md).
 
 ## Request fields
 
@@ -99,7 +100,7 @@ When a model thinks before answering, Pico AI Server keeps that thinking in a se
 
 `reasoning_content` is the field name used by llama.cpp's server and DeepSeek, and the field Pico's bundled Web Chat reads.
 
-**Ollama-compatible (`/api/chat` and `/api/generate`).** Thinking is returned in `message.thinking`:
+**Ollama-compatible (`/api/chat`).** Thinking is returned in `message.thinking` (`/api/generate` uses a top-level `thinking` field; see the [Generate API](./generate-api.md)):
 
 - Streaming: thinking arrives in `message.thinking` with an empty `content`, then the answer streams in `message.content`.
 - Non-streaming: `message.thinking` holds the thinking, and is `""` when the model did not think.
@@ -210,9 +211,16 @@ Ollama-compatible errors use the simpler form:
 {"error":"message"}
 ```
 
+## Server shutdown
+
+When the server stops or restarts — from the menu extra's **Stop** button, from **Quit**, from a settings change that restarts it, or when the process receives `SIGTERM` or `SIGINT` (for example, a build launched from a terminal) — it stops accepting new requests and drains the ones already in flight.
+
+In-flight requests, including active streaming completions, are given up to 10 seconds to finish before the server shuts down. A clean stop within that window lets a streaming response complete normally; any request still running after 10 seconds is terminated as the server closes.
+
 ## Edge cases
 - If `model` is omitted, the current build falls back to the configured default model.
 - If `stream` is omitted, the request is handled as non-streaming.
 - Multiple system messages are merged before generation.
+- A request with no system message receives the server's [default system prompt](../../user-guide/getting-started/default-system-prompt.md), if the admin set one. A `system` role message replaces that default; an empty `system` message means no instructions.
 - The request model accepts `format`, but the current build does not give it a stable, documented effect.
 - There is no public `/v1/chat` route. Use `/v1/chat/completions`.
