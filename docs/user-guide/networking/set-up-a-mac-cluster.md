@@ -11,7 +11,7 @@ Before you start:
 
 - Two Macs, each running Pico AI Server. A cluster works best with two Macs that have the same chip and memory.
 - A Thunderbolt cable between the two Macs. Thunderbolt 5 on both Macs unlocks the fastest link (RDMA); without it, a cluster still works, but transfers may be slower.
-- On each Mac, the server running with `Allow local network connections` and `Enable Bonjour broadcasting` on, so the two Macs can find each other. Pico's setup checklist flags any of these that's off and gives you a button to fix it.
+- On each Mac, the server running with `Allow local network connections` and `Discoverable on the local network` on, so the two Macs can find each other. Pico's setup checklist flags any of these that's off and gives you a button to fix it.
 
 ## Open the cluster setup
 
@@ -30,7 +30,8 @@ Pico walks you through the setup as a short checklist, one step at a time.
 3. **Choose the other Mac.** If more than one Mac is nearby, pick it from the `Choose a Mac` menu.
 4. On the `Choose the host` step, decide which Mac runs the models. `Host on this Mac` is on by default — leave it on to host here, or turn it off to make the other Mac the host. Then click `Request pairing`.
 5. **Confirm on the other Mac.** That Mac shows a prompt — `"<name>" is asking this Mac to host`, or `"<name>" wants to add this Mac to its cluster` — with an `Accept and host` or `Join` button. Click it to confirm. (If the Macs pair over a network instead of a direct cable, the other Mac shows a six-digit code to type on this Mac.)
-6. When pairing finishes, the step reads `Connected`. On the host, click `Choose a model` to pick the model both Macs run; on the member, click `Done`.
+6. When pairing finishes, the step reads `Connected`. Click `Done`. (In first-run setup, the host shows `Choose a model` instead, which takes you to the setup wizard's model step.)
+7. **Choose the model.** On the host, the cluster shows `No model selected`: click `Choose Model…` to open `Inference` settings, then pick the `Default model`. The cluster runs that model on both Macs. The member shows `Choose a model on "<host>" to run it on both Macs.`
 
 ## Verify it worked
 
@@ -62,20 +63,20 @@ The setup checklist's `Set Up RDMA` steps walk you through whatever is missing a
 
 ## End the cluster
 
-Click `Unpair…` — from `Settings` → `Server` → `Configure…`, or from Pico's menu bar item — then confirm `Unpair Macs`. Clustering turns off on both Macs; if the other Mac is offline, it unpairs once the two Macs can reach each other again. Unpairing restores each Mac's own models, accounts, and API keys.
+Click `Unpair…` — from `Settings` → `Server` → `Mac Cluster` → `Configure…`, or from Pico's menu bar item — then confirm `Unpair Macs`. Clustering turns off on both Macs; if the other Mac is offline, it unpairs once the two Macs can reach each other again. Unpairing restores each Mac's own models, accounts, and API keys.
 
 ## Troubleshooting
 
 - **Symptom:** The other Mac doesn't appear in the checklist.
   **Cause:** Pico isn't open there with clustering on, or a Mac can't be discovered.
-  **Fix:** Open Pico on the other Mac and turn on `Enable Clustering`, and make sure both Macs have the server running with `Allow local network connections` and `Enable Bonjour broadcasting` on. The checklist names whichever is missing, with a button to fix it.
+  **Fix:** Open Pico on the other Mac and turn on `Enable Clustering`, and make sure both Macs have the server running with `Allow local network connections` and `Discoverable on the local network` on. The checklist names whichever is missing, with a button to fix it.
 - **Symptom:** The step reads `Update Pico Server on both Macs`.
   **Cause:** The two Macs run incompatible versions of Pico.
   **Fix:** Update both Macs to the same version, then try again.
 - **Symptom:** The step reads `"<name>" is in another cluster`.
   **Cause:** That Mac is already paired.
   **Fix:** Unpair it there first, or pair with a different Mac.
-- **Symptom:** `Couldn't reach "<name>". Is Pico open on that Mac?`
+- **Symptom:** The step reads `Try connecting to "<name>" again`.
   **Cause:** Pico couldn't connect to the other Mac.
   **Fix:** Make sure Pico is open on that Mac, then click `Try Again`.
 - **Symptom:** The pair runs without RDMA even over a Thunderbolt 5 cable.
