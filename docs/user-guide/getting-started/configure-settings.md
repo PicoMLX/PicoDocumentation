@@ -22,8 +22,8 @@ Before you start, open the native Pico AI Server app and keep a terminal ready s
    - `Port`
    - `Allow Cross-Origin Resource Sharing (CORS)`
    - `Enable Bonjour broadcasting`
-6. Click `Apply Changes` after network or port changes.
-   The app saves the configuration and restarts the server.
+6. Click `Apply and Restart Server` (`Apply and Start Server` when the server is stopped) after network or port changes.
+   The app saves the configuration and restarts the server. While that restart is in flight, the button is disabled until the server finishes coming back up.
 
 ## Verify it worked
 
@@ -33,7 +33,7 @@ Run:
 curl http://127.0.0.1:11434/v1/models
 ```
 
-If you changed the port, use the new port instead. You should still get JSON back after `Apply Changes`.
+If you changed the port, use the new port instead. You should still get JSON back after you apply the change.
 
 If you plan to test from another device on the same LAN, get the address to use:
 

@@ -12,9 +12,12 @@ const sidebars: SidebarsConfig = {
       label: 'Getting Started',
       items: [
         'user-guide/getting-started/install-and-run-pico-ai-server',
-        'user-guide/getting-started/download-models',
         'user-guide/getting-started/configure-settings',
+        'user-guide/getting-started/download-and-manage-models',
+        'user-guide/getting-started/download-models-during-setup',
+        'user-guide/getting-started/default-system-prompt',
         'user-guide/getting-started/connect-a-client',
+        'user-guide/getting-started/use-the-menu-bar-menu',
       ],
     },
     {
@@ -31,6 +34,7 @@ const sidebars: SidebarsConfig = {
       label: 'WebUI',
       items: [
         'user-guide/webui/use-the-webui',
+        'user-guide/webui/preview-rich-content',
         'user-guide/webui/open-web-chat-and-launch-client-apps',
       ],
     },
@@ -41,11 +45,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Monitoring',
+      items: ['user-guide/monitoring/monitor-inference-activity'],
+    },
+    {
+      type: 'category',
       label: 'Reference',
       items: [
         'reference/endpoint-summary',
         'reference/models/models-api',
         'reference/chat/chat-api',
+        'reference/chat/generate-api',
         'reference/openresponses-api',
         'reference/embeddings/embeddings-api',
       ],
