@@ -25,7 +25,7 @@ Open `http://127.0.0.1:11434/` to reach it. At least one model should be availab
    Text files and PDFs are accepted. Images need a vision-capable model. Audio needs an audio-capable model.
    When a reply contains a chart, diagram, HTML snippet, or interactive card, the WebUI can render it inline. See [Preview Rich Content in Chat](./preview-rich-content.md).
 7. Open the settings dialog when you want local chat behavior changes.
-   The current sections are `General`, `Display`, `Sampling`, `Penalties`, `Import/Export`, `MCP`, and `Developer`.
+   The current sections are `General`, `Personalization` (where `Custom instructions` lives), `Connections`, `Data`, and `Advanced`.
 
 When you leave `Custom instructions` unset, a new chat copies the server's [default system prompt](../getting-started/default-system-prompt.md) in as its first system message, and the `Custom instructions` field shows that default as its placeholder. Turn on `Start new chats without instructions` to start new chats blank instead. A later change to the server default reaches new chats only.
 
