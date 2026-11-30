@@ -10,7 +10,7 @@ You need a version of Pico AI Server whose settings include the **Accounts** tab
 
 ## Require people to sign in
 
-By default Pico does not ask for credentials. Turn on **Require Sign-In** to change that.
+The setup wizard turns on **Require Sign-In** when you create your account; it stays off only if you chose **Continue without accounts…**. With it off, Pico does not ask for credentials.
 
 1. Open **Settings** in Pico AI Server.
 2. Select the **Accounts** tab.
@@ -21,11 +21,11 @@ The toggle's footnote tells you which rule is in force:
 - **On** — "People sign in with the link in their invitation. Apps connect with that person's API key."
 - **Off** — "Anyone who can connect to this Mac can use Pico without an API key."
 
-With sign-in on, an app authenticates as a person by sending that person's API key. A request that arrives with no key, or a key you have not issued, is not treated as a signed-in caller. Buttons elsewhere in the app that used to read "Access Settings…" now read "Accounts Settings…" and bring you to this same tab.
+With sign-in on, an app authenticates as a person by sending that person's API key. A request that arrives with no key, or a key you have not issued, is refused with `401 Unauthorized`. Buttons elsewhere in the app that used to read "Access Settings…" now read "Accounts Settings…" and bring you to this same tab.
 
 ### Pico asks before it opens the door
 
-Turning **Require Sign-In** back off is the moment that exposes your machine, so Pico confirms it — but only when the exposure is real. When local network connections are on *and* at least one tool is enabled, you'll see:
+Turning **Require Sign-In** back off is the moment that exposes your machine, so Pico confirms it — but only when the exposure is real. When local network connections are on *and* at least one tool or MCP server is enabled, you'll see:
 
 > **Turn Off Sign-In?** Anyone on your local network will be able to use Pico and its enabled tools without an API key.
 
@@ -35,7 +35,7 @@ Choose **Turn Off** to proceed or **Cancel** to keep sign-in on. If local networ
 
 Signing people in also gives you two roles to assign tools to: **admin** and **non-admin**. Each role has its own tool policy, and until you choose a restriction, both roles keep full access to every enabled tool.
 
-In the **Accounts** settings, set each role's policy to one of:
+In the **Tools** tab's **Role permissions** section, set the **Admins** and **Non-admins** policies to one of:
 
 - **All enabled tools** — the role can call any tool you've turned on in the **Tools** tab. This is the starting point for both roles.
 - **Read-only tools** — the role can call only tools that read; tools that write files, send non-GET web requests, drive the browser, or change Calendar, Reminders, or Contacts are withheld.
@@ -57,7 +57,7 @@ The effect is the same whether the request comes over the chat API or through `/
 In the **Accounts** tab:
 
 1. Turn on **Require Sign-In**, enable at least one tool in the **Tools** tab, and make sure local network connections are on. Turn **Require Sign-In** off again — the **Turn Off Sign-In?** confirmation appears.
-2. With sign-in on, set the **non-admin** policy to **Read-only tools**. A non-admin's requests no longer list a write-capable tool such as a file writer.
+2. With sign-in on, open the **Tools** tab and set **Non-admins** to **Read-only tools**. A non-admin's requests no longer list a write-capable tool such as a file writer.
 
 From a client that signs in as a person, list the models the server offers, sending that person's API key:
 
