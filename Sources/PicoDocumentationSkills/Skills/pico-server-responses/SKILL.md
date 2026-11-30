@@ -1,0 +1,22 @@
+---
+name: pico-server-responses
+description: "Use Pico AI Server's OpenResponses endpoint. Send text and image items, handle reasoning events, and continue turns with function or MCP approval results."
+keywords:
+  - POST /v1/responses
+  - input_image
+  - reasoning_text.delta
+  - mcp_approval_request
+  - mcp_approval_response
+  - server_label
+  - OpenAI Responses
+---
+
+# Call the Responses API
+
+- Use `POST /v1/responses` with a string or list of input items. To send an image, include an `input_image` content part with `image_url` set to a reachable image URL or a data URL, and use a vision-capable model.
+- Set top-level `instructions` to override the server default. An empty string opts out. With `stream: true`, keep `response.output_text` and `response.reasoning_text` events separate.
+- Include earlier input and relevant output items when continuing a conversation. Routes that retrieve, delete, or cancel a stored response return 501.
+- To opt into Pico tools and approval events, add one MCP tool entry with `server_label` set to `pico`. Limit it with `allowed_tools` when the client only needs particular tools.
+- To resume a turn that returned `mcp_approval_request`, include its request ID and the user's actual decision in an `mcp_approval_response` item. Supply `function_call_output` for completed client-side functions from that turn.
+
+[OpenResponses API](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/reference/openresponses-api.md)
