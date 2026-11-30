@@ -26,6 +26,8 @@ Open `http://127.0.0.1:11434/` to reach it. At least one model should be availab
 7. Open the settings dialog when you want local chat behavior changes.
    The current sections are `General`, `Display`, `Sampling`, `Penalties`, `Import/Export`, `MCP`, and `Developer`.
 
+When you leave `Custom instructions` unset, a new chat copies the server's [default system prompt](../getting-started/default-system-prompt.md) in as its first system message, and the `Custom instructions` field shows that default as its placeholder. Turn on `Start new chats without instructions` to start new chats blank instead. A later change to the server default reaches new chats only.
+
 ## Verify it worked
 
 You can send a message, get a response, and find the conversation again in the sidebar. Try switching models and sending the same question again — the model selector shows which model answers.
