@@ -42,7 +42,10 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'MCP & Tools',
-      items: ['user-guide/enable-built-in-tools'],
+      items: [
+        'user-guide/enable-built-in-tools',
+        'user-guide/accounts-and-tool-permissions',
+      ],
     },
     {
       type: 'category',

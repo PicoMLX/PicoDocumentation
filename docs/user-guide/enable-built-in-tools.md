@@ -94,5 +94,5 @@ The **Tools** page also lists the external MCP servers Pico connects to. Their t
 Some tools reveal information about your machine. The **System Info** tool, for example, participates in the LAN-access privacy warning: if you expose Pico AI Server over your local network, enabling it lets connecting clients learn details about your host.
 
 - Enable only the tools you actually need.
-- If you share Pico AI Server on a LAN, require an API key in the **Users** tab so untrusted clients cannot trigger tool calls.
+- If you share Pico AI Server on a LAN, turn on **Require Sign-In** in the **Accounts** tab so untrusted clients cannot trigger tool calls. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md).
 - Review the privacy warning shown in the **Tools** tab before turning on tools that expose host or network information.
