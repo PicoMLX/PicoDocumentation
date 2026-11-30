@@ -12,18 +12,18 @@ This manual is for three groups: the admin who runs Pico AI Server, the person w
 Most pages in this manual assume Pico AI Server is running on the host Mac. Confirm that first:
 
 ```bash
-curl http://127.0.0.1:11434/v1/models
+curl -fsS http://127.0.0.1:7426/v1/models
 ```
 
-If Pico AI Server is running, you get JSON back. On a clean installation the `data` array may be empty — that still counts as reachable. If the connection is refused, read [Install and Run Pico AI Server](./getting-started/install-and-run-pico-ai-server.md).
+A successful request returns a JSON object with a `data` array. An empty array means the server is reachable and has no available models. With **Require Sign-In** on, send your API key as shown in [Connect a Client](./getting-started/connect-a-client.md). If the connection is refused, read [Install and Run Pico AI Server](./getting-started/install-and-run-pico-ai-server.md).
 
-Unless a page says otherwise, examples use `http://127.0.0.1:11434` and run on the Mac that hosts Pico AI Server.
+Unless a page says otherwise, examples use `http://127.0.0.1:7426` and run on the Mac that hosts Pico AI Server. If you changed the port in **Settings** → **Server**, use that port in the examples. For API requests with **Require Sign-In** on, include your account's API key.
 
 ## How this manual is organized
 
 - **Getting Started** installs the app, walks through settings, and connects a first client.
 - **Networking & Sharing** covers LAN Mode, server addresses, and Bonjour discovery.
-- **WebUI** covers the built-in browser chat and client-launch options.
+- **WebUI** covers the built-in browser chat and rich previews.
 - **Reference** documents the HTTP API surface, endpoint by endpoint.
 
 ## Where to go next

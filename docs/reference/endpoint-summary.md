@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 
 ## Summary
-Use this page as the cheat sheet for the current HTTP surface in Pico AI Server. It lists the routes registered in the current build, plus the limits that matter before you wire a client to them.
+Use this page to choose a Pico AI Server endpoint and check its authentication and compatibility requirements.
 
 ## Endpoint table
 
@@ -18,13 +18,17 @@ Use this page as the cheat sheet for the current HTTP surface in Pico AI Server.
 | `POST` | `/v1/chat/completions` | OpenAI-compatible | Chat Completions |
 | `POST` | `/v1/responses` | OpenResponses | Public Responses entry point |
 | `GET` | `/api/tags` | Ollama-compatible | Lists available models |
+| `GET` | `/api/download-status` | WebUI | Reports download progress for the requested model IDs |
 | `POST` | `/api/chat` | Ollama-compatible | Chat |
 | `POST` | `/api/generate` | Ollama-compatible | Single-prompt completion, without tools |
 | `GET` | `/api/version` | Ollama-compatible | Version route |
 | `GET` | `/api/ps` | Ollama-compatible | Current build reports available models with expiry times |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
 | `GET` | `/props` | llama.cpp-compatible | Properties endpoint; reports the loaded model's trained context length as `n_ctx` |
-| `GET` | `/slots` | llama.cpp-compatible | Currently returns `501 Not Implemented` |
+| `GET` | `/slots` | llama.cpp-compatible | Returns `501 Not Implemented` |
+| `POST` | `/models/load` | Model lifecycle | Selects a default model and prepares it for inference |
+| `POST` | `/models/unload` | Model lifecycle | Releases a model |
+| `POST` | `/models/context-length` | Model lifecycle | Sets or clears a catalog model's context length override |
 | `GET`, `POST` | `/v1/conversations` | Conversations | List or create stored chats (user accounts only) |
 | `GET`, `POST`, `DELETE` | `/v1/conversations/{id}` | Conversations | Retrieve, update, or delete a chat |
 | `GET`, `POST` | `/v1/conversations/{id}/items` | Conversations | List or add items |
@@ -32,7 +36,8 @@ Use this page as the cheat sheet for the current HTTP surface in Pico AI Server.
 | `GET`, `POST` | `/v1/conversation_groups` | Conversations | List or create sidebar groups |
 | `POST`, `DELETE` | `/v1/conversation_groups/{id}` | Conversations | Rename or delete a group |
 | `GET` | `/v1/conversation_events` | Conversations | Server-Sent change notices |
-| `GET`, `POST` | `/mcp` | MCP | Streamable MCP endpoint; each session belongs to the signed-in user, and serves the enabled tools that user's role permits |
+| `GET`, `POST` | `/v1/pico/recording_notice` | Pico | Reads or acknowledges the current [recording notice](#recording-notice) |
+| `GET`, `POST`, `DELETE` | `/mcp` | MCP | [Streamable HTTP](#mcp) with stateless requests and legacy sessions |
 
 ## Not public yet
 
@@ -40,15 +45,40 @@ Use this page as the cheat sheet for the current HTTP surface in Pico AI Server.
 | --- | --- |
 | `/v1/embeddings` | Route is not registered in the current build |
 | `/api/embed` | Route is not registered in the current build |
-| `/v1/responses/:response_id*` | Helper routes exist in the current build, but are not ready for client documentation |
+| `/v1/responses/:response_id*` | Returns `501 Not Implemented`. Pico does not store Responses results |
 
 ## Example
 
 ```bash
-curl http://127.0.0.1:11434/v1/models
+curl http://127.0.0.1:7426/v1/models
 ```
 
-If Pico AI Server is running, you get JSON back.
+A successful request returns a JSON object with a `data` array. With **Require Sign-In** on, include your account's API key as described under [Authentication](#authentication).
+
+## MCP
+
+Connect a Streamable HTTP client to `http://127.0.0.1:7426/mcp`. Clients using stateless MCP send each request independently without a session ID. Clients that establish a legacy session send the returned `Mcp-Session-Id` on subsequent requests and can close the session with `DELETE /mcp`.
+
+Requests use the signed-in account's identity or the built-in user when **Require Sign-In** is off. Signed-in accounts see enabled tools that their role permits. See [Share tools with connected apps](../user-guide/enable-built-in-tools.md#share-tools-with-connected-apps) for shared skills.
+
+## Recording notice
+
+`GET /v1/pico/recording_notice` returns the current recording policy as JSON. Include an API key when **Require Sign-In** is on.
+
+```bash
+curl http://127.0.0.1:7426/v1/pico/recording_notice
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `version` | integer | The notice version. It increases when the server starts recording more information |
+| `mode` | string | `full` records request metadata, account, and IP address. `without_accounts` records request metadata without account or IP address. `off` disables request history |
+| `request_days`, `identity_days`, `log_days` | integers | Retention periods in days for request history, identifying fields, and logs |
+| `text` | string | Notice text generated from the server settings |
+| `privacy_policy_url` | string or null | The configured privacy policy URL, if any |
+| `acknowledged` | boolean or null | Whether the signed-in account dismissed this version. When sign-in is off, the value is `null` and the client remembers the dismissal locally |
+
+To save an account's acknowledgment across devices, send `POST /v1/pico/recording_notice` with a JSON body containing the `version` returned by GET. A valid request returns `204 No Content`. An unknown notice version returns `400`.
 
 ## Errors
 
@@ -63,11 +93,13 @@ If Pico AI Server is running, you get JSON back.
 ## Authentication
 The current build attaches auth middleware that keys off the **Require Sign-In** setting in the **Accounts** tab:
 
-- **Require Sign-In off:** requests pass through with no token.
-- **Require Sign-In on:** every route requires a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header, and a missing or invalid token answers `401`. Static web-UI files, `HEAD /`, `OPTIONS` preflight, `/api/download-status`, and the cluster's model-file routes stay exempt. An `/v1/` or `/api/` path still needs a token even when it ends in a static extension such as `.json`.
+- When **Require Sign-In** is off, inference requests and MCP requests can run without an API key. The [Conversations API](./conversations/conversations-api.md) requires accounts to be enabled.
+- When **Require Sign-In** is on, send a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header on API requests. A missing or invalid token returns `401`. If you send both headers, Pico uses `Authorization`.
+- The web chat page and its static assets, `HEAD /`, `OPTIONS` preflight, and `/api/download-status` are exempt from API key authentication. Other `/v1/` or `/api/` routes still require authentication even when their path ends in a static extension such as `.json`. Cluster model-file transfers use a separate transfer token. The [dashboard](../user-guide/monitoring/monitor-inference-activity.md) has its own access rules.
 
 ## Edge cases
 - `GET /api/chat/completions` exists, but it is an internal helper that returns an empty `200` JSON body. Do not use it as the public Chat Completions route.
-- Browser requests are checked by `Host` and `Origin`, separately from any bearer token. A request whose `Host` is not one of this Mac's names gets `421`, and a browser request whose `Origin` is not Pico itself gets `403` unless **Allow cross-origin requests (CORS)** is on. Requests sent without an `Origin`, such as SDKs and desktop MCP clients, are unaffected.
+- Pico checks the `Host` on browser and SDK requests separately from the API key. Use this Mac's hostname, Bonjour name, IP address, a loopback address, or a name under `.internal` such as `host.docker.internal`. Requests with an unrecognized host get `421`.
+- If a request includes an `Origin` header, Pico expects one of this Mac's names and the request's port. A local browser page can also call Pico over loopback from a different loopback port. Other origins get `403` unless **Allow cross-origin requests (CORS)** is on. The host check still applies with CORS enabled.
 - `Enable Web Chat` is present in the Server settings tab, but the current build still serves the root WebUI unconditionally. Treat that toggle as under validation.
 - The server does not return `429` or `503` when busy. Concurrent requests are queued and served as capacity frees up. See [Concurrency and Throughput](./concurrency-and-throughput.md).

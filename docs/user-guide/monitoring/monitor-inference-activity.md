@@ -20,26 +20,26 @@ That line means the model is ready and waiting, not that anything is wrong.
 
 ## Reading a model block
 
-Inference is grouped **by model**. Each resident model gets its own block, because scheduling is decided per model — a vision model running one request at a time can sit right next to a text model that is batching several. A block has three parts:
+Inference is grouped **by model**. Each model with active or queued requests gets its own block.
 
 - **Status dot** — a small indicator that the model is resident and active.
 - **Model name** — the model the block refers to.
 - **Mode summary** — how requests to this model are being scheduled right now (see below).
 
-Under the block, each active request on a batching model gets its own stat line.
+Under the block, active requests running in a batch can have individual stat lines.
 
 ### Mode summary: batched vs. single stream
 
 The mode summary tells you how this model handles concurrent requests:
 
-- **`Batched 3/32 · 2 queued`** — the model is running requests in a batch. `3/32` means three requests are generating at once out of a batch capacity of 32, and `2 queued` means two more are waiting for a free slot. The queued count only appears when requests are actually waiting; it drains as slots free up.
+- **`Batched 3/32 · 2 queued`** — the model can batch requests. Three requests are active, the batch has 32 slots, and two requests are waiting to start. The counts include requests using the model's single-stream path.
 - **`Single stream`** — the model runs one request at a time. Additional requests wait until the current one finishes.
 
-Not every model batches. Batching depends on the model's architecture, so some families always run single stream, and vision models in particular are served one request at a time. In the native app's **Models** list, models that support batched inference are marked with a batching badge; a model without that badge will show **Single stream** here.
+Batching depends on the model's architecture and the request. Compatible vision models can batch text and image requests. Video requests use a single stream. Use the live mode summary to check how Pico is serving a loaded model.
 
 ### Per-request stats
 
-For each active request on a batching model, the section shows a stat line such as:
+An active request running in a batch can show this stat line.
 
 > 1200 prompt · 412 tok · 38 tok/s · 0.4 s to first token
 
@@ -50,7 +50,7 @@ Reading left to right:
 - **Mean tok/s** (`38 tok/s`) — the average generation speed for that request since its first token.
 - **Time to first token** (`0.4 s to first token`) — how long the request waited before the first output token appeared, including any time queued behind other rows.
 
-The rate and time-to-first-token fields appear only once the first token is out, so a request still in its prompt phase shows just the token counts. These numbers are per request, so with a batching model you see one line per active stream, and you can watch a slow first-token time or a low tok/s as load rises.
+The rate and time-to-first-token fields appear after the first token. While Pico is processing the prompt, the line shows the token counts. The section shows up to eight stat lines across all models. When more batched requests are active, the block shows `+ N more streams` for its remaining streams.
 
 ## What the section does not show
 
@@ -65,7 +65,7 @@ Send some traffic so the Inference section has something live to report:
 2. Send one request that generates long enough to still be running when the section refreshes. A short prompt can finish inside the roughly two-second refresh, so ask for a long answer and raise the token cap:
 
    ```bash
-   curl http://127.0.0.1:11434/v1/chat/completions \
+   curl http://127.0.0.1:7426/v1/chat/completions \
      -H "Content-Type: application/json" \
      -d '{
        "model": "MODEL_NAME",
@@ -80,7 +80,7 @@ Send some traffic so the Inference section has something live to report:
 
    ```bash
    for i in 1 2 3 4 5; do
-     curl -s http://127.0.0.1:11434/v1/chat/completions \
+     curl -s http://127.0.0.1:7426/v1/chat/completions \
        -H "Content-Type: application/json" \
        -d '{
          "model": "MODEL_NAME",
@@ -95,7 +95,7 @@ Send some traffic so the Inference section has something live to report:
 
 - **One request against a batch-capable model:** the model block shows a mode summary and a stat line with live token counts and tok/s. The summary reads `Batched 1/32`.
 - **Several requests against a batch-capable model:** the active count rises — for example, `Batched 5/32` — as the requests share one engine.
-- **The queued count is conditional.** `· N queued` appears only when more requests are in flight than the model's batch capacity. Five requests against a 32-slot model batch without queuing; to make the queued count appear and then drain as slots free up, launch more requests than the model's capacity.
+- **Requests waiting to start** appear as `· N queued`. To see the count rise and drain on the batch path, send more simultaneous requests than the model's batch can hold and watch the mode summary.
 
 ## Troubleshooting
 
@@ -103,11 +103,17 @@ Send some traffic so the Inference section has something live to report:
   **Cause:** No model is resident — nothing is loaded in memory yet.
   **Fix:** Open the **Models** tab in the native app and select or load a model. Once it is resident, the section appears (showing **Idle — no active requests** until traffic arrives).
 - **Symptom:** A model always shows **Single stream**, even when you send several requests at once.
-  **Cause:** That model does not run batched — vision models and model families whose cache topology cannot batch always run one request at a time.
-  **Fix:** This is expected. Check the **Models** list for the batching badge; use a batch-capable model if you need concurrent requests to share one engine.
+  **Cause:** Pico loaded the model for single-stream inference. For example, the model's cache may prevent batching, or its weights may be split across a Mac Cluster.
+  **Fix:** For requests that need to share a batch, choose a batch-capable model and confirm that the mode summary reads `Batched` while it serves the requests.
 - **Symptom:** You sent a request but never saw its stat line.
   **Cause:** The generation finished inside the roughly two-second refresh window, so it was gone before the next update.
   **Fix:** Use the longer request above (raise `max_completion_tokens` and ask for a long answer), or send several at once so at least one is always in flight when the section refreshes.
+
+## Diagnose a request
+
+In Web Chat, ask Pico to diagnose a failed or stalled request. With **System Info** enabled and a tool-capable model, Pico can use `pico_diagnostics` to inspect request phases and effective settings. If your client shows the `X-Pico-Request-Id` response header, include its value so Pico can filter its diagnostic events to that request.
+
+Signed-in accounts can inspect their own recorded events. Admins can also inspect events without account attribution. The [Request History settings](../getting-started/configure-settings.md#choose-what-request-history-records) determine what request-linked information is available.
 
 ## Next steps
 

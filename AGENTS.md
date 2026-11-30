@@ -42,7 +42,7 @@ Humor is optional, subtle, and never inside **CAUTION** blocks.
 - Every task page includes “Verify it worked”.
 - Use canonical terminology (one spelling, one name), and use American
   English in prose while preserving exact UI labels and product strings.
-- Default server port is `11434`. Use it in examples unless a page states otherwise.
+- Default server port is `7426`. Use it in examples unless a page states otherwise.
 
 ## Docusaurus rules
 - Every doc page must include frontmatter with at least `title` and `sidebar_position` (or `sidebar_label`).

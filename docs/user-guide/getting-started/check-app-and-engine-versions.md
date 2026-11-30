@@ -57,7 +57,7 @@ asking the server's version endpoint. Run this on the Mac running Pico AI
 Server:
 
 ```bash
-curl http://127.0.0.1:11434/api/version
+curl http://127.0.0.1:7426/api/version
 ```
 
 If Pico requires sign-in, add your API key:

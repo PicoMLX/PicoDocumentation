@@ -46,7 +46,7 @@ and override it by sending its own.
 Send a `system` role message to replace the default:
 
 ```bash
-curl http://127.0.0.1:11434/v1/chat/completions \
+curl http://127.0.0.1:7426/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -60,6 +60,10 @@ curl http://127.0.0.1:11434/v1/chat/completions \
 On this path only a `system` role message replaces the default. The request has
 no separate top-level `system` field and no `developer` role, so use a `system`
 message to override.
+
+### Ollama `/api/generate`
+
+Send a nonempty top-level `system` string to override the default. An omitted or empty string leaves the server default in effect. See [Generate API](../../reference/chat/generate-api.md).
 
 ### Responses API
 
@@ -86,7 +90,7 @@ Send a request with no system message and confirm the model follows the default
 you set:
 
 ```bash
-curl http://127.0.0.1:11434/v1/chat/completions \
+curl http://127.0.0.1:7426/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",

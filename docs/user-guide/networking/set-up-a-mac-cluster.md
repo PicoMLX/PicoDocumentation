@@ -3,7 +3,7 @@ title: Set up a Mac Cluster
 sidebar_position: 5
 ---
 
-A Mac Cluster links two Macs over Thunderbolt so they run a model together: the pair pools its memory to fit a model too large for either Mac alone, and both Macs work on each response, so replies come back faster. One Mac is the **host** and the other is a **member** — the member forwards every request to the host, so a client reaches the same models through either Mac.
+A Mac Cluster links two Macs over Thunderbolt so they run a model together: the pair pools its memory to fit a model too large for either Mac alone, and both Macs work on each response, which can improve performance. One Mac is the **host** and the other is a **member**. The member forwards model and inference requests to the host, so a client reaches the same models through either Mac.
 
 This page covers setting up and ending a cluster from Pico AI Server. For what clustering means to a connecting client — which server answers and which API key applies — see [Mac Cluster](./mac-cluster.md).
 
@@ -40,11 +40,11 @@ On the host, the cluster shows `This Mac is the host`; on the member, `This Mac 
 Confirm from a client that either Mac answers. A request sent to the **member** is answered by the host — for example, list the models the host serves:
 
 ```bash
-curl http://MEMBER_ADDRESS:11434/v1/models \
+curl --fail-with-body http://MEMBER_ADDRESS:7426/v1/models \
   -H "Authorization: Bearer HOST_API_KEY"
 ```
 
-Replace `MEMBER_ADDRESS` with the member Mac's host name or IP address, and `HOST_API_KEY` with an API key from the **host** — the member forwards the request to the host, which checks it against its own accounts. The response lists the host's models. If the host doesn't require sign-in, you can omit the `Authorization` header. See [Mac Cluster](./mac-cluster.md) for how authentication and errors work when a client talks to a member.
+Replace `MEMBER_ADDRESS` with the member Mac's host name or IP address. Use the member's configured port if it differs from the default. Replace `HOST_API_KEY` with an API key issued by the **host**, which checks the request against its own accounts. The response lists the host's models. If the host doesn't require sign-in, you can omit the `Authorization` header. See [Mac Cluster](./mac-cluster.md) for how authentication and errors work when a client talks to a member.
 
 ## Keep the cluster across restarts
 

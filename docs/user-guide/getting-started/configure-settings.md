@@ -13,13 +13,35 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 
 ## What each tab controls
 
-- **General** — Startup (`Open at Login`), energy (`Prevent automatic sleep while Pico is running`), and `Request History`, which controls whether Pico records request metadata and for how long.
-- **Inference** — The `Default model` used for Web Chat, Mac Cluster, and requests that omit a model; the `Default system prompt`; the `Default response limit` (maximum output tokens per request); and `Unload idle models after`, which frees memory when a model goes unused.
+- **General** — Startup (`Open at Login`), energy (`Prevent automatic sleep while Pico is running`), and [Request History](#choose-what-request-history-records).
+- **Inference** — The `Default model` used for Web Chat, Mac Cluster, and requests that omit a model. This tab also controls the `Default system prompt`, `Default response limit`, [model loading and unloading](#manage-model-memory), and [automatic tool selection](#choose-tools-for-requests).
 - **Models** — Browse, download, and manage language and embedding models.
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, Web Chat, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
 - **Tools** — Pico's tools, role permissions, the shared and personal tool folders, and connected MCP servers, all on one page.
 - **Accounts** — `Require Sign-In`, the `People` list with each person's API key, and `Allow remote dashboard access`.
+
+## Choose what request history records
+
+In **Settings → General → Request History**, set **Record requests** to the level you want.
+
+- **With accounts and IP addresses** is the default. Pico records the client, model, token counts, timing, and outcome of each request, plus the IP address and any signed-in account. Pico removes accounts and IP addresses after seven days.
+- **Without accounts** records the client, model, token counts, timing, and outcome. Pico offers to remove accounts and IP addresses from existing records when you switch to this mode.
+- **Off** stops request history. Pico retains log entries, including warnings and errors, for seven days. You can choose to delete recorded history when you switch off recording.
+
+Pico stores request history on the server Mac. It excludes prompts, responses, tool arguments, credentials, and raw error messages. Choose seven, 30, or 90 days under **Keep request details**. The default is 30 days. Shortening retention removes older request details. Hourly usage totals are kept for one year.
+
+**Notice shown to people** previews the recording notice. Enter an HTTPS URL in **Privacy policy** to include a link in the notice. Web Chat shows the notice again when you switch to a mode that records more data. Client developers can read the policy through the [recording notice endpoint](../../reference/endpoint-summary.md#recording-notice). To trace an individual inference request, see [Diagnose a request](../monitoring/monitor-inference-activity.md#diagnose-a-request).
+
+## Manage model memory
+
+In **Settings → Inference → Memory**, turn on **Load default model at startup** to preload the selected model when Pico launches. It is off by default. Preloading applies to locally available models on a standalone Mac that run in the built-in engine. If the last launch ended with a fatal MLX error while loading the same model, Pico skips its preload once and shows a notice in the menu bar.
+
+**Unload idle models after** sets how long an unused model stays in memory. The default is 20 minutes. Choose **Unload Idle Models Now** to free the memory occupied by idle models immediately.
+
+## Choose tools for requests
+
+In **Settings → Inference → Tools**, **Select tools automatically** is on by default. When the ColBERT model is installed, Pico uses it to choose tools relevant to the request. See [Download Models During Setup](./download-models-during-setup.md) and [Enable Built-in Tools](../enable-built-in-tools.md).
 
 ## Change where models are stored
 
@@ -51,19 +73,13 @@ The app saves the configuration and restarts the server. While that restart is i
 
 ## Verify it worked
 
-Run:
+After the server restarts, check that it is listening. Use the new port if you changed it.
 
 ```bash
-curl http://127.0.0.1:11434/v1/models
+curl --fail --head http://127.0.0.1:7426/
 ```
 
-If you changed the port, use the new port instead. You should still get JSON back after the server restarts.
-
-If you plan to test from another device on the same LAN, get the address to use:
-
-```bash
-curl http://127.0.0.1:11434/ip
-```
+Expect `HTTP/1.1 200 OK`. To check from another device, copy the server address from the menu bar and follow [LAN Sharing Basics](../networking/lan-sharing-basics.md#verify-it-worked).
 
 ## Troubleshooting
 

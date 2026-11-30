@@ -19,7 +19,7 @@ Every preview keeps a way back to the original: you can switch any card to its s
 1. Open the WebUI in your browser:
 
    ```bash
-   open http://127.0.0.1:11434/
+   open http://127.0.0.1:7426/
    ```
 
 2. Pick a model from the model selector and start a chat.

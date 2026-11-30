@@ -35,7 +35,8 @@ To send a single prompt in Ollama's generate format, use the [Generate API](./ge
 | `chat_template_kwargs.enable_thinking` | boolean | No | vLLM-style reasoning control |
 | `think` | boolean | No | Ollama-style reasoning control |
 | `tools` | array | No | Function-style tool definitions |
-| `options` | object | No | Ollama-compatible generation options |
+| `seed` | integer | No | Nonnegative sampling seed |
+| `options` | object | No | Set `options.num_ctx` to request a context window length. Send sampling parameters at the top level |
 
 ## Message schema
 
@@ -100,7 +101,7 @@ Replace `IMAGE_URL` with a public image URL or a `data:` URL (for example,
 `data:image/jpeg;base64,<BASE64_BYTES>`).
 
 ```bash
-curl http://127.0.0.1:11434/v1/chat/completions \
+curl http://127.0.0.1:7426/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "VISION_MODEL_NAME",
@@ -166,7 +167,7 @@ Thinking is kept even when the model makes a tool call, because models often thi
 ### OpenAI-compatible request
 
 ```bash
-curl http://127.0.0.1:11434/v1/chat/completions \
+curl http://127.0.0.1:7426/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -202,7 +203,7 @@ The current non-streaming OpenAI-compatible response does not include a `usage` 
 ### OpenAI-compatible streaming
 
 ```bash
-curl -N http://127.0.0.1:11434/v1/chat/completions \
+curl -N http://127.0.0.1:7426/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -213,7 +214,7 @@ curl -N http://127.0.0.1:11434/v1/chat/completions \
   }'
 ```
 
-The stream is Server-Sent Events. Chunks are prefixed with `data:` and the stream ends with:
+The stream is Server-Sent Events. Chunks are prefixed with `data:`. A successful stream sends one terminal chunk with a `finish_reason` after the answer or with the tool calls the client must run. It then sends the end marker.
 
 ```text
 data: [DONE]
@@ -222,7 +223,7 @@ data: [DONE]
 ### Ollama-compatible request
 
 ```bash
-curl http://127.0.0.1:11434/api/chat \
+curl http://127.0.0.1:7426/api/chat \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -247,7 +248,7 @@ Example response
 }
 ```
 
-Ollama-compatible streaming uses `application/x-ndjson`.
+Ollama-compatible streaming uses `application/x-ndjson`. A successful stream sends one object with `done: true` after the answer or with the tool calls the client must run.
 
 ## Errors
 

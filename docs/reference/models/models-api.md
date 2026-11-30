@@ -4,13 +4,14 @@ sidebar_position: 2
 ---
 
 ## Summary
-Use these endpoints to list models that are already available to Pico AI Server. These routes do not download models. Model downloads are managed by the admin in the native app.
+Use these endpoints to list available models, look up metadata, and manage which installed model is loaded. The admin downloads models in the native app.
 
 ## Endpoints
 - `GET /v1/models`
 - `GET /api/tags`
 - `GET /api/ps`
 - `POST /api/show`
+- `POST /models/load`, `POST /models/unload`, and `POST /models/context-length`
 
 ## `GET /v1/models`
 OpenAI-compatible list of available models.
@@ -20,7 +21,7 @@ Parameters: none.
 Example request
 
 ```bash
-curl http://127.0.0.1:11434/v1/models
+curl http://127.0.0.1:7426/v1/models
 ```
 
 Example response
@@ -33,7 +34,14 @@ Example response
       "id": "DeepSeek-R1-Distill-Qwen-14B-8bit",
       "object": "model",
       "created": 1740592086,
-      "owned_by": "Pico AI Server"
+      "owned_by": "Pico AI Server",
+      "status": {"value": "loaded"}
+    }
+  ],
+  "models": [
+    {
+      "name": "DeepSeek R1 Distill Qwen 14B 8-bit",
+      "model": "DeepSeek-R1-Distill-Qwen-14B-8bit"
     }
   ]
 }
@@ -44,10 +52,13 @@ Fields
 | Field | Type | Notes |
 | --- | --- | --- |
 | `object` | string | Always `list` |
-| `data[].id` | string | The display name used by Pico AI Server |
+| `data[].id` | string | The identifier to send as `model` in generation requests. Pico uses the last component of the catalog model ID, or the full ID if the short name would collide. Models served by another engine use their configured IDs |
 | `data[].object` | string | Always `model` |
-| `data[].created` | integer | Last-modified time from the local model record |
+| `data[].created` | number | Unix seconds from the local model record's last-modified time. Engine-routed models report `0` |
 | `data[].owned_by` | string | Always `Pico AI Server` in the current build |
+| `data[].status.value` | string | One of `loaded`, `loading`, `unloaded`, or `failed`. Engine-routed models report `loaded` because the engine can open them on demand |
+| `models[].name` | string | Display name |
+| `models[].model` | string | Corresponding `data[].id` |
 
 ## `GET /api/tags`
 Ollama-compatible list of available models.
@@ -57,7 +68,7 @@ Parameters: none.
 Example request
 
 ```bash
-curl http://127.0.0.1:11434/api/tags
+curl http://127.0.0.1:7426/api/tags
 ```
 
 Example response excerpt
@@ -104,7 +115,7 @@ Parameters: none.
 Example request
 
 ```bash
-curl http://127.0.0.1:11434/api/ps
+curl http://127.0.0.1:7426/api/ps
 ```
 
 Example response excerpt
@@ -138,7 +149,7 @@ Parameters
 Example request
 
 ```bash
-curl http://127.0.0.1:11434/api/show \
+curl http://127.0.0.1:7426/api/show \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME:latest"
@@ -150,7 +161,7 @@ Example response excerpt
 ```json
 {
   "modelfile": "",
-  "parameters": "",
+  "parameters": "num_ctx 4096",
   "template": "",
   "details": {
     "format": "mlx",
@@ -170,8 +181,20 @@ Notes
 | Field | Notes |
 | --- | --- |
 | `details.family` | Hard-coded to `llama` in the current build |
-| `info["llama.context_length"]` | Always present in the current build |
+| `parameters`, `info["llama.context_length"]` | Reports the model's context length override when one is set. Without an override, reports `4096` |
 | `capabilities` | Derived from model tags such as reasoning, tools, and vision |
+
+## Model lifecycle
+
+Send each request with a JSON body containing a `model` identifier from `GET /v1/models`. These routes are also used by the WebUI.
+
+| Endpoint | Effect |
+| --- | --- |
+| `POST /models/load` | Loads an installed model and makes it the server default. For a model served by another engine, selects that model as the default and lets the engine open it on the next inference request |
+| `POST /models/unload` | Releases an installed model from memory. If the model is in use, returns `409`. If you unload the default, Pico selects another available model when possible |
+| `POST /models/context-length` | Set `context_length` to a positive integer to override the context window for a catalog model. Send `null` to clear the override |
+
+Loading and unloading return the model identifier and a `status.value` of `loaded` or `unloaded`.
 
 ## Errors
 

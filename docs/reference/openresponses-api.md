@@ -4,7 +4,7 @@ sidebar_position: 3
 ---
 
 ## Summary
-Pico AI Server exposes `POST /v1/responses` as its current OpenResponses entry point. Use this path when you want OpenResponses-style output objects and stream events. Keep the helper lifecycle routes out of production clients for now; they exist in the current build, but they are not ready for public documentation.
+Use `POST /v1/responses` to generate a response with OpenResponses output objects and stream events. Send prior messages and tool results in `input` when continuing a conversation.
 
 ## Endpoint
 - `POST /v1/responses`
@@ -13,14 +13,15 @@ Pico AI Server exposes `POST /v1/responses` as its current OpenResponses entry p
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `input` | string or array | Yes | Empty input is rejected |
+| `input` | string or array | Yes | Pass text or a list of input items. Message items accept text and [images](#image-input) |
+| `instructions` | string | No | Replaces the server's default system prompt. Send an empty string to opt out of the default |
 | `model` | string | No | Current build falls back to the configured default model if omitted |
 | `stream` | boolean | No | `true` enables `text/event-stream` |
 | `max_output_tokens` | integer | No | Maps to the server max-completion setting |
 | `reasoning.effort` | string | No | `none` and `low` map to reasoning off |
 | `tools` | array | No | Function tools are bridged into the Pico tool format. One `mcp` entry can opt into Pico's own tools — see [Pico tools over MCP](#pico-tools-over-mcp) |
 | `tool_choice` | string or object | No | Defaults to `auto` when omitted |
-| `temperature` | number | No | Defaults to `1` in the current non-streaming response builder |
+| `temperature` | number | No | Generation uses `0.6` when omitted. Some response objects report `1` for an omitted value |
 | `top_p` | number | No | Defaults to `1` |
 | `frequency_penalty` | number | No | Defaults to `0` |
 | `presence_penalty` | number | No | Defaults to `0` |
@@ -30,7 +31,7 @@ Pico AI Server exposes `POST /v1/responses` as its current OpenResponses entry p
 ### Non-streaming request
 
 ```bash
-curl http://127.0.0.1:11434/v1/responses \
+curl http://127.0.0.1:7426/v1/responses \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -61,7 +62,7 @@ Example response excerpt
 ### Streaming request
 
 ```bash
-curl -N http://127.0.0.1:11434/v1/responses \
+curl -N http://127.0.0.1:7426/v1/responses \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -100,6 +101,29 @@ The stream uses `text/event-stream`. Each server-sent event names its type on th
 **Reasoning events use the OpenAI event names.** Pico streams the model's reasoning as `response.reasoning_text.delta` and `response.reasoning_text.done`, matching the OpenAI Responses API. A client written for OpenAI that skips reasoning by event name sees it as reasoning rather than running it into the answer text. Reasoning is delivered in its own output item, separate from `response.output_text` events.
 :::
 
+## Image input
+
+Use a vision-capable model and send an `input_image` content part in a user message. Its `image_url` accepts an image URL reachable by the server or a base64-encoded image data URL. Include an `input_text` part in the same message to ask a question about the image.
+
+Replace `VISION_MODEL_NAME` with an available vision model and `IMAGE_URL` with the image URL or a data URL such as `data:image/png;base64,BASE64_BYTES`.
+
+```bash
+curl http://127.0.0.1:7426/v1/responses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "VISION_MODEL_NAME",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {"type": "input_text", "text": "What is in this image?"},
+          {"type": "input_image", "image_url": "IMAGE_URL"}
+        ]
+      }
+    ]
+  }'
+```
+
 ## Pico tools over MCP
 
 A Responses client can let the model use Pico AI Server's own tools — the built-in tools and any connected MCP servers' tools — by opting in. Without the opt-in, a Responses request is offered only tools that need no approval, and no tool items appear in the output.
@@ -112,13 +136,13 @@ Add one `mcp` entry to `tools` whose `server_label` is `pico`:
 {
   "type": "mcp",
   "server_label": "pico",
-  "server_url": "http://127.0.0.1:11434/mcp",
+  "server_url": "http://127.0.0.1:7426/mcp",
   "require_approval": "always"
 }
 ```
 
 - `server_label` must be `pico`. The host in `server_url` is ignored. An `mcp` entry for any other server, or a second `pico` entry, is rejected with `400`.
-- `allowed_tools` restricts which Pico tools the model may use. It is a list of tool names, or an object `{"tool_names": ["TOOL_NAME"], "read_only": true}`. Omit it to allow every Pico tool; send `[]` to allow none.
+- `allowed_tools` restricts which Pico tools the model may use. It is a list of tool names, or an object `{"tool_names": ["TOOL_NAME"], "read_only": true}`. Omit it to allow all enabled tools your role can use. Send `[]` to exclude Pico tools.
 - `require_approval` controls which calls pause for your approval:
 
   | Value | Effect |
@@ -134,7 +158,7 @@ Add one `mcp` entry to `tools` whose `server_label` is `pico`:
 This streams a request that lets the model call Pico's tools without pausing for approval:
 
 ```bash
-curl -N http://127.0.0.1:11434/v1/responses \
+curl -N http://127.0.0.1:7426/v1/responses \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -144,7 +168,7 @@ curl -N http://127.0.0.1:11434/v1/responses \
       {
         "type": "mcp",
         "server_label": "pico",
-        "server_url": "http://127.0.0.1:11434/mcp",
+        "server_url": "http://127.0.0.1:7426/mcp",
         "require_approval": "never"
       }
     ]
@@ -187,7 +211,6 @@ A call you approve runs once. If you send its approval again while it is still r
 | `tool_choice` omitted | Treated as `auto` |
 | `tool_choice: "none"` | Disables both explicit tools and internal tools |
 | `usage` | Included in the non-streaming completed response |
-| Input item parsing | The current adapter extracts text from input items for generation |
 
 ## Errors
 
@@ -214,6 +237,5 @@ Error body shape
 
 ## Edge cases
 - If `model` is omitted, the current build falls back to the configured default model.
-- Helper routes such as `GET /v1/responses/:response_id` and `POST /v1/responses/:response_id/cancel` exist in the current build, but they are not ready for public client use.
-- If you need multimodal request handling today, the Chat API is the safer surface. The current Responses adapter is text-first.
+- Pico generates Responses results on demand. The retrieve, delete, cancel, and input-items routes under `/v1/responses/{response_id}` return `501 Not Implemented`.
 - A request with no instructions receives the server's [default system prompt](../user-guide/getting-started/default-system-prompt.md), if the admin set one. A top-level `instructions` value or a `developer` input item replaces that default. Sending `instructions: ""` keeps an empty system message, which means no default.
