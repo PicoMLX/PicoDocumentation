@@ -19,7 +19,7 @@ Use this page as the cheat sheet for the current HTTP surface in Pico AI Server.
 | `POST` | `/v1/responses` | OpenResponses | Public Responses entry point |
 | `GET` | `/api/tags` | Ollama-compatible | Lists available models |
 | `POST` | `/api/chat` | Ollama-compatible | Chat |
-| `POST` | `/api/generate` | Ollama-compatible | Completion-style route using the same chat pipeline |
+| `POST` | `/api/generate` | Ollama-compatible | Single-prompt completion, without tools |
 | `GET` | `/api/version` | Ollama-compatible | Version route |
 | `GET` | `/api/ps` | Ollama-compatible | Current build reports available models with expiry times |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
