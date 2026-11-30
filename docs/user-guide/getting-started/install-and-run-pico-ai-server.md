@@ -58,7 +58,7 @@ curl http://127.0.0.1:11434/hostname
   **Fix:** Turn the setting on and test again from the other device.
 - **Symptom:** The WebUI opens, but no model is usable.
   **Cause:** No model is available yet.
-  **Fix:** Open the `Models` tab in the native app and wait for a model to become available. If a setup download failed, the `Open Pico Settings` link on the `Getting Pico ready` page (same Mac only) jumps to the model settings.
+  **Fix:** Open the `Models` tab in the native app and download a model; see [Download and Manage Models](./download-and-manage-models.md). If a setup download failed, the `Open Pico Settings` link on the `Getting Pico ready` page (same Mac only) jumps to the model settings.
 - **Symptom:** Setup reports that the server could not start.
   **Cause:** Pico AI Server could not bind its port.
   **Fix:** Use the retry option on the startup page. Before it continues, Pico verifies that this instance actually bound the port. If it keeps failing, make sure no other app — or another copy of Pico AI Server — is already using port `11434`.
@@ -66,5 +66,6 @@ curl http://127.0.0.1:11434/hostname
 ## Next steps
 
 - [Configure Settings](./configure-settings.md)
+- [Download and Manage Models](./download-and-manage-models.md)
 - [Use the WebUI](../webui/use-the-webui.md)
 - [Monitor Inference Activity](../monitoring/monitor-inference-activity.md)
