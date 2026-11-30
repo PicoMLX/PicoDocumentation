@@ -39,10 +39,11 @@ On the host, the cluster shows `This Mac is the host`; on the member, `This Mac 
 Confirm from a client that either Mac answers. A request sent to the **member** is answered by the host — for example, list the models the host serves:
 
 ```bash
-curl http://MEMBER_ADDRESS:11434/v1/models
+curl http://MEMBER_ADDRESS:11434/v1/models \
+  -H "Authorization: Bearer HOST_API_KEY"
 ```
 
-Replace `MEMBER_ADDRESS` with the member Mac's host name or IP address. The response lists the host's models. See [Mac Cluster](./mac-cluster.md) for how authentication and errors work when a client talks to a member.
+Replace `MEMBER_ADDRESS` with the member Mac's host name or IP address, and `HOST_API_KEY` with an API key from the **host** — the member forwards the request to the host, which checks it against its own accounts. The response lists the host's models. If the host doesn't require sign-in, you can omit the `Authorization` header. See [Mac Cluster](./mac-cluster.md) for how authentication and errors work when a client talks to a member.
 
 ## Keep the cluster across restarts
 
