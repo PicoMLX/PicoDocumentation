@@ -69,8 +69,9 @@ by surface:
 - **OpenAI-compatible** (`/v1/chat/completions`): use the content-part forms
   `image_url`, `input_image`, `video_url`, or `input_video` in a
   content-part array. Each takes a public URL or a `data:` URL.
-- **Ollama-compatible** (`/api/chat`, `/api/generate`): use the message-level
-  `images` array. Its elements are raw base64-encoded image data, not URLs.
+- **Ollama-compatible** (`/api/chat`): use the message-level `images` array.
+  Its elements are raw base64-encoded image data, not URLs. `/api/generate`
+  takes a top-level `images` field; see the [Generate API](./generate-api.md).
 
 Media requires a **vision-capable model**. Pico AI Server routes any request
 that carries media to a vision model and fails closed if the target model
@@ -81,7 +82,7 @@ When the selected model cannot serve the attachments, the request fails with
 HTTP `500` and this message:
 
 ```text
-The request includes images, video or audio, but 'MODEL_NAME' cannot be loaded as a vision model. Choose a vision-capable model or remove the attachments.
+“MODEL_NAME” can’t process these attachments. Choose a vision model or remove the attachments.
 ```
 
 On the OpenAI-compatible surface the error type is `server_error`; the
