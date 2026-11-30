@@ -9,7 +9,8 @@ Send chat requests through either the OpenAI-compatible or Ollama-compatible sur
 ## Endpoints
 - `POST /v1/chat/completions`
 - `POST /api/chat`
-- `POST /api/generate`
+
+To send a single prompt in Ollama's generate format, use the [Generate API](./generate-api.md).
 
 ## Request fields
 
