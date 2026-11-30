@@ -10,7 +10,7 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 ## Start the server
 
 1. Launch Pico AI Server and click `Set up Pico`.
-   Click `Skip` on the Mac cluster step unless you're pairing two Macs, then pick your first model (or click `Skip`).
+   Click `Skip` on the Mac cluster step unless you're pairing two Macs, then pick your first model (or click `Skip`). See [Download Models During Setup](./download-models-during-setup.md).
 2. On **Who can use Pico?**, click `Create your account…`, or click `Continue without accounts…` and choose `Only This Mac` or `Allow Network Access`.
    The setup wizard lets you create a personal account or continue without accounts, and it explains the difference between local-only and network access. If you create an account, enter your first name; a last name is optional.
    The first account you create becomes an **administrator**. You can change account roles later in **Settings**.
@@ -65,6 +65,7 @@ curl http://127.0.0.1:11434/hostname
 
 ## Next steps
 
+- [Download Models During Setup](./download-models-during-setup.md)
 - [Configure Settings](./configure-settings.md)
 - [Download and Manage Models](./download-and-manage-models.md)
 - [Use the WebUI](../webui/use-the-webui.md)
