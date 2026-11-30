@@ -16,15 +16,20 @@ The menu behaves like any standard macOS menu, so you can also move through it w
 
 ## Status at the top
 
-The top of the menu shows a live status area: the current server status and a button that starts or stops the server. The button reads **Stop** while the server is running and **Start** while it is stopped. While the server is running, the status area also shows an IP-based server address with a copy button. The status area keeps refreshing while the menu is open; if it is taller than your screen it scrolls, and the commands below it stay in place, so a command never moves out from under the pointer while you are reaching for it.
+The top of the menu shows a live status area: the current server status and a button that starts or stops the server. The button reads **Stop** while the server is running and **Start** while it is stopped. While the server is running, the status area also shows an IP-based server address with a copy button. Below the server status it shows `Memory`, `GPU`, `Inference`, `Models in Memory` and `Downloads` sections, and a `Mac Cluster` section when this Mac is in a cluster. The status area keeps refreshing while the menu is open; if it is taller than your screen it scrolls, and the commands below it stay in place, so a command never moves out from under the pointer while you are reaching for it.
 
 ## Commands
 
 Below the status area are the menu commands:
 
+- **Open Dashboard…** — `⌘⇧D` — opens Pico's dashboard.
+- **Benchmarks…** — opens the benchmarks window.
+- **Downloads** — opens the Downloads window.
+- **Show Logs…** — shows Pico's logs.
+- **Open Dashboard in Browser** — opens the dashboard in your browser. Available only while the server is running.
 - **Open Pico Web Chat** — opens Pico's built-in web chat in your browser. Available only while the server is running.
 - **Documentation** — `⌘⇧?` — opens the online documentation. Hold Option to switch this command to **Open Discord**.
-- **Settings…** — `⌘,` — opens the app settings. Hold Option to switch this command to **Setup Wizard…**.
+- **Settings…** — `⌘,` — opens the app settings. Hold Option to switch this command to **Set Up Pico…** (`⌘⌥,`).
 - **Quit Pico AI Server** — `⌘Q` — quits the app.
 
 Commands that have a keyboard shortcut show it next to the command name. While the menu is open you can run any command by clicking it or by sliding to it and releasing; commands that list a shortcut can also be run by pressing that shortcut.
