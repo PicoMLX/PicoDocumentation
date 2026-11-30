@@ -5,7 +5,7 @@ sidebar_position: 4
 
 A Mac Cluster links two Macs so they run larger models faster than one Mac could alone. One Mac is the **host** (the main Mac) and the other is a **member** (a worker). While a Mac is a member, the host answers every request sent to the member, so a client can connect to either Mac and reach the same models.
 
-This page explains what connecting to a cluster member means for a client — which server actually answers, which API key applies, and what the error responses are. Pico AI Server guides the two-Mac setup itself (the `Mac Cluster` settings and the setup wizard's `Enable Clustering` step); this page does not repeat those on-screen steps.
+This page explains what connecting to a cluster member means for a client — which server actually answers, which API key applies, and what the error responses are. Pico AI Server guides the two-Mac setup itself; for the on-screen steps, see [Set up a Mac Cluster](./set-up-a-mac-cluster.md). This page does not repeat them.
 
 Two things to know before you start: clustering needs a Thunderbolt cable between the two Macs, and a member's own user accounts and API keys stop working until it leaves the cluster — the host checks every sign-in against its own accounts.
 
