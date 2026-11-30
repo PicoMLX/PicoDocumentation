@@ -19,6 +19,7 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 4. On the Ready page, set `Open Pico at login` and, with network access, `Keep This Mac Awake`, then click `Start Server`.
 5. Click `Open Web UI`.
    Pico opens the WebUI at `http://localhost:11434/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
+   If setup's chat model is still downloading when setup finishes, Pico opens a `Getting Pico ready` page with progress and opens the chat automatically once the model is ready. If that download fails or stops, the page offers `Open Pico Settings` on the same Mac; from another device it asks the person running Pico to retry.
 6. If you want LAN access, leave `Allow local network connections` on.
    With that setting on, Pico AI Server binds to `0.0.0.0`.
 7. If you want local-only access, turn `Allow local network connections` off in the native app settings.
@@ -57,7 +58,7 @@ curl http://127.0.0.1:11434/hostname
   **Fix:** Turn the setting on and test again from the other device.
 - **Symptom:** The WebUI opens, but no model is usable.
   **Cause:** No model is available yet.
-  **Fix:** Open the `Models` tab in the native app and wait for a model to become available.
+  **Fix:** Open the `Models` tab in the native app and wait for a model to become available. If a setup download failed, the `Open Pico Settings` link on the `Getting Pico ready` page (same Mac only) jumps to the model settings.
 - **Symptom:** Setup reports that the server could not start.
   **Cause:** Pico AI Server could not bind its port.
   **Fix:** Use the retry option on the startup page. Before it continues, Pico verifies that this instance actually bound the port. If it keeps failing, make sure no other app — or another copy of Pico AI Server — is already using port `11434`.
