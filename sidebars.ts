@@ -57,6 +57,7 @@ const sidebars: SidebarsConfig = {
         'reference/models/models-api',
         'reference/chat/chat-api',
         'reference/chat/generate-api',
+        'reference/conversations/conversations-api',
         'reference/openresponses-api',
         'reference/embeddings/embeddings-api',
       ],

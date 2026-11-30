@@ -29,6 +29,12 @@ Open `http://127.0.0.1:11434/` to reach it. At least one model should be availab
 
 When you leave `Custom instructions` unset, a new chat copies the server's [default system prompt](../getting-started/default-system-prompt.md) in as its first system message, and the `Custom instructions` field shows that default as its placeholder. Turn on `Start new chats without instructions` to start new chats blank instead. A later change to the server default reaches new chats only.
 
+## Where your chats are stored
+
+When the admin enables user accounts (**Require Sign-In**, in the **Accounts** settings tab), the bundled web chat saves your conversations on the server under your account, and they sync across your open browser windows. See the [Conversations API](../../reference/conversations/conversations-api.md) for how a client stores and reads those chats.
+
+With user accounts off, server-side chat storage is unavailable: the Conversations API answers `501`.
+
 ## Verify it worked
 
 You can send a message, get a response, and find the conversation again in the sidebar. Try switching models and sending the same question again — the model selector shows which model answers.
