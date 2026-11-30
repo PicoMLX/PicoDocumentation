@@ -5,32 +5,24 @@ sidebar_position: 1
 
 LAN Mode is controlled by the `Allow local network connections` setting in the native app. When that setting is on, Pico AI Server listens on every interface. When it is off, only the local Mac can connect.
 
-The default port is `11434`. A client on another device needs a routed path to the host Mac — same Wi-Fi or wired LAN is the simple case.
+The default port is `7426`. A client on another device needs a routed path to the host Mac — same Wi-Fi or wired LAN is the simple case.
 
 ## Turn on LAN sharing
 
 1. Open Settings and select the **Server** tab.
 2. Turn on `Allow local network connections`.
-3. Click `Apply and Restart Server`.
-4. Copy the server address from the menu extra, or query it with:
-
-   ```bash
-   curl http://127.0.0.1:11434/ip
-   ```
-
-5. From another device on the same network, test:
-
-   ```bash
-   curl http://SERVER:11434/v1/models
-   ```
-
-   Replace `SERVER` with the address from step 4.
-
-6. If that works, your LAN path is good enough for client setup.
+3. Click `Apply and Restart Server`. If the server is stopped, click `Apply and Start Server`.
+4. Copy the server address from the menu bar.
 
 ## Verify it worked
 
-The second device gets a JSON response from `GET /v1/models`. To see the full experience, load `http://SERVER:11434/` in a browser on that device — the WebUI should appear.
+From another device on the same network, check that the server is reachable. Replace `SERVER` with the host name or IP address you copied, and use the configured port if it differs from the default.
+
+```bash
+curl --fail --head http://SERVER:7426/
+```
+
+Expect `HTTP/1.1 200 OK`. This check works with **Require Sign-In** on. To list models or send chat requests from another app, follow [Connect a Client](../getting-started/connect-a-client.md). To open the browser chat, load `http://SERVER:7426/` on the other device when Web Chat is enabled.
 
 ## Troubleshooting
 
@@ -42,9 +34,10 @@ The second device gets a JSON response from `GET /v1/models`. To see the full ex
   **Fix:** Move both devices to the main LAN, or use a manually routed network.
 - **Symptom:** Devices on different VLANs cannot connect.
   **Cause:** Inter-VLAN routing or firewall rules may block the port.
-  **Fix:** Verify that TCP `11434` is allowed from the client network to the host Mac.
+  **Fix:** Verify that TCP `7426` is allowed from the client network to the host Mac.
 
 ## Next steps
 
+- [Accounts and Tool Permissions](../accounts-and-tool-permissions.md)
 - [Hostnames, IP Addresses, and What to Copy](./hostnames-ip-addresses-and-what-to-copy.md)
 - [Bonjour Discovery](./bonjour-discovery.md)

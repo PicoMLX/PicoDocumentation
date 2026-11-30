@@ -5,36 +5,36 @@ sidebar_position: 2
 
 Use this page when you need a stable server address for another person or another app. Pico AI Server exposes helper endpoints for both host name and IP address, and the menu extra copies an IP-based server address by default.
 
-Pico AI Server must be running. If you are sharing to another device, LAN Mode must be on.
+Pico AI Server must be running. Turn on **Allow local network connections** to connect from another device. With **Require Sign-In** on, add `-H "Authorization: Bearer YOUR_API_KEY"` to the commands below and replace `YOUR_API_KEY` with your account's key. See [Connect a Client](../getting-started/connect-a-client.md).
 
 ## Choose an address to share
 
 1. Query the current host name:
 
    ```bash
-   curl http://127.0.0.1:11434/hostname
+   curl -fsS http://127.0.0.1:7426/hostname
    ```
 
 2. Query the current IP address:
 
    ```bash
-   curl http://127.0.0.1:11434/ip
+   curl -fsS http://127.0.0.1:7426/ip
    ```
 
 3. Compare both values, then decide which one to share:
    - Prefer a host name when your clients resolve local names reliably.
    - Prefer the IP-based server address when you need the least surprising copy-and-paste result. The menu extra copy button uses an IP-based address.
-4. When you share the address, include the scheme and port, for example `http://192.168.x.y:11434`.
+4. When you share the address, include the scheme and port, for example `http://192.168.1.20:7426`. Share the port shown in **Settings** → **Server** if it differs from the default.
 
 ## Verify it worked
 
 Use the address you chose from another device:
 
 ```bash
-curl http://SERVER:11434/v1/models
+curl -fsS http://SERVER:7426/v1/models
 ```
 
-Replace `SERVER` with the address you shared. If it returns JSON, the chosen server address is good enough for client setup.
+Replace `SERVER` with the host name or IP address you shared, and use that server's port. A successful response returns the model list as JSON.
 
 ## Troubleshooting
 

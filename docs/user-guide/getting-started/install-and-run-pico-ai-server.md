@@ -3,9 +3,9 @@ title: Install and Run Pico AI Server
 sidebar_position: 1
 ---
 
-This page gets Pico AI Server running and proves the WebUI and API are alive. The goal is simple: start the server, open the browser chat, and confirm the default endpoint responds on port `11434`.
+This page gets Pico AI Server running and proves the WebUI and API are alive. The goal is simple: start the server, open the browser chat, and confirm the default endpoint responds on port `7426`.
 
-Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX, which requires an M-series chip, so Intel Macs are not supported. The default server port is `11434`.
+Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX, which requires an M-series chip, so Intel Macs are not supported. The default server port is `7426`.
 
 ## Start the server
 
@@ -18,7 +18,7 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
    During setup you can prepare invitations for several people at once. Pico creates a separate, personalized invitation for each person as an email draft; if a draft fails, you can retry it.
 4. On the Ready page, set `Open Pico at login` and, with network access, `Keep This Mac Awake`, then click `Start Server`.
 5. Click `Open Web UI`.
-   Pico opens the WebUI at `http://localhost:11434/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
+   Pico opens the WebUI at `http://localhost:7426/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
    If setup's chat model is still downloading when setup finishes, Pico opens a `Getting Pico ready` page with progress and opens the chat automatically once the model is ready. If that download fails or stops, the page offers `Open Pico Settings` on the same Mac; from another device it asks the person running Pico to retry.
 6. If you want LAN access, leave `Allow local network connections` on.
    With that setting on, Pico AI Server binds to `0.0.0.0`.
@@ -31,19 +31,13 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 
 ## Verify it worked
 
-Run:
+Check that the server is listening. This check also works with **Require Sign-In** on.
 
 ```bash
-curl http://127.0.0.1:11434/v1/models
+curl --fail --head http://127.0.0.1:7426/
 ```
 
-If you get a JSON response, the server is up. If you also open `http://127.0.0.1:11434/`, the WebUI should load in your browser.
-
-To see the host name Pico AI Server reports for the Mac, ask the server directly:
-
-```bash
-curl http://127.0.0.1:11434/hostname
-```
+Expect `HTTP/1.1 200 OK`. Use the port shown in **Settings → Server** if you changed it. Open `http://127.0.0.1:7426/` in your browser to verify Web Chat. To verify your account key and list available models, follow [Connect a Client](./connect-a-client.md#verify-it-worked).
 
 ## Troubleshooting
 
@@ -61,7 +55,7 @@ curl http://127.0.0.1:11434/hostname
   **Fix:** Open the `Models` tab in the native app and download a model; see [Download and Manage Models](./download-and-manage-models.md). If a setup download failed, the `Open Pico Settings` link on the `Getting Pico ready` page (same Mac only) jumps to the model settings.
 - **Symptom:** Setup reports that the server could not start.
   **Cause:** Pico AI Server could not bind its port.
-  **Fix:** Use the retry option on the startup page. Before it continues, Pico verifies that this instance actually bound the port. If it keeps failing, make sure no other app — or another copy of Pico AI Server — is already using port `11434`.
+  **Fix:** Use the retry option on the startup page. Before it continues, Pico verifies that this instance actually bound the port. If it keeps failing, make sure no other app — or another copy of Pico AI Server — is already using port `7426`.
 
 ## Next steps
 

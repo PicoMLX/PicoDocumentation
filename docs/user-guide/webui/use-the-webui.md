@@ -5,14 +5,14 @@ sidebar_position: 1
 
 The WebUI is the browser chat served from the root URL. It gives you a chat landing screen, a conversation sidebar, file attachments, a model selector, and a local settings dialog for day-to-day use.
 
-Open `http://127.0.0.1:11434/` to reach it. At least one model should be available.
+Open `http://127.0.0.1:7426/` to reach it. At least one model should be available.
 
 ## Chat in the browser
 
 1. Open the WebUI in your browser:
 
    ```bash
-   open http://127.0.0.1:11434/
+   open http://127.0.0.1:7426/
    ```
 
 2. Start from the chat landing screen or use `New chat`.
@@ -35,6 +35,12 @@ When the admin enables user accounts (**Require Sign-In**, in the **Accounts** s
 
 With user accounts off, server-side chat storage is unavailable: the Conversations API answers `501`.
 
+## See what the server records
+
+When Web Chat displays **What This Server Records**, review which request details the server keeps and for how long. Choose **OK** to dismiss it. Web Chat shows the notice again if the administrator increases recording. With sign-in on, your account remembers the dismissal across devices. With sign-in off, the browser remembers it.
+
+The notice covers request metadata. The conversation messages described above are stored separately. See [Request History settings](../getting-started/configure-settings.md#choose-what-request-history-records) or the [recording notice endpoint](../../reference/endpoint-summary.md#recording-notice).
+
 ## Verify it worked
 
 You can send a message, get a response, and find the conversation again in the sidebar. Try switching models and sending the same question again — the model selector shows which model answers.
@@ -54,5 +60,5 @@ You can send a message, get a response, and find the conversation again in the s
 ## Next steps
 
 - [Preview Rich Content in Chat](./preview-rich-content.md)
-- [Open Web Chat and Launch Client Apps](./open-web-chat-and-launch-client-apps.md)
+- [Open Pico Web Chat](./open-web-chat-and-launch-client-apps.md)
 - [Chat API](../../reference/chat/chat-api.md)

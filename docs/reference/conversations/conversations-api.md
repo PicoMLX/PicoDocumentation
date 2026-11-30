@@ -128,7 +128,7 @@ List routes answer with OpenAI's list envelope. Lists come back whole, so `has_m
 Required: `id` (a lowercase UUID v4) and `name`. Optional: `pinned`, `group_id`, `settings`, `metadata`, and `fork_from` to copy items from another chat.
 
 ```bash
-curl http://127.0.0.1:11434/v1/conversations \
+curl http://127.0.0.1:7426/v1/conversations \
   -H "Authorization: Bearer $PICO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -156,7 +156,7 @@ To fork another chat, send `fork_from` with the source `conversation_id`, the `i
 A partial update: an omitted field stays, and `null` clears it. `settings` is patched per key, where a `null` value removes that key. Accepts `name`, `pinned`, `group_id`, `current_item_id`, `settings`, `metadata`, and `if_version`.
 
 ```bash
-curl http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d \
+curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d \
   -H "Authorization: Bearer $PICO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "name": "Renamed chat", "pinned": true }'
@@ -167,7 +167,7 @@ curl http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7
 Deletes the chat and its items for good. The `forks` query parameter decides what happens to its forks: `keep` (the default) hands each direct fork the deleted chat's own fork origin; `delete` removes the forks too. The answer lists every conversation that was removed in `deleted_ids`.
 
 ```bash
-curl -X DELETE "http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d?forks=keep" \
+curl -X DELETE "http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d?forks=keep" \
   -H "Authorization: Bearer $PICO_API_KEY"
 ```
 
@@ -178,7 +178,7 @@ curl -X DELETE "http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-
 Returns every item on every branch, earliest first. The first release has no other listing, so the `branches=all` query parameter is required.
 
 ```bash
-curl "http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/items?branches=all" \
+curl "http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/items?branches=all" \
   -H "Authorization: Bearer $PICO_API_KEY"
 ```
 
@@ -187,7 +187,7 @@ curl "http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c
 All items land, or none do. Each item needs `id`, `role`, `message_type`, `content` (one `input_text` or `output_text` part), and `timestamp_ms`; `parent_id` is required for every item except the root.
 
 ```bash
-curl http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/items \
+curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/items \
   -H "Authorization: Bearer $PICO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -212,7 +212,7 @@ A partial edit. A new `parent_id` moves the item. An item's `id`, `role`, and `m
 Without `cascade=true`, an item that has children is refused with `409 has_children`. The answer is the conversation (whose `current_item_id` may have moved) with `deleted_ids`.
 
 ```bash
-curl -X DELETE "http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/items/1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f?cascade=true" \
+curl -X DELETE "http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/items/1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f?cascade=true" \
   -H "Authorization: Bearer $PICO_API_KEY"
 ```
 
@@ -221,7 +221,7 @@ curl -X DELETE "http://127.0.0.1:11434/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-
 Groups organize chats in the sidebar. Create one with a client-made `id` and a `name`; rename it by posting a new `name` to its path; delete it to ungroup its chats (the chats stay).
 
 ```bash
-curl http://127.0.0.1:11434/v1/conversation_groups \
+curl http://127.0.0.1:7426/v1/conversation_groups \
   -H "Authorization: Bearer $PICO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -235,7 +235,7 @@ curl http://127.0.0.1:11434/v1/conversation_groups \
 `GET /v1/conversation_events` streams the caller's change notices as Server-Sent Events until the client hangs up or the server stops. A notice names *what* changed, never the data, so a client reloads what it shows whenever a stream opens — nothing is replayed. A keep-alive comment comes first and then every 15 seconds.
 
 ```bash
-curl -N http://127.0.0.1:11434/v1/conversation_events \
+curl -N http://127.0.0.1:7426/v1/conversation_events \
   -H "Authorization: Bearer $PICO_API_KEY"
 ```
 

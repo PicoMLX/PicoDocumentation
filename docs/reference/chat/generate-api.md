@@ -16,7 +16,7 @@ The request body is a JSON object with these fields:
 | --- | --- | --- | --- |
 | `prompt` | string | Yes | Must not be empty |
 | `model` | string | No | Current build falls back to the configured default model if omitted |
-| `system` | string | No | Replaces the server's default system prompt for this request |
+| `system` | string | No | A nonempty value replaces the server's default system prompt. Omit it or send an empty string to use the server default |
 | `images` | array of strings | No | Base64-encoded images, for models that accept images |
 | `think` | boolean | No | Turns the model's thinking on or off |
 | `stream` | boolean | No | Omitted means streaming, as in Ollama |
@@ -72,7 +72,7 @@ The response does not include `load_duration` or `context`.
 ### Non-streaming request
 
 ```bash
-curl http://127.0.0.1:11434/api/generate \
+curl http://127.0.0.1:7426/api/generate \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -103,7 +103,7 @@ Example response
 ### Streaming request
 
 ```bash
-curl -N http://127.0.0.1:11434/api/generate \
+curl -N http://127.0.0.1:7426/api/generate \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -124,7 +124,7 @@ Example output
 ```python
 from ollama import Client
 
-client = Client(host="http://127.0.0.1:11434")
+client = Client(host="http://127.0.0.1:7426")
 result = client.generate(model="MODEL_NAME", prompt="Say hello in one sentence.")
 print(result.response)
 ```
@@ -146,6 +146,6 @@ Errors use the Ollama form:
 ```
 
 ## Edge cases
-- This route offers no tools. The model answers without Pico's built-in tools or connected MCP servers. Use `/api/chat` or `/v1/responses` when the model needs tools.
+- The single-prompt request offers no tools. Use `/api/chat` or `/v1/responses` when the model needs tools.
 - If `stream` is omitted, the answer streams. `/api/chat` in Pico AI Server handles an omitted `stream` as non-streaming.
-- A request that sends a chat `messages` array instead of `prompt` gets the same answer as `/api/chat`. Earlier versions of Pico AI Server handled every `/api/generate` request that way. New clients should send `prompt`.
+- For compatibility with earlier Pico AI Server versions, a request with a chat `messages` array and no `prompt` follows the `/api/chat` contract. Send `prompt` to receive the generate response documented here.

@@ -19,7 +19,7 @@ Send three requests in parallel and confirm each one returns its own HTTP status
 ```bash
 for i in 1 2 3; do
   curl -sS -o /dev/null -w "request $i: HTTP %{http_code}\n" \
-    http://127.0.0.1:11434/v1/chat/completions \
+    http://127.0.0.1:7426/v1/chat/completions \
     -H "Content-Type: application/json" \
     -d '{
       "model": "MODEL_NAME",

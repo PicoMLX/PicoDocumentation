@@ -3,7 +3,7 @@ title: Download Models During Setup
 sidebar_position: 4
 ---
 
-Pico AI Server downloads models onto your Mac. The first-run flow offers a recommended set, and a Downloads window shows progress for anything you add later. The goal here is simple: install a chat model and confirm the server lists it on port `11434`.
+Pico AI Server downloads models onto your Mac. The first-run flow offers a recommended set, and a Downloads window shows progress for anything you add later. The goal here is simple: install a chat model and confirm the server lists it on port `7426`.
 
 ## Download a model during setup
 
@@ -34,8 +34,10 @@ When a download starts — during setup or later from Settings — a compact Dow
 After a chat model finishes downloading, confirm the server lists it:
 
 ```bash
-curl http://127.0.0.1:11434/v1/models
+curl -fsS http://127.0.0.1:7426/v1/models
 ```
+
+With **Require Sign-In** on, send your API key as shown in [Connect a Client](./connect-a-client.md).
 
 The model you downloaded should appear in the JSON response. These endpoints only list installed models; they do not download anything (see [Models API](../../reference/models/models-api.md)).
 

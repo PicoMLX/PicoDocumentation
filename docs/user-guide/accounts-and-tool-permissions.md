@@ -39,7 +39,7 @@ In the **Tools** tab's **Role permissions** section, set the **Admins** and **No
 
 - **All enabled tools** — the role can call any tool you've turned on in the **Tools** tab. This is the starting point for both roles.
 - **Read-only tools** — the role can call only tools that read; tools that write files, send non-GET web requests, drive the browser, or change Calendar, Reminders, or Contacts are withheld.
-- **Custom** — you pick the exact actions the role may call. A custom list names the actions explicitly, so a tool you add later is excluded until you select it. That default-closed behavior keeps a new or newly updated tool from quietly widening a restricted role.
+- **Custom** — you select the tool actions the role may call. New actions require an explicit selection.
 
 Role limits only make sense once people sign in. With **Require Sign-In** off, everyone connects the same anonymous way, so the role controls stay visible but disabled, next to a **Set up accounts** link that points you back to sign-in. Your saved policies are preserved while sign-in is off and take effect again when you turn it back on.
 
@@ -50,7 +50,7 @@ A role's policy shapes both what a caller sees and what actually runs:
 - Restricted tools are filtered out of the tool list that chat requests and MCP clients receive, so a model in that role is never offered a tool it may not use.
 - Before any tool runs, Pico rechecks the current account, role, policy, and the global tool switches — including for a call that was approved earlier. A tool that leaves a role's allowance between approval and execution does not run.
 
-The effect is the same whether the request comes over the chat API or through `/mcp`: one policy governs the tools a role can reach on either path.
+The role policy applies to both chat and `/mcp`. With **Skills** enabled, both roles can use `load_skill` and `load_skill_reference`, including with **Custom** or **Read-only tools** selected. A shared skill can describe a restricted tool. The role policy still governs calls to that tool.
 
 ## Verify it worked
 
@@ -62,7 +62,7 @@ In the **Accounts** tab:
 From a client that signs in as a person, list the models the server offers, sending that person's API key:
 
 ```bash
-curl http://127.0.0.1:11434/v1/models \
+curl http://127.0.0.1:7426/v1/models \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 

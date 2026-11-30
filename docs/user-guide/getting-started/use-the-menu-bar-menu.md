@@ -16,7 +16,9 @@ The menu behaves like any standard macOS menu, so you can also move through it w
 
 ## Status at the top
 
-The top of the menu shows a live status area: the current server status and a button that starts or stops the server. The button reads **Stop** while the server is running and **Start** while it is stopped. While the server is running, the status area also shows an IP-based server address with a copy button. Below the server status it shows `Memory`, `GPU`, `Inference`, `Models in Memory` and `Downloads` sections, and a `Mac Cluster` section when this Mac is in a cluster. The status area keeps refreshing while the menu is open; if it is taller than your screen it scrolls, and the commands below it stay in place, so a command never moves out from under the pointer while you are reaching for it.
+The top of the menu shows a live status area: the current server status and a button that starts or stops the server. The button reads **Stop** while the server is running and **Start** while it is stopped. While the server is running, the status area also shows an IP-based server address with a copy button. Below the server status, the menu shows `Memory` and `Models in Memory`. When applicable, it also shows `Mac Cluster`, `Inference`, and `Downloads`. The status area keeps refreshing while the menu is open; if it is taller than your screen it scrolls, and the commands below it stay in place, so a command never moves out from under the pointer while you are reaching for it.
+
+After a fatal MLX error, a badge appears on the menu bar icon and the next launch shows a notice above server status. If Pico skipped loading the default model at startup, the notice names the model. You can still load it manually. Choose **Dismiss** to clear the notice.
 
 ## Commands
 
@@ -36,12 +38,12 @@ Commands that have a keyboard shortcut show it next to the command name. While t
 
 ## Verify it worked
 
-With the server running, open the menu and choose **Open Pico Web Chat**. Your browser opens Pico's built-in web chat at `http://localhost:11434/` (the default server port). If you changed the `Port` in settings, the command opens that port instead.
+With the server running, open the menu and choose **Open Pico Web Chat**. Your browser opens Pico's built-in web chat at `http://localhost:7426/` (the default server port). If you changed the `Port` in settings, the command opens that port instead.
 
 To confirm that address independently, open the same URL yourself (use your configured port if you changed it):
 
 ```bash
-open http://localhost:11434/
+open http://localhost:7426/
 ```
 
 If the web chat loads in both cases, the menu command is working.

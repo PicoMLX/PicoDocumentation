@@ -1,45 +1,39 @@
 ---
-title: Open Web Chat and Launch Client Apps
+title: Open Pico Web Chat
 sidebar_position: 2
 ---
 
-Pico AI Server gives you two launch paths: the browser-based WebUI at the root URL, and the native app's `Open Chat Client` action. Use the browser when you want the built-in chat. Use `Open Chat Client` when you want Pico to launch another app or URL instead.
+Open the built-in browser chat from the menu bar and choose which models it offers. To connect another app, use the server address and API settings in [Connect a Client](../getting-started/connect-a-client.md).
 
-Pico AI Server must be running. The built-in WebUI address is `http://127.0.0.1:11434/`.
+## Open Web Chat
 
-## Set the launch target
+1. Start Pico AI Server.
+2. In the menu bar, choose **Open Pico Web Chat**. Pico opens the chat in your default browser using the server's configured port.
 
-1. Open the built-in browser chat:
+You can also open it directly. Use the port shown in **Settings → Server** if you changed it.
 
-   ```bash
-   open http://127.0.0.1:11434/
-   ```
+```bash
+open http://127.0.0.1:7426/
+```
 
-2. Open the native app settings.
-3. In `Web Chat`, find `Default Client`.
-4. Choose one of the built-in launch targets:
-   - `Pico Web Chat`
-   - `Bolt AI`
-   - `Open WebUI`
-   - `Open WebUI on Docker`
-5. If none of those fit, add a custom link with `Name` and `URL`, then save it.
-6. Use the menu extra and choose `Open Chat Client`.
+## Choose which models Web Chat offers {#set-the-launch-target}
+
+In **Settings → Server → Web Chat**, turn on **Enable Web Chat** if needed and apply the change to restart the server. Use **Model selection** to choose which models the chat offers. The current server also serves the chat at its root URL when **Enable Web Chat** is off.
+
+- **Default Model Only** uses the model chosen in **Settings → Inference**.
+- **Allow Model Selection** lets people choose from available models in Web Chat.
+
+Changing **Model selection** takes effect immediately.
 
 ## Verify it worked
 
-The chosen client opens when you use `Open Chat Client`. If `Pico Web Chat` is selected, the browser should open the built-in WebUI. Switch `Default Client` and test `Open Chat Client` again to confirm the setting sticks.
+Choose **Open Pico Web Chat** and confirm the chat opens on the configured port. Send a message to verify that the selected model responds.
 
 ## Troubleshooting
 
-- **Symptom:** `Open Chat Client` opens the wrong destination.
-  **Cause:** `Default Client` still points at another saved link.
-  **Fix:** Change it in the native app settings and save the new selection.
-- **Symptom:** A custom link does nothing.
-  **Cause:** The URL is invalid or the target app is not installed.
-  **Fix:** Re-enter the URL and test it directly first.
-- **Symptom:** The WebUI behaves differently between browsers.
-  **Cause:** WebUI settings are stored locally in browser storage.
-  **Fix:** Recheck the settings dialog in the browser you are using.
+- If **Open Pico Web Chat** is dimmed, start the server and reopen the menu.
+- If the browser cannot connect, check that the address uses the port shown in **Settings → Server**.
+- If the chat opens without a model, check that an installed model is selected under **Settings → Inference → Default model**.
 
 ## Next steps
 

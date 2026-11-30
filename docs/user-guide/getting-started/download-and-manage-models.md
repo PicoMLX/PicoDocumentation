@@ -61,8 +61,10 @@ A model you linked from LM Studio appears here marked `Linked from LM Studio`. T
 After a download finishes, the model appears under `On This Mac` and is served at the API. Confirm it with:
 
 ```bash
-curl http://127.0.0.1:11434/v1/models
+curl -fsS http://127.0.0.1:7426/v1/models
 ```
+
+With **Require Sign-In** on, send your API key as shown in [Connect a Client](./connect-a-client.md).
 
 The downloaded model's ID should appear in the JSON response. If it does, any connected client can select it.
 

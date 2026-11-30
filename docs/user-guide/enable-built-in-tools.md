@@ -16,7 +16,7 @@ This page shows how to enable built-in tools and uses the **System Info** tool a
 2. Select the **Tools** tab.
 3. Turn on the individual tools you want to make available to models.
 
-Only enabled tools are offered to the model. A tool you leave off is never advertised, so a model cannot call it.
+Tools must be enabled before Pico can offer them to a model. A request can see a smaller set based on the caller's role, the endpoint's approval rules, and automatic tool selection.
 
 ## Which tools are on by default
 
@@ -30,6 +30,12 @@ Tools that read personal data or need a system permission stay **off until you t
 - **Weather** — requests access to your location.
 
 Turn these on only when you want them. Turning one on asks macOS for the matching permission: location for Weather, Apple Music for Music.
+
+## Use skills in chat
+
+With **Skills** enabled, a tool-capable model can load instructions from `SKILL.md` files. Pico uses bundled skills, skills you install, and skills exported by PicoXcodeBridge. Enabled MCP servers can supply standalone skills and skills linked to their tools. To open the local skills folder on your Mac, click **Show in Finder** on the **Skills** row in **Settings** → **Tools**.
+
+When the ColBERT model is available and **Select tools automatically** is on, Pico can rank large skill lists using the first user message with text. It reuses those lists for later turns while the catalog and selector stay the same. When tool choice is automatic and Pico runs the tools, the model can use `search_tools` to find skills left out of the initial lists and `load_skill` to read their instructions. See [Configure Settings](./getting-started/configure-settings.md).
 
 ## The System Info tool
 
@@ -47,7 +53,7 @@ System Info ships enabled by default. You can turn it on or off in the **Tools**
 With a tool-capable model installed and the **System Info** tool enabled, ask a question that needs host details. From the Web Chat, or over the API:
 
 ```bash
-curl http://127.0.0.1:11434/v1/chat/completions \
+curl http://127.0.0.1:7426/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "MODEL_NAME",
@@ -70,7 +76,9 @@ The model calls the System Info tool and answers with your machine's model, chip
 
 Enabling a tool does two things at once: it offers the tool to your models during chat, and it makes the tool available to apps that connect to Pico AI Server over MCP at the `/mcp` endpoint. There is no separate "expose to MCP" switch — a tool's own switch is the sharing control. A tool you leave off is never advertised on either path.
 
-Each MCP client connects as the signed-in user and sees the enabled tools that user's role permits (see **Role permissions** in the same tab). A warning under the switches notes that connected apps can use every enabled tool.
+With **Require Sign-In** on, MCP clients connect as the signed-in user and see the tools their role permits. With sign-in off, they connect without credentials and see the enabled tools. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md) and the [MCP endpoint](../reference/endpoint-summary.md#mcp).
+
+With **Skills** enabled, clients that support the MCP Skills capability can list shared skills and read their files. Pico shares the bundled `presentation-guidance` skill and tool skills whose packages explicitly opt in to MCP sharing.
 
 ## Tools that need approval
 

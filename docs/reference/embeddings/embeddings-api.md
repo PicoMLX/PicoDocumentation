@@ -43,7 +43,7 @@ Current defaults
 Use this negative check to confirm the current build does not expose the public OpenAI-compatible embeddings route:
 
 ```bash
-curl -i http://127.0.0.1:11434/v1/embeddings \
+curl -i http://127.0.0.1:7426/v1/embeddings \
   -H "Content-Type: application/json" \
   -d '{
     "model": "sentence-transformers/msmarco-bert-base-dot-v5",

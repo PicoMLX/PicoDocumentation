@@ -9,34 +9,26 @@ Pico AI Server must be running. For another device on your LAN, `Allow local net
 
 ## Connect the client
 
-1. Get the server address.
-   The menu extra shows an IP-based server address and offers a copy button while the server is running.
-2. If you need to look it up by API, use one of these helpers:
+1. Get the server address. On the same Mac, use `127.0.0.1`. For a client on another device, copy the IP-based address from the menu bar while the server is running.
+2. Choose the base URL your client expects:
+   - OpenAI-compatible client: `http://SERVER:7426/v1`
+   - OpenResponses client: `http://SERVER:7426/v1`
+   - Ollama-compatible client: `http://SERVER:7426`
+   - Browser chat: `http://SERVER:7426/`
 
-   ```bash
-   curl http://127.0.0.1:11434/hostname
-   curl http://127.0.0.1:11434/ip
-   ```
-
-3. Choose the base URL your client expects:
-   - OpenAI-compatible client: `http://SERVER:11434/v1`
-   - OpenResponses client: `http://SERVER:11434/v1`
-   - Ollama-compatible client: `http://SERVER:11434`
-   - Browser chat: `http://SERVER:11434/`
-
-   Replace `SERVER` with the host name or IP address you plan to share.
-
-4. Test the connection before you send chat:
-
-   ```bash
-   curl http://SERVER:11434/v1/models
-   ```
-
-5. If the list loads, move on to chat or responses.
+   Replace `SERVER` with the host name or IP address. Use the port shown in **Settings → Server** if it differs from the default.
+3. If **Require Sign-In** is on, enter your account's API key in the client. In the native app, an administrator can find keys under **Settings → Accounts → People**. Pico accepts either `Authorization: Bearer YOUR_API_KEY` or `X-API-Key: YOUR_API_KEY` on API requests. [Accounts and Tool Permissions](../accounts-and-tool-permissions.md)
 
 ## Verify it worked
 
-Your client can reach `GET /v1/models` and receives JSON. If the list is empty, the connection still worked; it only means no model is available yet.
+List the models before you send a chat request. Replace `SERVER` with the host name or IP address and `YOUR_API_KEY` with the key for your account. If **Require Sign-In** is off, leave out the `-H` argument.
+
+```bash
+curl --fail-with-body --include http://SERVER:7426/v1/models \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+Expect `200 OK` and a JSON object with a `data` array. An empty array means you connected successfully and have no models available yet. A `401 Unauthorized` means Pico requires a valid API key. Check the key in **Settings → Accounts**, then retry.
 
 ## Troubleshooting
 
