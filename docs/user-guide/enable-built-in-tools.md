@@ -4,7 +4,7 @@ sidebar_position: 3
 description: Turn on Pico AI Server's built-in tools, including the system info tool, and expose them to your models and to MCP clients.
 ---
 
-Pico AI Server ships with **built-in tools** that a model can call during a conversation. When a tool-capable model decides it needs one, Pico AI Server runs the tool locally and feeds the result back into the model's answer — no external service required.
+Pico AI Server ships with **built-in tools** that a model can call during a conversation. When a tool-capable model decides it needs one, Pico AI Server runs the tool and feeds the result back into the model's answer. Some tools, such as the calculator and System Info, run entirely on your Mac; others, such as web search and web fetch, reach out to the internet on your behalf.
 
 Built-in tools are separate from the tools you connect through the Model Context Protocol (MCP). MCP connects Pico to *external* servers; built-in tools run *inside* Pico AI Server. Both are managed in Pico's settings, in the **Tools** tab, where you enable or disable them as needed.
 
@@ -18,12 +18,25 @@ This page shows how to enable built-in tools and uses the **System Info** tool a
 
 Only enabled tools are offered to the model. A tool you leave off is never advertised, so a model cannot call it.
 
+## Which tools are on by default
+
+Pico AI Server enables its general-purpose tools automatically the first time you run it, so a tool-capable model can use them without any setup. The tools that are on by default include **web search**, **web fetch**, **Maps**, a **calculator**, the current **time**, **skills**, and **System Info**.
+
+Your own choices always win. Once you turn a tool on or off in the **Tools** tab, Pico AI Server remembers that preference and applies it on every launch, regardless of the default.
+
+Tools that read personal data or need a system permission stay **off until you turn them on**, so Pico never reaches into private data on your behalf. These opt-in tools include:
+
+- **Music** — searching Apple Music checks your Apple Music authorization, even for catalog lookups.
+- **Weather** — requests access to your location.
+
+Turn these on only when you want them. Turning one on asks macOS for the matching permission: location for Weather, Apple Music for Music.
+
 ## The System Info tool
 
 The **System Info** tool lets a model ask about the Mac it is running on. When enabled, the model can report details such as:
 
 - **Hardware** — Mac model identifier, chip name, architecture, CPU core counts (total, performance, and efficiency), and thermal state
-- **Memory** — physical RAM, an available-memory estimate, and MLX active, cache, and peak usage
+- **Memory** — physical RAM, an available-memory estimate, and MLX active, cache, peak, and cache-limit figures (the cache limit is the ceiling MLX keeps its reusable buffer cache under)
 - **Operating system** — name, version, and build
 - **Host app** — Pico AI Server's name, version, and build
 
@@ -53,16 +66,33 @@ The model calls the System Info tool and answers with your machine's model, chip
 - The reply names your actual Mac model, chip, and RAM — not a generic or made-up machine.
 - With the **System Info** tool turned **off**, the same question can no longer be answered from live host data.
 
-## Expose your tools to MCP clients
+## Share tools with connected apps
 
-The **Tools** tab also has an **Expose enabled tools to MCP clients** toggle. Turn it on to let external MCP clients reach the tools you have enabled, in addition to your own models using them during generation.
+Enabling a tool does two things at once: it offers the tool to your models during chat, and it makes the tool available to apps that connect to Pico AI Server over MCP at the `/mcp` endpoint. There is no separate "expose to MCP" switch — a tool's own switch is the sharing control. A tool you leave off is never advertised on either path.
 
-Your enabled tools — built-in tools included — are what get exposed. Tools you leave off are never offered.
+Each MCP client connects as the signed-in user and sees the enabled tools that user's role permits (see **Role permissions** in the same tab). A warning under the switches notes that connected apps can use every enabled tool.
+
+## Tools that need approval
+
+Not every tool runs automatically. Pico AI Server sorts tools by what they can do:
+
+- **Read-only** tools, such as **System Info**, only report information. They run without asking.
+- **Tools that change something** — writing or deleting files, sending a non-GET web request, browser actions that click or type, or writing to Calendar, Reminders, or Contacts — require approval before they run.
+
+A plain `/v1/chat/completions`, Ollama, or Responses request that does not opt into approvals is offered only the tools that need no approval. To let a client use tools that need approval, use the Responses MCP opt-in (see the [OpenResponses API](../reference/openresponses-api.md)) or Pico's built-in Web Chat, which prompts you before each such call and offers an **Always allow** option.
+
+## Connect external MCP servers
+
+The **Tools** page also lists the external MCP servers Pico connects to. Their tools appear alongside the built-in ones and follow the same approval rules.
+
+- **Trust This Server.** Each server has a trust toggle. Pico treats an untrusted server's tools as always needing approval. A trusted server's tool runs without approval only when the tool marks itself read-only.
+- **Per-tool modes.** Open a server to set each tool to **Ask First** (the default), **Run Without Asking**, or **Off**. An **Off** tool is never offered to your models or to `/mcp` clients. **Run Without Asking** lifts approval for that one tool — your choice, not a claim about the tool. **New Tools** sets the mode for tools the server adds later.
+- **Connect Xcode** (macOS). When the companion PicoXcodeBridge app is running, the page offers **Connect Xcode**, which adds Xcode's MCP tools through the bridge. It starts with a small preset: read-only tools run without asking, build and test tools ask first, and the rest start **Off**. You can change any of them.
 
 ## Privacy and LAN access
 
 Some tools reveal information about your machine. The **System Info** tool, for example, participates in the LAN-access privacy warning: if you expose Pico AI Server over your local network, enabling it lets connecting clients learn details about your host.
 
 - Enable only the tools you actually need.
-- If you share Pico AI Server on a LAN, require an API key in the **Users** tab so untrusted clients cannot trigger tool calls.
+- If you share Pico AI Server on a LAN, turn on **Require Sign-In** in the **Accounts** tab so untrusted clients cannot trigger tool calls. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md).
 - Review the privacy warning shown in the **Tools** tab before turning on tools that expose host or network information.
