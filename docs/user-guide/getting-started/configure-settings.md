@@ -3,7 +3,7 @@ title: Configure Settings
 sidebar_position: 2
 ---
 
-Pico AI Server keeps its configuration in the native app's **Settings** window. Settings is organized into tabs along the top of the window: **General**, **Inference**, **Models**, **Library**, **Server**, **Tools**, and **Access**. This page explains what each tab controls, then walks through the two changes most admins make first: where models are stored, and the server's network behavior.
+Pico AI Server keeps its configuration in the native app's **Settings** window. Settings is organized into tabs along the top of the window: **General**, **Inference**, **Models**, **Library**, **Server**, **Tools**, and **Accounts**. This page explains what each tab controls, then walks through the two changes most admins make first: where models are stored, and the server's network behavior.
 
 Before you start, open Pico AI Server and keep a terminal ready so you can test with `curl` after a change.
 
@@ -14,12 +14,12 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 ## What each tab controls
 
 - **General** — Startup (`Open at Login`), energy (`Prevent automatic sleep while Pico is running`), and `Request History`, which controls whether Pico records request metadata and for how long.
-- **Inference** — The `Default model` used for Web Chat, Mac Cluster, and requests that omit a model; the `Default response limit` (maximum output tokens per request); and `Unload idle models after`, which frees memory when a model goes unused.
+- **Inference** — The `Default model` used for Web Chat, Mac Cluster, and requests that omit a model; the `Default system prompt`; the `Default response limit` (maximum output tokens per request); and `Unload idle models after`, which frees memory when a model goes unused.
 - **Models** — Browse, download, and manage language and embedding models.
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, Web Chat, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
-- **Tools** — Pico's `Built-in Tools` and `MCP` connections, switched with the segmented control at the top of the tab.
-- **Access** — `Require API Key`, remote dashboard access, and the list of user accounts and their API keys.
+- **Tools** — Pico's tools, role permissions, the shared and personal tool folders, and connected MCP servers, all on one page.
+- **Accounts** — `Require Sign-In`, the `People` list with each person's API key, and `Allow remote dashboard access`.
 
 ## Change where models are stored
 
@@ -47,7 +47,7 @@ The server's network settings live in the **Server** tab. Applying a change to t
    - `Allow cross-origin requests (CORS)`.
 3. Click `Apply and Restart Server`. When the server is stopped, the same button reads `Apply and Start Server`.
 
-The app saves the configuration and restarts the server. The `Model selection` choice for Web Chat takes effect immediately, without a restart.
+The app saves the configuration and restarts the server. While that restart is in flight, the button is disabled until the server finishes coming back up. The `Model selection` choice for Web Chat takes effect immediately, without a restart.
 
 ## Verify it worked
 
