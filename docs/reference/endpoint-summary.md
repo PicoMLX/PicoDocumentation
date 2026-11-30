@@ -19,7 +19,7 @@ Use this page as the cheat sheet for the current HTTP surface in Pico AI Server.
 | `POST` | `/v1/responses` | OpenResponses | Public Responses entry point |
 | `GET` | `/api/tags` | Ollama-compatible | Lists available models |
 | `POST` | `/api/chat` | Ollama-compatible | Chat |
-| `POST` | `/api/generate` | Ollama-compatible | Completion-style route using the same chat pipeline |
+| `POST` | `/api/generate` | Ollama-compatible | Single-prompt completion, without tools |
 | `GET` | `/api/version` | Ollama-compatible | Version route |
 | `GET` | `/api/ps` | Ollama-compatible | Current build reports available models with expiry times |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
@@ -61,11 +61,11 @@ If Pico AI Server is running, you get JSON back.
 | `500` | Server error | Used for internal failures and some incomplete compatibility handlers |
 
 ## Authentication
-The current build attaches auth middleware that keys off the `Require an Invitation` (user accounts) setting:
+The current build attaches auth middleware that keys off the **Require Sign-In** setting in the **Accounts** tab:
 
-- **User accounts off (default):** requests pass through with no token.
-- **User accounts on:** routes under `/v1/` and `/api/` require a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header, and a missing or invalid token answers `401`. Static web-UI files, `HEAD /`, `OPTIONS` preflight, and the cluster's model-file routes stay exempt. An `/v1/` or `/api/` path still needs a token even when it ends in a static extension such as `.json`.
+- **Require Sign-In off:** requests pass through with no token.
+- **Require Sign-In on:** every route requires a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header, and a missing or invalid token answers `401`. Static web-UI files, `HEAD /`, `OPTIONS` preflight, `/api/download-status`, and the cluster's model-file routes stay exempt. An `/v1/` or `/api/` path still needs a token even when it ends in a static extension such as `.json`.
 
 ## Edge cases
 - `GET /api/chat/completions` exists, but it is an internal helper that returns an empty `200` JSON body. Do not use it as the public Chat Completions route.
-- `Serve Pico web chat` is present in settings, but the current build still serves the root WebUI unconditionally. Treat that toggle as under validation.
+- `Enable Web Chat` is present in the Server settings tab, but the current build still serves the root WebUI unconditionally. Treat that toggle as under validation.

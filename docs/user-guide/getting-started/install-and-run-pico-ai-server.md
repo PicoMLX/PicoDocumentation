@@ -9,17 +9,25 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 
 ## Start the server
 
-1. Launch Pico AI Server.
-2. Complete the first-run flow.
-   The onboarding flow can set `Allow local network connections`, `Broadcast Bonjour`, `Open at login`, and `Prevent sleep`.
-3. Open the WebUI at `http://127.0.0.1:11434/`.
-   The onboarding flow normally opens this address for you after setup.
-4. If you want LAN access, leave `Allow local network connections` on.
+1. Launch Pico AI Server and click `Set up Pico`.
+   Click `Skip` on the Mac cluster step unless you're pairing two Macs, then pick your first model (or click `Skip`). See [Download Models During Setup](./download-models-during-setup.md).
+2. On **Who can use Pico?**, click `Create your account…`, or click `Continue without accounts…` and choose `Only This Mac` or `Allow Network Access`.
+   The setup wizard lets you create a personal account or continue without accounts, and it explains the difference between local-only and network access. If you create an account, enter your first name; a last name is optional.
+   The first account you create becomes an **administrator**. You can change account roles later in **Settings**.
+3. Invite other people (optional).
+   During setup you can prepare invitations for several people at once. Pico creates a separate, personalized invitation for each person as an email draft; if a draft fails, you can retry it.
+4. On the Ready page, set `Open Pico at login` and, with network access, `Keep This Mac Awake`, then click `Start Server`.
+5. Click `Open Web UI`.
+   Pico opens the WebUI at `http://localhost:11434/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
+   If setup's chat model is still downloading when setup finishes, Pico opens a `Getting Pico ready` page with progress and opens the chat automatically once the model is ready. If that download fails or stops, the page offers `Open Pico Settings` on the same Mac; from another device it asks the person running Pico to retry.
+6. If you want LAN access, leave `Allow local network connections` on.
    With that setting on, Pico AI Server binds to `0.0.0.0`.
-5. If you want local-only access, turn `Allow local network connections` off in the native app settings.
+7. If you want local-only access, turn `Allow local network connections` off in the native app settings.
    With that setting off, Pico AI Server binds to `127.0.0.1`.
-6. Use the menu extra when you need quick control.
-   When the server is running, it shows the status, a `Start` or `Stop` button, and an IP-based server address with a copy button.
+8. Use the menu extra when you need quick control.
+   When the server is running, it shows the status, a `Start` or `Stop` button, and an IP-based server address with a copy button. It also has a live [Inference](../monitoring/monitor-inference-activity.md) section showing which models are loaded and how fast they are generating.
+   While the server is starting up or shutting down, the status reads `Starting…` or `Stopping…` and the `Start`/`Stop` button is disabled until the transition finishes.
+   The menu extra also has a `Memory` section with a usage bar and legend. The legend breaks memory into `Apps` (everything other than the models), `Inactive` (inactive pages macOS can reclaim), `MLX` (memory the loaded models are actively using), `Cache` (reclaimable MLX memory, which the system can free under pressure), and `Free`, alongside a memory `Pressure` indicator. Use the `GB` / `%` button to switch the legend between gigabytes and percentages.
 
 ## Verify it worked
 
@@ -42,14 +50,23 @@ curl http://127.0.0.1:11434/hostname
 - **Symptom:** The browser opens a blank page or cannot connect.
   **Cause:** The server is not running yet.
   **Fix:** Use the native app or the menu extra to start the server, then reload the page.
+- **Symptom:** The `Start` or `Stop` button in the menu extra is grayed out and clicking it does nothing.
+  **Cause:** The server is mid-transition — the status shows `Starting…` or `Stopping…`, and the control is disabled while a start or stop is in flight.
+  **Fix:** Wait for the status to settle, then click again. When it reads `Server Running` or `Server Stopped`, the button re-enables on its own. If it instead reads `Server Error` (red dot), the last start or stop failed — click `Start` to try again, or open the native app to see the reported error.
 - **Symptom:** Another device on your LAN cannot connect.
   **Cause:** `Allow local network connections` is off, or the network blocks device-to-device traffic.
   **Fix:** Turn the setting on and test again from the other device.
 - **Symptom:** The WebUI opens, but no model is usable.
   **Cause:** No model is available yet.
-  **Fix:** Open the `Models` tab in the native app and wait for a model to become available.
+  **Fix:** Open the `Models` tab in the native app and download a model; see [Download and Manage Models](./download-and-manage-models.md). If a setup download failed, the `Open Pico Settings` link on the `Getting Pico ready` page (same Mac only) jumps to the model settings.
+- **Symptom:** Setup reports that the server could not start.
+  **Cause:** Pico AI Server could not bind its port.
+  **Fix:** Use the retry option on the startup page. Before it continues, Pico verifies that this instance actually bound the port. If it keeps failing, make sure no other app — or another copy of Pico AI Server — is already using port `11434`.
 
 ## Next steps
 
+- [Download Models During Setup](./download-models-during-setup.md)
 - [Configure Settings](./configure-settings.md)
+- [Download and Manage Models](./download-and-manage-models.md)
 - [Use the WebUI](../webui/use-the-webui.md)
+- [Monitor Inference Activity](../monitoring/monitor-inference-activity.md)

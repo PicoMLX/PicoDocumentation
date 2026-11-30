@@ -23,12 +23,15 @@ Open `http://127.0.0.1:11434/` to reach it. At least one model should be availab
    The current placeholder is `Type a message...`.
 6. Attach files when needed.
    Text files and PDFs are accepted. Images need a vision-capable model. Audio needs an audio-capable model.
+   When a reply contains a chart, diagram, HTML snippet, or interactive card, the WebUI can render it inline. See [Preview Rich Content in Chat](./preview-rich-content.md).
 7. Open the settings dialog when you want local chat behavior changes.
    The current sections are `General`, `Display`, `Sampling`, `Penalties`, `Import/Export`, `MCP`, and `Developer`.
 
+When you leave `Custom instructions` unset, a new chat copies the server's [default system prompt](../getting-started/default-system-prompt.md) in as its first system message, and the `Custom instructions` field shows that default as its placeholder. Turn on `Start new chats without instructions` to start new chats blank instead. A later change to the server default reaches new chats only.
+
 ## Where your chats are stored
 
-When the admin enables user accounts (`Require an Invitation`, under Settings), the bundled web chat saves your conversations on the server under your account, and they sync across your open browser windows. See the [Conversations API](../../reference/conversations/conversations-api.md) for how a client stores and reads those chats.
+When the admin enables user accounts (**Require Sign-In**, in the **Accounts** settings tab), the bundled web chat saves your conversations on the server under your account, and they sync across your open browser windows. See the [Conversations API](../../reference/conversations/conversations-api.md) for how a client stores and reads those chats.
 
 With user accounts off, server-side chat storage is unavailable: the Conversations API answers `501`.
 
@@ -50,5 +53,6 @@ You can send a message, get a response, and find the conversation again in the s
 
 ## Next steps
 
+- [Preview Rich Content in Chat](./preview-rich-content.md)
 - [Open Web Chat and Launch Client Apps](./open-web-chat-and-launch-client-apps.md)
 - [Chat API](../../reference/chat/chat-api.md)
