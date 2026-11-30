@@ -1,6 +1,10 @@
 # Dependencies
 /node_modules
 
+# SwiftPM build and workspace state
+/.build
+/.swiftpm
+
 # Production
 /build
 
