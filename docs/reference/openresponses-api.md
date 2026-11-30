@@ -115,3 +115,4 @@ Error body shape
 - If `model` is omitted, the current build falls back to the configured default model.
 - Helper routes such as `GET /v1/responses/:response_id` and `POST /v1/responses/:response_id/cancel` exist in the current build, but they are not ready for public client use.
 - If you need multimodal request handling today, the Chat API is the safer surface. The current Responses adapter is text-first.
+- A request with no instructions receives the server's [default system prompt](../user-guide/getting-started/default-system-prompt.md), if the admin set one. A top-level `instructions` value or a `developer` input item replaces that default. Sending `instructions: ""` keeps an empty system message, which means no default.

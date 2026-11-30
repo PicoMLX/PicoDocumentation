@@ -199,5 +199,6 @@ Ollama-compatible errors use the simpler form:
 - If `model` is omitted, the current build falls back to the configured default model.
 - If `stream` is omitted, the request is handled as non-streaming.
 - Multiple system messages are merged before generation.
+- A request with no system message receives the server's [default system prompt](../../user-guide/getting-started/default-system-prompt.md), if the admin set one. A `system` role message replaces that default; an empty `system` message means no instructions.
 - The request model accepts `format`, but the current build does not give it a stable, documented effect.
 - There is no public `/v1/chat` route. Use `/v1/chat/completions`.
