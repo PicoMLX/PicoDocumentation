@@ -13,7 +13,9 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/getting-started/install-and-run-pico-ai-server',
         'user-guide/getting-started/configure-settings',
+        'user-guide/getting-started/default-system-prompt',
         'user-guide/getting-started/connect-a-client',
+        'user-guide/getting-started/use-the-menu-bar-menu',
       ],
     },
     {
@@ -41,11 +43,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Monitoring',
+      items: ['user-guide/monitoring/monitor-inference-activity'],
+    },
+    {
+      type: 'category',
       label: 'Reference',
       items: [
         'reference/endpoint-summary',
         'reference/models/models-api',
         'reference/chat/chat-api',
+        'reference/chat/generate-api',
         'reference/openresponses-api',
         'reference/embeddings/embeddings-api',
       ],

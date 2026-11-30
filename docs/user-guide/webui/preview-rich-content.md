@@ -12,7 +12,7 @@ The WebUI renders these kinds of content as previews:
 - **Diagrams** written in Mermaid syntax.
 - **Interactive cards** (OpenUI), whose controls can continue the conversation.
 
-Every preview keeps a way back to the original: you can switch any card to its source, and charts, HTML, and interactive cards also open an expanded view. HTML cards can copy their source as well. When a model returns content the WebUI cannot render — an unsupported or invalid specification, for example — the card falls back to showing the source instead of failing.
+Every preview keeps a way back to the original: you can switch any card to its source, and charts, HTML, and interactive cards also open an expanded view. Every card can also copy its source. When a model returns content the WebUI cannot render — an unsupported or invalid specification, for example — the card falls back to showing the source instead of failing.
 
 ## See a preview
 
