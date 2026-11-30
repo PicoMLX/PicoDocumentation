@@ -48,17 +48,17 @@ Design clients accordingly:
 - Prefer streaming for long generations, so you receive tokens as soon as your request begins decoding. The streaming format differs by endpoint: see the [Chat API](./chat/chat-api.md) page for Chat Completions and Ollama, or the [OpenResponses API](./openresponses-api.md) page for `/v1/responses`.
 - Do not treat a slow response as a failure to retry right away. An aggressive retry adds more work to the same queue.
 
-Cancellation is the one load-related response you will see: if you cancel a non-streaming generation, the server returns `408 Request Timeout`.
+If you cancel a non-streaming generation, the server returns `408 Request Timeout`. A request whose prompt can't fit in the memory left after other requests' reservations can fail with `500`.
 
 ## Vision models and memory
-When you use a vision-capable model, Pico AI Server serves both text-only and image requests from a single resident copy of that model. It does not load a separate text model alongside it, which keeps memory use lower on a shared server.
+When you use a vision-capable model, Pico AI Server reuses that loaded copy for text-only requests instead of loading a separate text model, which keeps memory use lower on a shared server.
 
 A request that carries an image or video still needs a vision-capable model. If the selected model cannot act as one, the request fails rather than silently answering without the media. See the [Chat API](./chat/chat-api.md) page for the media content-part forms.
 
 ## Edge cases
 - Batching and queuing are engine behaviors, not request parameters. No field in a request enables, disables, or reserves a batch slot.
 - Concurrency is shared across all clients. One client sending many parallel requests competes with every other client for the same decoding capacity.
-- The current build reports live request and memory activity in the app's menu-bar panel, not through the HTTP API. No endpoint returns queue depth or the number of active streams.
+- Live active and queued request counts appear in the menu-bar panel and the performance dashboard (`/dashboard/`). The inference endpoints don't report them.
 
 ## Troubleshooting
 
