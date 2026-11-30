@@ -9,7 +9,7 @@ The `Models` screen appears in two places: during the first-run onboarding flow,
 
 ## Pick a model
 
-1. Open the native app settings and select `Models` (or reach the same screen from the onboarding flow).
+1. Open the native app settings and select `Models` (during setup, `Browse All Models…` on the model step opens the same screen).
 2. Choose a tab at the top of the screen:
    - `Recommended` — the default tab. It lists curated models whose current build fits this Mac.
    - `All Models` — the full catalog.
@@ -37,14 +37,14 @@ Use this when you want a particular release, size, or quantization instead of th
 5. Click `Download`.
    Your search and selection are preserved if you go back to the list and return.
 
-To read more about a model before downloading, click `Model card`. It opens the model's repository on the configured hub.
+To read more about a model before downloading, click `Model card`. It shows the model's published card in Pico, and `Open in browser` opens it on the configured hub.
 
 ## Resume or remove a download
 
 1. Open `On This Mac` (or `On This Device`).
    A build that stopped partway shows `Partially downloaded`.
-2. Click `Resume` to finish a partial download, or `Retry` on a build that shows `Failed`.
-   Use `Stop` to halt a download that is in progress.
+2. Click the build to open its variant page, then click `Resume` to finish a partial download, or `Retry` on a build that shows `Failed`.
+   Use `Cancel` to halt a queued or in-progress download; partial files are kept so `Resume` can continue.
 3. To delete a build, open its variant page and click `Remove download…`.
 
 A model you linked from LM Studio appears here marked `Linked from LM Studio`. These are read-only: Pico AI Server can serve them, but you manage the files in LM Studio, so there is no `Remove download…` for them.
@@ -76,7 +76,7 @@ The downloaded model's ID should appear in the JSON response. If it does, any co
   **Fix:** Switch to `All Models` and download a suggested or smaller variant instead.
 - **Symptom:** A download stops before it finishes.
   **Cause:** The transfer was interrupted.
-  **Fix:** Open `On This Mac`, find the `Partially downloaded` build, and click `Resume`.
+  **Fix:** Open `On This Mac`, find the `Partially downloaded` build, open its variant page, and click `Resume`.
 - **Symptom:** `curl /v1/models` does not list the model you downloaded.
   **Cause:** The download is still in progress, or the server has not refreshed.
   **Fix:** Wait for the download to finish in `On This Mac`, then run the command again.
