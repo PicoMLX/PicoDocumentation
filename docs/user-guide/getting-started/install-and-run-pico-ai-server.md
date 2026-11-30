@@ -24,7 +24,7 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 7. If you want local-only access, turn `Allow local network connections` off in the native app settings.
    With that setting off, Pico AI Server binds to `127.0.0.1`.
 8. Use the menu extra when you need quick control.
-   When the server is running, it shows the status, a `Start` or `Stop` button, and an IP-based server address with a copy button.
+   When the server is running, it shows the status, a `Start` or `Stop` button, and an IP-based server address with a copy button. It also has a live [Inference](../monitoring/monitor-inference-activity.md) section showing which models are loaded and how fast they are generating.
    While the server is starting up or shutting down, the status reads `Starting…` or `Stopping…` and the `Start`/`Stop` button is disabled until the transition finishes.
    The menu extra also has a `Memory` section with a usage bar and legend. The legend breaks memory into `Apps` (everything other than the models), `Inactive` (inactive pages macOS can reclaim), `MLX` (memory the loaded models are actively using), `Cache` (reclaimable MLX memory, which the system can free under pressure), and `Free`, alongside a memory `Pressure` indicator. Use the `GB` / `%` button to switch the legend between gigabytes and percentages.
 
@@ -66,3 +66,4 @@ curl http://127.0.0.1:11434/hostname
 
 - [Configure Settings](./configure-settings.md)
 - [Use the WebUI](../webui/use-the-webui.md)
+- [Monitor Inference Activity](../monitoring/monitor-inference-activity.md)
