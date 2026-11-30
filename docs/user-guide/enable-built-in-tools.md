@@ -28,9 +28,8 @@ Tools that read personal data or need a system permission stay **off until you t
 
 - **Music** — searching Apple Music checks your Apple Music authorization, even for catalog lookups.
 - **Weather** — requests access to your location.
-- **Browser automation** — can read a shared browser session.
 
-Turn these on only when you want them, and only after reviewing the privacy warning in the **Tools** tab.
+Turn these on only when you want them. Turning one on asks macOS for the matching permission: location for Weather, Apple Music for Music.
 
 ## The System Info tool
 

@@ -9,16 +9,16 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 
 ## Start the server
 
-1. Launch Pico AI Server.
-2. Choose how you want to sign in.
+1. Launch Pico AI Server and click `Set up Pico`.
+   Click `Skip` on the Mac cluster step unless you're pairing two Macs, then pick your first model (or click `Skip`).
+2. On **Who can use Pico?**, click `Create your account…`, or click `Continue without accounts…` and choose `Only This Mac` or `Allow Network Access`.
    The setup wizard lets you create a personal account or continue without accounts, and it explains the difference between local-only and network access. If you create an account, enter your first name; a last name is optional.
    The first account you create becomes an **administrator**. You can change account roles later in **Settings**.
 3. Invite other people (optional).
    During setup you can prepare invitations for several people at once. Pico creates a separate, personalized invitation for each person as an email draft; if a draft fails, you can retry it.
-4. Set the server options you want.
-   The onboarding flow can set `Allow local network connections`, `Broadcast Bonjour`, `Open at login`, and `Prevent sleep`.
-5. Finish setup.
-   The final page introduces the menu extra and summarizes the access and model you chose. Pico then opens the WebUI at `http://127.0.0.1:11434/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
+4. On the Ready page, set `Open Pico at login` and, with network access, `Keep This Mac Awake`, then click `Start Server`.
+5. Click `Open Web UI`.
+   Pico opens the WebUI at `http://localhost:11434/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
 6. If you want LAN access, leave `Allow local network connections` on.
    With that setting on, Pico AI Server binds to `0.0.0.0`.
 7. If you want local-only access, turn `Allow local network connections` off in the native app settings.
