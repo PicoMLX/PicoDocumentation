@@ -23,7 +23,7 @@ Use this page as the cheat sheet for the current HTTP surface in Pico AI Server.
 | `GET` | `/api/version` | Ollama-compatible | Version route |
 | `GET` | `/api/ps` | Ollama-compatible | Current build reports available models with expiry times |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
-| `GET` | `/props` | llama.cpp-compatible | Properties endpoint |
+| `GET` | `/props` | llama.cpp-compatible | Properties endpoint; reports the loaded model's trained context length as `n_ctx` |
 | `GET` | `/slots` | llama.cpp-compatible | Currently returns `501 Not Implemented` |
 | `GET`, `POST` | `/v1/conversations` | Conversations | List or create stored chats (user accounts only) |
 | `GET`, `POST`, `DELETE` | `/v1/conversations/{id}` | Conversations | Retrieve, update, or delete a chat |
@@ -32,7 +32,7 @@ Use this page as the cheat sheet for the current HTTP surface in Pico AI Server.
 | `GET`, `POST` | `/v1/conversation_groups` | Conversations | List or create sidebar groups |
 | `POST`, `DELETE` | `/v1/conversation_groups/{id}` | Conversations | Rename or delete a group |
 | `GET` | `/v1/conversation_events` | Conversations | Server-Sent change notices |
-| `GET`, `POST` | `/mcp` | MCP | Streamable MCP endpoint |
+| `GET`, `POST` | `/mcp` | MCP | Streamable MCP endpoint; each session belongs to the signed-in user, and serves the enabled tools that user's role permits |
 
 ## Not public yet
 
@@ -68,4 +68,5 @@ The current build attaches auth middleware that keys off the **Require Sign-In**
 
 ## Edge cases
 - `GET /api/chat/completions` exists, but it is an internal helper that returns an empty `200` JSON body. Do not use it as the public Chat Completions route.
+- Browser requests are checked by `Host` and `Origin`, separately from any bearer token. A request whose `Host` is not one of this Mac's names gets `421`, and a browser request whose `Origin` is not Pico itself gets `403` unless **Allow cross-origin requests (CORS)** is on. Requests sent without an `Origin`, such as SDKs and desktop MCP clients, are unaffected.
 - `Enable Web Chat` is present in the Server settings tab, but the current build still serves the root WebUI unconditionally. Treat that toggle as under validation.
