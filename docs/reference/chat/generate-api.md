@@ -32,7 +32,7 @@ Pico AI Server applies these keys from `options`:
 | `top_k` | Top-k sampling |
 | `min_p` | Minimum probability filter |
 | `repeat_penalty` | Repetition penalty |
-| `repeat_last_n` | Repetition window. Zero or a negative value uses the default |
+| `repeat_last_n` | Repetition window. Zero turns the repetition penalty off. A negative value uses the default |
 | `num_predict` | Maximum tokens to generate. Zero or a negative value uses the default |
 | `num_ctx` | Context window length |
 | `seed` | Sampling seed. A negative value is ignored |
