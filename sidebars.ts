@@ -15,6 +15,7 @@ const sidebars: SidebarsConfig = {
         'user-guide/getting-started/configure-settings',
         'user-guide/getting-started/default-system-prompt',
         'user-guide/getting-started/connect-a-client',
+        'user-guide/getting-started/use-the-menu-bar-menu',
       ],
     },
     {
