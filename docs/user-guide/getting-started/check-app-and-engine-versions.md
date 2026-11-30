@@ -11,8 +11,8 @@ engine package the app was built with.
 
 ## Open the About window
 
-1. In the macOS menu bar, open the **Pico Server** menu (the app menu, next to the
-   Apple menu).
+1. In the macOS menu bar, open the app menu (the bold menu named after the app,
+   next to the Apple menu).
 2. Choose **About Pico Server**.
 
 The window opens with the app name and its version at the top, for example
@@ -59,6 +59,9 @@ Server:
 ```bash
 curl http://127.0.0.1:11434/api/version
 ```
+
+If Pico requires sign-in, add your API key:
+`-H "Authorization: Bearer YOUR_API_KEY"`.
 
 From another device, replace `127.0.0.1` with the server's LAN address — see
 [Connect a Client](./connect-a-client.md) — which requires **Allow local network
