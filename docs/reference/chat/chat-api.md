@@ -278,3 +278,4 @@ In-flight requests, including active streaming completions, are given up to 10 s
 - A request with no system message receives the server's [default system prompt](../../user-guide/getting-started/default-system-prompt.md), if the admin set one. A `system` role message replaces that default; an empty `system` message means no instructions.
 - The request model accepts `format`, but the current build does not give it a stable, documented effect.
 - There is no public `/v1/chat` route. Use `/v1/chat/completions`.
+- Multiple clients can call the server at once, and compatible requests are batched together. The server queues excess load instead of returning a rate-limit error. See [Concurrency and Throughput](../concurrency-and-throughput.md).

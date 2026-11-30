@@ -70,3 +70,4 @@ The current build attaches auth middleware that keys off the **Require Sign-In**
 - `GET /api/chat/completions` exists, but it is an internal helper that returns an empty `200` JSON body. Do not use it as the public Chat Completions route.
 - Browser requests are checked by `Host` and `Origin`, separately from any bearer token. A request whose `Host` is not one of this Mac's names gets `421`, and a browser request whose `Origin` is not Pico itself gets `403` unless **Allow cross-origin requests (CORS)** is on. Requests sent without an `Origin`, such as SDKs and desktop MCP clients, are unaffected.
 - `Enable Web Chat` is present in the Server settings tab, but the current build still serves the root WebUI unconditionally. Treat that toggle as under validation.
+- The server does not return `429` or `503` when busy. Concurrent requests are queued and served as capacity frees up. See [Concurrency and Throughput](./concurrency-and-throughput.md).
