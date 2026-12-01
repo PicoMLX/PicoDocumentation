@@ -21,6 +21,7 @@ Use `POST /v1/responses` to generate a response with OpenResponses output object
 | `reasoning.effort` | string | No | `none` and `low` map to reasoning off |
 | `tools` | array | No | Function tools are bridged into the Pico tool format. One `mcp` entry can opt into Pico's own tools — see [Pico tools over MCP](#pico-tools-over-mcp) |
 | `tool_choice` | string or object | No | Defaults to `auto` when omitted |
+| `max_tool_calls` | integer | No | Caps the tool-calling passes the model may take before it must answer. Minimum `1`; values above `32` are capped at `32`. Omit for the server default — see [Limit tool calls](#limit-tool-calls) |
 | `temperature` | number | No | Generation uses `0.6` when omitted. Some response objects report `1` for an omitted value |
 | `top_p` | number | No | Defaults to `1` |
 | `frequency_penalty` | number | No | Defaults to `0` |
@@ -204,12 +205,50 @@ A call you approve runs once. If you send its approval again while it is still r
 | `400` | An `mcp` opt-in for a server other than `pico`, a second `pico` entry, an approval sent without the opt-in, an unanswered approval request, or an approval that refers to an earlier turn |
 | `409` | An approval re-sent while its call is still running |
 
+## Limit tool calls
+
+`max_tool_calls` caps how many tool-calling passes the model may take while answering a single `/v1/responses` request. Use it to bound how long one request can hold the shared local model.
+
+- **Omitted or `null`** — the server default applies: 10 tool-calling passes.
+- **Minimum `1`.** A value below `1` is rejected with `400`. To answer without using any tools, send `tool_choice: "none"` instead.
+- **Maximum `32`.** A larger value is capped at `32` rather than rejected. The response object echoes the value you sent, even when Pico capped it.
+- **At the limit**, the model takes one final pass with tools disabled and returns an answer.
+
+### Passes, not individual calls
+
+`max_tool_calls` counts tool-calling *passes*, not individual tool calls. One pass in which the model calls several tools at once counts as a single pass, so a model that calls tools in parallel can make more individual calls than `max_tool_calls` — but never more passes. A pass that ends the turn, such as one waiting for a client function result or for your approval, does not count. A tool call that the parser rejects and the model then retries does count.
+
+`max_tool_calls` applies only to `/v1/responses`. The [Chat Completions](chat/chat-api.md) and Ollama endpoints have no equivalent field.
+
+### Example
+
+This request lets the model call Pico's tools without pausing for approval, but allows at most three tool-calling passes before it must answer:
+
+```bash
+curl http://127.0.0.1:7426/v1/responses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "MODEL_NAME",
+    "input": "What Mac and chip am I running on, and how much memory is free?",
+    "max_tool_calls": 3,
+    "tools": [
+      {
+        "type": "mcp",
+        "server_label": "pico",
+        "server_url": "http://127.0.0.1:7426/mcp",
+        "require_approval": "never"
+      }
+    ]
+  }'
+```
+
 ## Response notes
 
 | Item | Current behavior |
 | --- | --- |
 | `tool_choice` omitted | Treated as `auto` |
 | `tool_choice: "none"` | Disables both explicit tools and internal tools |
+| `max_tool_calls` | Echoed back as the value you sent, including when Pico capped it at `32` |
 | `usage` | Included in the non-streaming completed response |
 
 ## Errors

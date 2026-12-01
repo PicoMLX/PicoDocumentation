@@ -23,7 +23,9 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 
 ## Choose what request history records
 
-In **Settings → General → Request History**, set **Record requests** to the level you want.
+The **General** tab shows the current recording mode in a single **Request History** row. Click **Manage…** on that row to open the recording level, retention, privacy notice, and history-clearing controls.
+
+In the panel that opens, set **Record requests** to the level you want.
 
 - **With accounts and IP addresses** is the default. Pico records the client, model, token counts, timing, and outcome of each request, plus the IP address and any signed-in account. Pico removes accounts and IP addresses after seven days.
 - **Without accounts** records the client, model, token counts, timing, and outcome. Pico offers to remove accounts and IP addresses from existing records when you switch to this mode.
