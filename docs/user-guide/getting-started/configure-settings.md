@@ -18,8 +18,8 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 - **Models** — Browse, download, and manage language and embedding models.
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, Web Chat, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
-- **Tools** — Pico's tools, role permissions, the shared and personal tool folders, and connected MCP servers, all on one page.
-- **Accounts** — `Require Sign-In`, the `People` list with each person's API key, and `Allow remote dashboard access`.
+- **Tools** — split into two panes: **Server Tools** (Pico's built-in tools, role permissions, and the shared and personal tool folders) and **Connectors** (the external MCP servers Pico connects to). See [Enable Built-in Tools](../enable-built-in-tools.md).
+- **Accounts** — `Require Sign-In` and the `People` list with each person's API key. Every enabled account can open a read-only view of the server's live dashboard by signing in with its API key; request history, individual request details, and exports stay limited to administrators.
 
 ## Choose what request history records
 
