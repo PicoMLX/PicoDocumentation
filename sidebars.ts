@@ -47,6 +47,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/enable-built-in-tools',
         'user-guide/accounts-and-tool-permissions',
+        'user-guide/scheduled-tasks',
       ],
     },
     {
@@ -64,6 +65,7 @@ const sidebars: SidebarsConfig = {
         'reference/chat/chat-api',
         'reference/chat/generate-api',
         'reference/conversations/conversations-api',
+        'reference/scheduled-tasks-api',
         'reference/openresponses-api',
         'reference/embeddings/embeddings-api',
       ],

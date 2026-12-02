@@ -36,6 +36,8 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET`, `POST` | `/v1/conversation_groups` | Conversations | List or create sidebar groups |
 | `POST`, `DELETE` | `/v1/conversation_groups/{id}` | Conversations | Rename or delete a group |
 | `GET` | `/v1/conversation_events` | Conversations | Server-Sent change notices |
+| `GET` | `/v1/scheduled_tasks` | Scheduled Tasks | [Lists the account's scheduled tasks](./scheduled-tasks-api.md) (user accounts only) |
+| `DELETE` | `/v1/scheduled_tasks/{task_id}` | Scheduled Tasks | [Cancels a scheduled task](./scheduled-tasks-api.md) |
 | `GET`, `POST` | `/v1/pico/recording_notice` | Pico | Reads or acknowledges the current [recording notice](#recording-notice) |
 | `GET`, `POST`, `DELETE` | `/mcp` | MCP | [Streamable HTTP](#mcp) with stateless requests and legacy sessions |
 
