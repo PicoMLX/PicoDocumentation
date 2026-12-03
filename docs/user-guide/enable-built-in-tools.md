@@ -72,6 +72,24 @@ The model calls the System Info tool and answers with your machine's model, chip
 - The reply names your actual Mac model, chip, and RAM — not a generic or made-up machine.
 - With the **System Info** tool turned **off**, the same question can no longer be answered from live host data.
 
+## Search the web and Wikipedia
+
+The **Search the Web** setting turns on Pico's open-world search tools. One switch covers two tools, and both run without asking for approval:
+
+- **`search_web`** searches the web, reads and ranks several sources, and returns ranked evidence — each source's title, link, snippet, and the passages that best match the query — so a model can answer with current information and cite its sources.
+- **`search_wikipedia`** searches Wikipedia and returns the best-matching articles' introductions with their links. It needs no key and is a good source for background on people, places, events, and what a term means. It can lag behind recent events, so the model is steered to `search_web` for news, prices, and schedules. The tool takes a `query`, an optional `language` (a Wikipedia language code such as `en`, `de`, or `ja`; the default is `en`), and an optional `maxResults` between 1 and 5 (the default is 3).
+
+Turning **Search the Web** off disables both tools, so no search query leaves your Mac.
+
+### Choose a web search backend
+
+By default, `search_web` uses DuckDuckGo and needs no account. For more dependable results, you can point it at TinySearch, a free web search service from TinyFish.
+
+1. In **Settings → Tools → Server Tools**, make sure **Search the Web** is on.
+2. In the **TinySearch API Key (Optional)** field that appears under it, paste a TinySearch API key. Get a free key at [tinyfish.ai](https://www.tinyfish.ai) — no payment or subscription is needed.
+
+With a key saved, `search_web` sends its queries to TinySearch. Clear the field to go back to DuckDuckGo. The key is stored in your Mac's Keychain and is never placed in a search URL. `search_wikipedia` does not use the key; it always goes to Wikipedia's public API.
+
 ## Share tools with connected apps
 
 Enabling a tool does two things at once: it offers the tool to your models during chat, and it makes the tool available to apps that connect to Pico AI Server over MCP at the `/mcp` endpoint. There is no separate "expose to MCP" switch — a tool's own switch is the sharing control. A tool you leave off is never advertised on either path.

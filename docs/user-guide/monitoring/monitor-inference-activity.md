@@ -24,18 +24,23 @@ Inference is grouped **by model**. Each model with active or queued requests get
 
 - **Status dot** — a small indicator that the model is resident and active.
 - **Model name** — the model the block refers to.
-- **Mode summary** — how requests to this model are being scheduled right now (see below).
+- **Engine and mode summary** — the MLX backend serving the model, then how its requests are being scheduled right now (see below).
 
 Under the block, active requests running in a batch can have individual stat lines.
 
-### Mode summary: batched vs. single stream
+### Engine and mode summary: batched vs. single stream
 
-The mode summary tells you how this model handles concurrent requests:
+Each active model row leads with the MLX backend the scheduler reports for it, then the mode summary, joined by `·`:
 
-- **`Batched 3/32 · 2 queued`** — the model can batch requests. Three requests are active, the batch has 32 slots, and two requests are waiting to start. The counts include requests using the model's single-stream path.
-- **`Single stream`** — the model runs one request at a time. Additional requests wait until the current one finishes.
+- **`MLX LLM`** — the model is served as a text (language) model.
+- **`MLX VLM`** — the model is served as a vision model.
 
-Batching depends on the model's architecture and the request. Compatible vision models can batch text and image requests. Video requests use a single stream. Use the live mode summary to check how Pico is serving a loaded model.
+After the engine name, the mode summary tells you how this model handles concurrent requests:
+
+- **`MLX LLM · Batched 3/32 · 2 queued`** — the model can batch requests. Three requests are active, the batch has 32 slots, and two requests are waiting to start. The counts include requests using the model's single-stream path.
+- **`MLX VLM · Single stream`** — the model runs one request at a time. Additional requests wait until the current one finishes.
+
+Batching depends on the model's architecture and the request. Compatible vision models can batch text and image requests. Video requests use a single stream. Use the live summary to check both which engine is serving a loaded model and how Pico is scheduling its requests.
 
 ### Per-request stats
 
@@ -93,7 +98,7 @@ Send some traffic so the Inference section has something live to report:
 
 ## Verify it worked
 
-- **One request against a batch-capable model:** the model block shows a mode summary and a stat line with live token counts and tok/s. The summary reads `Batched 1/32`.
+- **One request against a batch-capable model:** the model block shows the engine and mode summary (for example, `MLX LLM · Batched 1/32`) and a stat line with live token counts and tok/s.
 - **Several requests against a batch-capable model:** the active count rises — for example, `Batched 5/32` — as the requests share one engine.
 - **Requests waiting to start** appear as `· N queued`. To see the count rise and drain on the batch path, send more simultaneous requests than the model's batch can hold and watch the mode summary.
 
