@@ -24,15 +24,14 @@ After a fatal MLX error, a badge appears on the menu bar icon and the next launc
 
 Below the status area are the menu commands:
 
-- **Open Dashboard…** — `⌘⇧D` — opens Pico's dashboard.
-- **Benchmarks…** — opens the benchmarks window.
+- **Open Pico Web Chat** — opens Pico's built-in web chat in your browser. Available only while the server is running with Web Chat enabled.
+- **Open Dashboard** — `⌘⇧D` — opens Pico's dashboard in its own app window.
 - **Downloads** — opens the Downloads window.
-- **Show Logs…** — shows Pico's logs.
-- **Open Dashboard in Browser** — opens the dashboard in your browser. Available only while the server is running.
-- **Open Pico Web Chat** — opens Pico's built-in web chat in your browser. Available only while the server is running.
 - **Documentation** — `⌘⇧?` — opens the online documentation. Hold Option to switch this command to **Open Discord**.
 - **Settings…** — `⌘,` — opens the app settings. Hold Option to switch this command to **Set Up Pico…** (`⌘⌥,`).
 - **Quit Pico AI Server** — `⌘Q` — quits the app.
+
+**Open Pico Web Chat** is the first command below server status, so the chat is one click away. Benchmarks and logs no longer have their own menu commands: both now live in the Dashboard, and the Dashboard is also available in the browser from Web Chat. See [View the Dashboard](../webui/view-the-dashboard.md).
 
 Commands that have a keyboard shortcut show it next to the command name. While the menu is open you can run any command by clicking it or by sliding to it and releasing; commands that list a shortcut can also be run by pressing that shortcut.
 
