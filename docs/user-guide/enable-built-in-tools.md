@@ -33,7 +33,18 @@ Turn these on only when you want them. Turning one on asks macOS for the matchin
 
 ## Use skills in chat
 
-With **Skills** enabled, a tool-capable model can load instructions from `SKILL.md` files. Pico uses bundled skills, skills you install, and skills exported by PicoXcodeBridge. Enabled MCP servers can supply standalone skills and skills linked to their tools. To open the local skills folder on your Mac, click **Show in Finder** on the **Skills** row in **Settings** → **Tools**.
+With **Skills** enabled, a tool-capable model can load instructions from `SKILL.md` files. Pico uses bundled skills, skills you install, and skills exported by PicoXcodeBridge. Enabled MCP servers can supply standalone skills and skills linked to their tools.
+
+### Manage, import, and link skills
+
+The **Skills** row in **Settings** → **Tools** has a **Manage Skills…** button that opens Pico's skill manager (available on Mac and iOS). It lists every installed skill, tags a skill that shadows a bundled one as **Built-in**, and offers these actions:
+
+- **Import Skills…** — choose one or more skill folders (to bring in a skill together with its supporting files) or a standalone `SKILL.md`. You can also drag skill folders or `SKILL.md` files onto the sheet to copy them in. Pico validates each import before installing it and warns you about conflicts with existing custom skills.
+- **Link Skills Folder…** — keep an external folder of skills in sync instead of copying it. On the Mac the picker starts at `~/.agents/skills` (press ⇧⌘G to jump there). Linked skills are **read-only** in Pico, and edits you make in the source folder appear on Pico's next catalog read. Linked folders are listed under **Linked Folders**, each with an **Unlink** button; unlinking leaves the source files in place. When one of your own skills and a linked skill share a name, your copy takes precedence.
+- **Add Skill** (the **+** button) — create a new skill from a template and edit its instructions in place.
+- **Show in Finder** (the folder button) — open Pico's local skills folder on your Mac.
+
+Pico refreshes installed and linked skills between turns in the same chat, so a skill you edit, add, or remove mid-conversation takes effect on the next turn without restarting Pico.
 
 When the ColBERT model is available and **Select tools automatically** is on, Pico can rank large skill lists using the first user message with text. It reuses those lists for later turns while the catalog and selector stay the same. When tool choice is automatic and Pico runs the tools, the model can use `search_tools` to find skills left out of the initial lists and `load_skill` to read their instructions. See [Configure Settings](./getting-started/configure-settings.md).
 
