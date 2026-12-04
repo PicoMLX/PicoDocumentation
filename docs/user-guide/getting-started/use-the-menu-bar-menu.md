@@ -18,6 +18,8 @@ The menu behaves like any standard macOS menu, so you can also move through it w
 
 The top of the menu shows a live status area: the current server status and a button that starts or stops the server. The button reads **Stop** while the server is running and **Start** while it is stopped. While the server is running, the status area also shows an IP-based server address with a copy button. Below the server status, the menu shows `Memory` and `Models in Memory`. When applicable, it also shows `Mac Cluster`, `Inference`, and `Downloads`. The status area keeps refreshing while the menu is open; if it is taller than your screen it scrolls, and the commands below it stay in place, so a command never moves out from under the pointer while you are reaching for it.
 
+The `Models in Memory` section lists every model currently holding weights in memory. Both language models and embedding models appear here: a resident embedding model, such as ColBERT, is tagged **Embeddings Model** so you can tell it apart from a language model. Because embedders keep their own lifetime, their rows omit the **Remove from memory** (trash) button that an idle language model shows for unloading it.
+
 After a fatal MLX error, a badge appears on the menu bar icon and the next launch shows a notice above server status. If Pico skipped loading the default model at startup, the notice names the model. You can still load it manually. Choose **Dismiss** to clear the notice.
 
 ## Commands
