@@ -3,7 +3,7 @@ title: Configure Settings
 sidebar_position: 2
 ---
 
-Pico AI Server keeps its configuration in the native app's **Settings** window. Settings is organized into tabs along the top of the window: **General**, **Inference**, **Models**, **Library**, **Server**, **Tools**, and **Accounts**. This page explains what each tab controls, then walks through the two changes most admins make first: where models are stored, and the server's network behavior.
+Pico AI Server keeps its configuration in the native app's **Settings** window. Settings is organized into tabs along the top of the window: **General**, **Inference**, **Models**, **Library**, **Server**, **Tools**, **Documents**, and **Accounts**. This page explains what each tab controls, then walks through the two changes most admins make first: where models are stored, and the server's network behavior.
 
 Before you start, open Pico AI Server and keep a terminal ready so you can test with `curl` after a change.
 
@@ -19,6 +19,7 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, Web Chat, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
 - **Tools** — Pico's tools, role permissions, the shared and personal tool folders, and connected MCP servers, all on one page.
+- **Documents** — Set up [private document search](../private-document-search.md): the one active document database (PostgreSQL + pgvector or Qdrant) and the read-only folders linked for each signed-in person.
 - **Accounts** — `Require Sign-In`, the `People` list with each person's API key, and `Allow remote dashboard access`.
 
 ## Choose what request history records

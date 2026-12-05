@@ -47,6 +47,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/enable-built-in-tools',
         'user-guide/accounts-and-tool-permissions',
+        'user-guide/private-document-search',
       ],
     },
     {
