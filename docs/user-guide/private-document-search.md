@@ -89,7 +89,7 @@ Search is **hybrid**: Pico combines keyword (BM25) and meaning-based (dense vect
 
 ### Gate the tool by role
 
-`search_documents` follows the same role permissions as every other tool. It appears in **Settings → Tools → Role permissions** only while document search is configured. To withhold it from a role, set that role to **Read-only tools** (the tool is read-only, so this keeps it) or build a **Custom** policy that leaves it out. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md).
+`search_documents` follows the same role permissions as every other tool. It appears in **Settings → Tools → Role permissions** only while document search is configured. Because the tool only reads, both **All enabled tools** and **Read-only tools** keep it available to a role. To withhold it from a role, build a **Custom** policy for that role that leaves `search_documents` out. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md).
 
 ## Use the tool over MCP
 
