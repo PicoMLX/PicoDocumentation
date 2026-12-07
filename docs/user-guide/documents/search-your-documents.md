@@ -1,0 +1,126 @@
+---
+title: Search Your Documents
+sidebar_position: 1
+description: Set up private document search in Pico AI Server with a PostgreSQL or Qdrant database, link each account's folders, and let a model answer from them with citations.
+---
+
+Pico AI Server can index each signed-in account's own files and let a
+tool-capable model search them during a chat. Search is **owner-scoped**: a
+person's model can only reach that person's documents, and answers cite the
+source file, page, sheet, or slide. The index is built with
+[PicoDocs](https://github.com/PicoMLX/PicoDocs), which extracts structured
+content from your files.
+
+This page is mostly for the admin running the server. Setup has three parts:
+connect a database, link each person's folders, then search from chat.
+
+## Before you start
+
+- Turn on **Require Sign-In** in **Settings → Accounts** and add at least one
+  person. Document search is per account, so it needs accounts. See
+  [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
+- Have a vector database ready. Pico supports one active connection at a time,
+  either **PostgreSQL with the pgvector extension** or **Qdrant 1.20 or later**.
+- Keep a local embedding model available; Pico uses it to build the index.
+
+## Connect a database
+
+1. Open **Settings** and select the **Documents** tab.
+2. In **Document Database**, choose a **Backend**.
+3. Fill in the connection fields for that backend:
+
+   **PostgreSQL + pgvector**
+   - **Host**, **Port**, **Database**, **Database user**, and **Password**.
+   - **Allow a connection without TLS on this Mac** — only for a loopback
+     database on the same Mac.
+   - Enable the `pgvector` extension in that database first, and give the
+     database user permission to create schemas.
+
+   **Qdrant**
+   - **REST endpoint** and an **API key**.
+
+4. Choose **Enable Search**. Pico activates the connection and begins indexing.
+   The **Active** row changes from **Off** to the backend name.
+
+If **Enable Search** is disabled, accounts are off or no eligible person exists
+yet — Pico shows "Enable Pico accounts and add a user to set up private document
+search." Add a person in the **Accounts** tab and return here.
+
+To switch backends later, change the fields and choose **Rebuild and Activate**.
+Pico stages the new index from disk before switching, and keeps the current one
+if the switch fails. To stop document search entirely, choose **Turn Off…** and
+confirm.
+
+## Link a person's folders
+
+Each eligible person gets a **personal folder** that Pico syncs automatically.
+You can also link read-only folders that already hold their documents.
+
+1. In the **Documents** tab, under **Private Folders**, choose the person in the
+   **Pico user** picker.
+2. The **Personal folder** row shows **Synced automatically** — files there are
+   indexed without any extra step.
+3. To add an existing folder, choose **Link Folder…** and pick it. Pico indexes
+   it read-only and leaves the source files in place.
+4. To stop indexing a linked folder, choose **Unlink** next to it.
+
+Pico reconciles each folder on its own: it indexes new and changed files and
+drops deleted ones. The status line reads **Waiting for the first folder scan…**
+until the first pass finishes, then **Folder sync is up to date.** Oversize or
+unsupported files are skipped.
+
+## Search from chat
+
+Once the database is active and a person's folders are synced, that person's
+chats gain a **Search Documents** tool. A tool-capable model calls it on its own
+when a question looks like it needs the person's files, and cites what it used.
+The tool reads only the signed-in person's index, and it is read-only, so it runs
+without an approval prompt. Like any tool, it follows the caller's
+[role permissions](../accounts-and-tool-permissions.md#limit-tools-by-role): it
+appears in the role editor once document search is configured.
+
+### Try it now
+
+1. As a signed-in person, drop a PDF or document into your personal folder (or a
+   linked folder) and wait for **Folder sync is up to date.**
+2. Open the [Web Chat](../webui/use-the-webui.md), signed in as that person, and
+   select a tool-capable model.
+3. Ask a question whose answer is in that file, for example:
+
+   > What does my onboarding guide say about the first-day checklist?
+
+The model calls **Search Documents**, answers from the file, and names the
+source — including the page, sheet, or slide the passage came from.
+
+### Verify it worked
+
+- The answer quotes your document and cites it by name, with a page, sheet, or
+  slide where applicable, instead of answering from general knowledge.
+- Signed in as a **different** person, the same question cannot reach the first
+  person's files. Each index is private to its owner.
+
+## Troubleshooting
+
+- **Symptom:** The **Documents** tab says "Document search needs attention."
+  **Cause:** The active database connection or the local embedding model is
+  unavailable.
+  **Fix:** Check that the database is reachable with the connection details you
+  entered, and that the embedding model is installed.
+- **Symptom:** **Enable Search** is disabled.
+  **Cause:** **Require Sign-In** is off, or no eligible person exists.
+  **Fix:** Turn on **Require Sign-In** and add a person in the **Accounts** tab.
+- **Symptom:** A person's folder shows "Some files couldn't be indexed."
+  **Cause:** Pico could not read some files or reach the database while scanning.
+  **Fix:** Check folder access and the database connection, then wait for the
+  next scan.
+- **Symptom:** The model never searches documents.
+  **Cause:** The model isn't tool-capable, the caller's role excludes the tool,
+  or that person has no synced folders.
+  **Fix:** Use a tool-capable model, allow the tool for the role, and confirm the
+  person's folder sync is up to date.
+
+## Next steps
+
+- [Accounts and Tool Permissions](../accounts-and-tool-permissions.md)
+- [Enable Built-in Tools](../enable-built-in-tools.md)
+- [Use the WebUI](../webui/use-the-webui.md)

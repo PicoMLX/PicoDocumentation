@@ -3,7 +3,7 @@ title: Configure Settings
 sidebar_position: 2
 ---
 
-Pico AI Server keeps its configuration in the native app's **Settings** window. Settings is organized into tabs along the top of the window: **General**, **Inference**, **Models**, **Library**, **Server**, **Tools**, and **Accounts**. This page explains what each tab controls, then walks through the two changes most admins make first: where models are stored, and the server's network behavior.
+Pico AI Server keeps its configuration in the native app's **Settings** window. Settings is organized into tabs along the top of the window: **General**, **Inference**, **Models**, **Library**, **Server**, **Tools**, **Documents**, and **Accounts**. This page explains what each tab controls, then walks through the two changes most admins make first: where models are stored, and the server's network behavior.
 
 Before you start, open Pico AI Server and keep a terminal ready so you can test with `curl` after a change.
 
@@ -18,12 +18,13 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 - **Models** — Browse, download, and manage language and embedding models.
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, Web Chat, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
-- **Tools** — Pico's tools, role permissions, the shared and personal tool folders, and connected MCP servers, all on one page.
+- **Tools** — Two views: `Server Tools` (Pico's own tools, role permissions, and the shared and personal tool folders) and `Connectors` (the external MCP servers Pico connects to). See [Enable Built-in Tools](../enable-built-in-tools.md).
+- **Documents** — Private document search: one active `Document Database` connection (PostgreSQL + pgvector or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
 - **Accounts** — `Require Sign-In`, the `People` list with each person's API key, and `Allow remote dashboard access`.
 
 ## Choose what request history records
 
-In **Settings → General → Request History**, set **Record requests** to the level you want.
+In **Settings → General**, the **Request History** row shows the current recording mode. Click **Manage…** to open the recording, retention, privacy notice, and history-clearing controls, then set **Record requests** to the level you want.
 
 - **With accounts and IP addresses** is the default. Pico records the client, model, token counts, timing, and outcome of each request, plus the IP address and any signed-in account. Pico removes accounts and IP addresses after seven days.
 - **Without accounts** records the client, model, token counts, timing, and outcome. Pico offers to remove accounts and IP addresses from existing records when you switch to this mode.
