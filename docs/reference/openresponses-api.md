@@ -21,6 +21,7 @@ Use `POST /v1/responses` to generate a response with OpenResponses output object
 | `reasoning.effort` | string | No | `none` and `low` map to reasoning off |
 | `tools` | array | No | Function tools are bridged into the Pico tool format. One `mcp` entry can opt into Pico's own tools — see [Pico tools over MCP](#pico-tools-over-mcp) |
 | `tool_choice` | string or object | No | Defaults to `auto` when omitted |
+| `max_tool_calls` | integer | No | Caps how many tool-calling passes this response may take. Minimum `1`; values above `32` are capped at `32`. Omitted or `null` uses the server default (`10`). The response echoes the value you sent, even when Pico capped it. See [Limit tool calls](#limit-tool-calls) |
 | `temperature` | number | No | Generation uses `0.6` when omitted. Some response objects report `1` for an omitted value |
 | `top_p` | number | No | Defaults to `1` |
 | `frequency_penalty` | number | No | Defaults to `0` |
@@ -203,6 +204,26 @@ A call you approve runs once. If you send its approval again while it is still r
 | --- | --- |
 | `400` | An `mcp` opt-in for a server other than `pico`, a second `pico` entry, an approval sent without the opt-in, an unanswered approval request, or an approval that refers to an earlier turn |
 | `409` | An approval re-sent while its call is still running |
+
+## Limit tool calls
+
+`max_tool_calls` caps how much tool work a single response may do. Pico counts
+**tool-calling passes**, not individual calls: a pass in which the model calls
+several tools at once counts as one. A model that calls one tool per pass gets
+exactly `max_tool_calls` calls; a model that calls tools in parallel can make
+more calls in total, but never more passes.
+
+- The minimum is `1`. A value below `1` is rejected with `400`. To turn tools
+  off entirely, send `tool_choice: "none"` instead.
+- Values above `32` are capped at `32`. The response still echoes the value you
+  sent.
+- When omitted or `null`, the server default applies (`10`).
+- At the limit, a model that already has tool results gets one more pass with no
+  tools offered and answers normally. If that final pass still writes a tool
+  call, the turn ends without an answer.
+
+Only `/v1/responses` reads this field. Chat Completions and the Ollama endpoints
+have no equivalent.
 
 ## Response notes
 
