@@ -17,6 +17,7 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 3. Invite other people (optional).
    During setup you can prepare invitations for several people at once. Pico creates a separate, personalized invitation for each person as an email draft; if a draft fails, you can retry it.
 4. On the Ready page, set `Open Pico at login` and, with network access, `Keep This Mac Awake`, then click `Start Server`.
+   Once the server is running with these settings, an Apple silicon Mac on macOS 26 shows a `Faster text generation` tip noting that some models generate text faster on macOS Golden Gate, with an `Open Software Update…` link. The upgrade is optional — you can finish setup without it.
 5. Click `Open Web UI`.
    Pico opens the WebUI at `http://localhost:7426/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
    If setup's chat model is still downloading when setup finishes, Pico opens a `Getting Pico ready` page with progress and opens the chat automatically once the model is ready. If that download fails or stops, the page offers `Open Pico Settings` on the same Mac; from another device it asks the person running Pico to retry.
