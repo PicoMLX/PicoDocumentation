@@ -47,10 +47,7 @@ Scheduled tasks live in saved chats, so they need accounts:
    repeating task ends, and the exact text to post. Choose to allow the call.
 5. Pico creates the task and the model confirms the exact next run time.
 
-When the reminder is due, it appears in the chat as an assistant message with a
-clock badge and the task's title. If the chat had moved on, Pico adds it at the
-end of the current branch and the open chat scrolls to it. A message that posts
-more than two minutes late is marked late.
+Keep Pico AI Server running. When the reminder is due, Pico posts it at the end of the chat's current branch with a clock badge and the task's title. If a turn is in progress, Pico waits until the chat has been quiet for two minutes. A task that starts more than two minutes after its due time is marked late.
 
 ## Schedule a run
 
@@ -61,8 +58,7 @@ Ask for work the model should do later instead of fixed text:
 Approve the `schedule_task` call the same way. Because a run starts a fresh turn
 that cannot see the chat, write instructions that stand alone. When the run is
 due, Pico generates the answer on the server's default model and posts it into
-the chat. A run is stopped after 10 minutes; a failed, stopped, or model-less
-run posts a short notice instead of an answer.
+the chat. A repeating run receives its previous successful answer, which lets it report changes. Each run has a 10-minute time limit. If it fails, Pico posts a notice in the chat.
 
 ## Review and cancel a chat's tasks
 
@@ -90,8 +86,7 @@ approval and shows the old and new values; canceling does not.
 1. Ask for a reminder one minute out and approve it.
 2. Open **"…" → Scheduled tasks** and confirm the task is listed with its next
    run time about a minute away.
-3. Wait for the minute to pass. The reminder posts into the chat with a clock
-   badge and the title you gave it.
+3. Leave the chat idle. Once the reminder is due and the chat is quiet, check for the post with its clock badge and title.
 
 A client that reads the API directly can confirm the same task over
 [`GET /v1/scheduled_tasks`](../../reference/scheduled-tasks-api.md).

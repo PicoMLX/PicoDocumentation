@@ -8,6 +8,8 @@ keywords:
   - PDF attachment
   - rich previews
   - conversation sidebar
+  - highlight a passage
+  - ask about this
   - model picker
 ---
 
@@ -17,6 +19,7 @@ keywords:
 - In **Settings → Server → Web Chat**, choose **Default Model Only** or **Allow Model Selection**. If there is no usable model, check that a chat model is available in **Settings → Models** and that **Inference** has the intended default.
 - Images need a vision-capable model, and audio needs an audio-capable model. For a PDF, Web Chat normally extracts text. Enable **Parse PDF as image** with a vision model when the visual layout matters.
 - Under **Personalization**, **Custom instructions** supplies instructions for new chats. Otherwise Web Chat copies the current server default into each new chat. **Start new chats without instructions** starts them blank.
-- With **Require Sign-In** on, chat storage and sync use the signed-in account. Server-side Conversations storage is unavailable when accounts are off. Request recording follows the separate recording notice shown in the browser.
+- Select a passage in a chat message and choose **Highlight**. Click the mark and choose **Ask about this** to quote it in the composer, or **Remove** to clear it.
+- With **Require Sign-In** on, you can reopen saved conversations on another device signed in to the same account on the same server. Server-side Conversations storage is unavailable when accounts are off. Request recording follows the separate recording notice shown in the browser.
 
 [Use the WebUI](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/webui/use-the-webui.md) · [Open Pico Web Chat](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/webui/open-web-chat-and-launch-client-apps.md)

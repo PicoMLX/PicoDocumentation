@@ -26,7 +26,7 @@ make up the inference stack:
 
 | Entry | What it is |
 | --- | --- |
-| **EngineRouter** | The engine routing layer that dispatches requests to a model's engine |
+| **EngineRouter** | The package Pico uses to send a model's requests to its assigned engine |
 | **PicoCore** | The shared on-device model engine |
 | **MLX core** | The native MLX library, reported by MLX itself |
 | **mlx-swift** | The Swift bindings for MLX |
@@ -41,6 +41,12 @@ shown as the package's build provenance:
 - The label followed by **(modified)** when the app was built against locally
   changed sources rather than an exact published commit.
 - **Version unavailable** when the build provenance could not be read.
+
+## Check which engines you can use
+
+Pico AI Server uses its built-in MLX engine in release builds. **EngineRouter** in the About window identifies the package used to build Pico. To see which engines your build offers, open **Settings → Models**. An engine menu appears when the build has more than one engine available. Choosing an engine filters the model catalog to the models it offers.
+
+If you use a developer build with the Local Code library included, open **Settings → Inference → Local Code**, click **Choose Folder…**, and select a compatible checkpoint folder. When the section shows **Serving** with the model name, the About window includes a **Local Code** version row. The server uses the folder name as that model's API ID.
 
 ## Verify it worked
 

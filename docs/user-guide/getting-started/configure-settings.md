@@ -20,7 +20,7 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, Web Chat, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
 - **Tools** — Two views: `Server Tools` (Pico's own tools, role permissions, and the shared and personal tool folders) and `Connectors` (the external MCP servers Pico connects to). See [Enable Built-in Tools](../enable-built-in-tools.md).
 - **Documents** — Private document search: one active `Document Database` connection (PostgreSQL + pgvector or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
-- **Accounts** — `Require Sign-In`, the `People` list with each person's API key, and `Allow remote dashboard access`.
+- **Accounts** — `Require Sign-In` and the `People` list with each person's API key. An enabled account can view the live Dashboard overview. Administrators can also open history, activity, exports, and benchmarks. See [View the Dashboard](../webui/view-the-dashboard.md).
 
 ## Choose what request history records
 

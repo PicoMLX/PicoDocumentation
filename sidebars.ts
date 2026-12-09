@@ -37,6 +37,7 @@ const sidebars: SidebarsConfig = {
       label: 'WebUI',
       items: [
         'user-guide/webui/use-the-webui',
+        'user-guide/webui/view-the-dashboard',
         'user-guide/webui/preview-rich-content',
         'user-guide/webui/open-web-chat-and-launch-client-apps',
         'user-guide/webui/schedule-tasks-in-chat',
@@ -47,6 +48,7 @@ const sidebars: SidebarsConfig = {
       label: 'MCP & Tools',
       items: [
         'user-guide/enable-built-in-tools',
+        'user-guide/pico-sandbox',
         'user-guide/accounts-and-tool-permissions',
       ],
     },

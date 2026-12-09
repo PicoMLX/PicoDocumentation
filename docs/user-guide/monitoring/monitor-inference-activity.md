@@ -21,11 +21,11 @@ Each resident model appears once, as a row with a live **activity label** on its
 - **A running or queued count** — such as `3 running`, `2 queued`, or `3 running · 2 queued` — while the model is serving requests.
 - **`Embeddings Model`** — for a resident embedder. Embedders have their own lifetime and are shown without an eviction action.
 
-Text and vision containers that belong to the same model share one row. A **Clear Idle** button in the section header unloads the resident models that are not serving a request; each unloadable model also has its own remove-from-memory button.
+Text and vision containers that belong to the same model share one row. **Clear Idle** unloads eligible idle chat models. Use a model's remove-from-memory button to unload it individually.
 
 ### Mode summary: batched vs. single stream
 
-Beneath a busy model, Pico shows a details block. Its first line names the backend and how requests are being scheduled right now, for example `MLX LLM · Batched 3/32 · 2 queued`:
+Beneath a busy model, Pico shows a details block. The first line identifies the backend as `MLX LLM` for the text engine or `MLX VLM` for the vision engine. The scheduling mode follows the engine name, as in `MLX LLM · Batched 3/32 · 2 queued`.
 
 - **`Batched 3/32 · 2 queued`** — the model can batch requests. Three requests are active, the batch has 32 slots, and two requests are waiting to start.
 - **`Single stream`** — the model runs one request at a time. Additional requests wait until the current one finishes. A `· N queued` suffix appears when requests are waiting.
@@ -70,7 +70,7 @@ Send some traffic so the section has something live to report:
      }'
    ```
 
-   Replace `MODEL_NAME` with an installed model — list them with `GET /v1/models`.
+   Replace `MODEL_NAME` with an installed model from `GET /v1/models`. With **Require Sign-In** on, add `-H "Authorization: Bearer $PICO_API_KEY"` to each request after setting `PICO_API_KEY` to your account key.
 3. To drive batching, send several long requests at once against a batch-capable model:
 
    ```bash
@@ -88,7 +88,7 @@ Send some traffic so the section has something live to report:
 
 ## Verify it worked
 
-- **One request against a batch-capable model:** the model's row shows a running count, and its details block shows a mode summary and a stat line with live token counts and tok/s. The summary reads `Batched 1/32`.
+- **One request against a batch-capable model:** the model's row shows a running count, and its details block shows a mode summary and a stat line with live token counts and tok/s. For example, a text model with 32 batch slots shows `MLX LLM · Batched 1/32`.
 - **Several requests against a batch-capable model:** the active count rises — for example, `Batched 5/32` — as the requests share one engine.
 - **Requests waiting to start** appear as `· N queued`. To see the count rise and drain on the batch path, send more simultaneous requests than the model's batch can hold and watch the mode summary.
 
@@ -112,6 +112,7 @@ Signed-in accounts can inspect their own recorded events. Admins can also inspec
 
 ## Next steps
 
+- [View the Dashboard](../webui/view-the-dashboard.md)
 - [Use the Menu Bar Menu](../getting-started/use-the-menu-bar-menu.md)
 - [Install and Run Pico AI Server](../getting-started/install-and-run-pico-ai-server.md)
 - [Enable Built-in Tools](../enable-built-in-tools.md) — the System Info tool reports host memory, which pairs with watching inference load.

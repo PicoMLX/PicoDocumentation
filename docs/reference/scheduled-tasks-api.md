@@ -14,7 +14,7 @@ user's approval — there is no endpoint that creates a task. For the chat-side
 workflow, see [Schedule Tasks in Chat](../user-guide/webui/schedule-tasks-in-chat.md).
 
 Scheduled tasks require accounts. When **Require Sign-In** is off, these routes
-return `501 Not Implemented`. Every request must carry a valid API key.
+return `501 Not Implemented`. When sign-in is on, set `PICO_API_KEY` to the key for the account whose tasks you want to manage.
 
 ## Endpoints
 
@@ -25,7 +25,7 @@ return `501 Not Implemented`. Every request must carry a valid API key.
 
 ```bash
 curl http://127.0.0.1:7426/v1/scheduled_tasks \
-  -H "Authorization: Bearer YOUR_API_KEY"
+  -H "Authorization: Bearer ${PICO_API_KEY}"
 ```
 
 ### Query parameters
@@ -87,16 +87,20 @@ The list uses OpenAI's envelope. It comes back whole, so `has_more` is always
 
 ### List one chat's tasks
 
+Set `CONVERSATION_ID` to a chat ID from the account's Conversations API.
+
 ```bash
-curl "http://127.0.0.1:7426/v1/scheduled_tasks?conversation_id=a29c9249-0332-460a-b49f-a96d51e50378" \
-  -H "Authorization: Bearer YOUR_API_KEY"
+curl "http://127.0.0.1:7426/v1/scheduled_tasks?conversation_id=${CONVERSATION_ID}" \
+  -H "Authorization: Bearer ${PICO_API_KEY}"
 ```
 
 ## Cancel a task
 
+Set `TASK_ID` to the ID of the task you want to cancel from the list response. Canceling also removes any message that task has waiting to post.
+
 ```bash
-curl -X DELETE http://127.0.0.1:7426/v1/scheduled_tasks/task_0123456789ab \
-  -H "Authorization: Bearer YOUR_API_KEY"
+curl -X DELETE "http://127.0.0.1:7426/v1/scheduled_tasks/${TASK_ID}" \
+  -H "Authorization: Bearer ${PICO_API_KEY}"
 ```
 
 A successful cancel returns the deleted object:
@@ -104,7 +108,8 @@ A successful cancel returns the deleted object:
 ```json
 {
   "id": "task_0123456789ab",
-  "object": "scheduled_task.deleted"
+  "object": "scheduled_task.deleted",
+  "deleted": true
 }
 ```
 
@@ -115,6 +120,7 @@ A task ID that does not exist, or that belongs to another account, returns
 
 | Status | Meaning |
 | --- | --- |
+| `400` | The `conversation_id` query parameter is not a lowercase UUID v4. |
 | `401` | Missing or invalid API key. |
 | `404` | The `conversation_id`, or the task being canceled, does not exist or belongs to another account. |
 | `501` | **Require Sign-In** is off, so scheduled tasks are unavailable. |
@@ -122,11 +128,9 @@ A task ID that does not exist, or that belongs to another account, returns
 
 ## Notes
 
-- There is no create or update endpoint. A client that wants to schedule a task
-  drives the model to call `schedule_task` through the [Pico tools over MCP](./openresponses-api.md#pico-tools-over-mcp)
-  opt-in, and approves the resulting `mcp_approval_request`. Under
-  `require_approval: "never"`, `schedule_task` and `edit_scheduled_task` are not
-  offered at all, because creating or changing a task always requires approval.
+- To create or edit a task from a Responses client, opt into [Pico tools over MCP](./openresponses-api.md#pico-tools-over-mcp) with approvals enabled. Send `X-Pico-Conversation-Id` for a stored chat the caller owns and `X-Pico-Item-Id` for an existing item in that chat. Send the same IDs when answering the approval request. Optionally send an IANA time zone in `X-Pico-Time-Zone`, such as `America/Los_Angeles`.
+- A request without a stored chat cannot schedule a task. Creating or editing a task requires approval even if the client previously approved the tool. A request using `require_approval: "never"` omits both tools.
+- When Pico delivers a task, the stored assistant item includes its title, due time, and late or failure flags in `message.scheduled_task`. See the [conversation item message](./conversations/conversations-api.md#conversation-item-message).
 - Times are Unix milliseconds. Convert with the task's `time_zone` when you show
   them to a person.
 

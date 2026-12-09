@@ -16,6 +16,7 @@ keywords:
 - Use `POST /v1/responses` with a string or list of input items. To send an image, include an `input_image` content part with `image_url` set to a reachable image URL or a data URL, and use a vision-capable model.
 - Set top-level `instructions` to override the server default. An empty string opts out. With `stream: true`, keep `response.output_text` and `response.reasoning_text` events separate.
 - Include earlier input and relevant output items when continuing a conversation. Routes that retrieve, delete, or cancel a stored response return 501.
+- Use `max_tool_calls` to bound the number of tool-calling passes in one request. The default is 10. Values below 1 return 400 and values above 32 use a limit of 32. Several calls can run in one pass.
 - To opt into Pico tools and approval events, add one MCP tool entry with `server_label` set to `pico`. Limit it with `allowed_tools` when the client only needs particular tools.
 - To resume a turn that returned `mcp_approval_request`, include its request ID and the user's actual decision in an `mcp_approval_response` item. Supply `function_call_output` for completed client-side functions from that turn.
 

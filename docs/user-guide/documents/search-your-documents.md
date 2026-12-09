@@ -4,15 +4,7 @@ sidebar_position: 1
 description: Set up private document search in Pico AI Server with a PostgreSQL or Qdrant database, link each account's folders, and let a model answer from them with citations.
 ---
 
-Pico AI Server can index each signed-in account's own files and let a
-tool-capable model search them during a chat. Search is **owner-scoped**: a
-person's model can only reach that person's documents, and answers cite the
-source file, page, sheet, or slide. The index is built with
-[PicoDocs](https://github.com/PicoMLX/PicoDocs), which extracts structured
-content from your files.
-
-This page is mostly for the admin running the server. Setup has three parts:
-connect a database, link each person's folders, then search from chat.
+Connect a database to let people ask questions about their own documents in Web Chat. Pico extracts passages from each person's files and stores the passages, citations, and embeddings in the database you choose. The model searches the signed-in person's index. Each result names the file and, when available, the page, sheet, or slide.
 
 ## Before you start
 
@@ -21,7 +13,7 @@ connect a database, link each person's folders, then search from chat.
   [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
 - Have a vector database ready. Pico supports one active connection at a time,
   either **PostgreSQL with the pgvector extension** or **Qdrant 1.20 or later**.
-- Keep a local embedding model available; Pico uses it to build the index.
+- On first setup, Pico uses the local `mlx-community/all-MiniLM-L6-v2-bf16` embedding model to index your files. Allow network access for the download if the model is missing.
 
 ## Connect a database
 
@@ -37,9 +29,9 @@ connect a database, link each person's folders, then search from chat.
      database user permission to create schemas.
 
    **Qdrant**
-   - **REST endpoint** and an **API key**.
+   - Enter the **REST endpoint** and the **API key** if your database requires one. Remote endpoints require HTTPS. A database on the same Mac can use a loopback address such as `http://127.0.0.1:6333`.
 
-4. Choose **Enable Search**. Pico activates the connection and begins indexing.
+4. Choose **Enable Search**. Pico builds the initial index and activates the connection when it succeeds.
    The **Active** row changes from **Off** to the backend name.
 
 If **Enable Search** is disabled, accounts are off or no eligible person exists
@@ -71,33 +63,32 @@ unsupported files are skipped.
 
 ## Search from chat
 
-Once the database is active and a person's folders are synced, that person's
-chats gain a **Search Documents** tool. A tool-capable model calls it on its own
-when a question looks like it needs the person's files, and cites what it used.
-The tool reads only the signed-in person's index, and it is read-only, so it runs
-without an approval prompt. Like any tool, it follows the caller's
-[role permissions](../accounts-and-tool-permissions.md#limit-tools-by-role): it
-appears in the role editor once document search is configured.
+Once the index is active, a tool-capable model can call **Search Documents** (`search_documents`) to find passages in the signed-in person's files. The **Read-only tools** policy includes it. For a **Custom** policy, open **Settings → Tools → Server Tools → Role permissions** and allow **Search Documents** after configuring the database. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md#limit-tools-by-role).
 
 ### Try it now
 
-1. As a signed-in person, drop a PDF or document into your personal folder (or a
-   linked folder) and wait for **Folder sync is up to date.**
+1. Save a text file named `onboarding.txt` containing “The first-day checklist starts with collecting a violet badge” in your personal or linked folder. Wait for **Folder sync is up to date.**
 2. Open the [Web Chat](../webui/use-the-webui.md), signed in as that person, and
    select a tool-capable model.
 3. Ask a question whose answer is in that file, for example:
 
-   > What does my onboarding guide say about the first-day checklist?
-
-The model calls **Search Documents**, answers from the file, and names the
-source — including the page, sheet, or slide the passage came from.
+   > Search my documents for the first-day checklist. What should I collect? Cite the file.
 
 ### Verify it worked
 
-- The answer quotes your document and cites it by name, with a page, sheet, or
-  slide where applicable, instead of answering from general knowledge.
+- The answer identifies a violet badge and cites `onboarding.txt`. Results from formatted files can also include a page range, sheet name, or slide number.
 - Signed in as a **different** person, the same question cannot reach the first
   person's files. Each index is private to its owner.
+
+## Interpret a search result
+
+A `search_documents` call takes a `query` of 1–2,000 characters and an optional `limit` of 1–20 passages. The default limit is 8. For example, a client inspecting the tool call might see these arguments:
+
+```json
+{"query": "first-day checklist", "limit": 3}
+```
+
+The result's `passages` array contains the extracted `text`, the folder's `source` name, and the file's relative `path`. A formatted document can also supply `section`, `first_page`, `last_page`, `sheet`, or `slide`. Use those fields to check a citation against the original.
 
 ## Troubleshooting
 

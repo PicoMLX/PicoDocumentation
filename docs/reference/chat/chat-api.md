@@ -10,6 +10,8 @@ Send chat requests through either the OpenAI-compatible or Ollama-compatible sur
 - `POST /v1/chat/completions`
 - `POST /api/chat`
 
+On `/v1/chat/completions`, a signed-in client can [attach a generation request to a stored chat](../conversations/conversations-api.md#use-a-stored-chat-in-a-generation-request) to reuse its tool workspace across turns.
+
 To send a single prompt in Ollama's generate format, use the [Generate API](./generate-api.md).
 
 ## Request fields

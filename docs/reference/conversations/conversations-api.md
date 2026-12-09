@@ -99,6 +99,7 @@ A conversation's `version` moves only when its name changes; its `last_modified_
 - `children_ids` is derived by the server. Sending it is an error.
 - Items form a tree through `parent_id`; the first item (the root) has none.
 - Assistant items may also carry `model`, `reasoning_content`, `tool_calls`, and `timings`; tool items may carry `tool_call_id`. These are stored as sent.
+- An assistant message posted by a [scheduled task](../scheduled-tasks-api.md) carries a server-written `scheduled_task` object with `task_id`, `title`, `kind` (`message` or `run`), `due_at_ms` (Unix milliseconds), `is_late`, and `is_failure`. Use `due_at_ms` to show the scheduled time when delivery was delayed.
 - Any message may also carry `highlights`: an array of passages a reader marked in the message, which the bundled web chat uses to restore the marks when the chat is reopened. The web UI owns each entry (for example `{ id, quote, prefix, suffix, start, createdAt }`); the server stores the array as sent, does not validate its entries, and copies it when the message is forked.
 
 ### Conversation group
@@ -218,6 +219,26 @@ Without `cascade=true`, an item that has children is refused with `409 has_child
 curl -X DELETE "http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/items/1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f?cascade=true" \
   -H "Authorization: Bearer $PICO_API_KEY"
 ```
+
+## Use a stored chat in a generation request
+
+A client can give tools in a `POST /v1/chat/completions` or `POST /v1/responses` request the workspace of a saved chat. This lets files persist between turns and gives scheduled tasks a chat to post into. The client still supplies the model's input and saves items through the Conversations API.
+
+Use the signed-in account's key. Send the chat ID in `X-Pico-Conversation-Id` and an existing item ID from that chat in `X-Pico-Item-Id`. Reuse that pair for an approval retry. Optionally send an IANA time zone in `X-Pico-Time-Zone` so tools can interpret local times.
+
+For example, after creating the conversation and adding the item shown above, send this request to the configured default model.
+
+```bash
+curl --fail-with-body http://127.0.0.1:7426/v1/responses \
+  -H "Authorization: Bearer $PICO_API_KEY" \
+  -H 'X-Pico-Conversation-Id: 0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d' \
+  -H 'X-Pico-Item-Id: 1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f' \
+  -H 'X-Pico-Time-Zone: America/Los_Angeles' \
+  -H 'Content-Type: application/json' \
+  -d '{"input":"Hello"}'
+```
+
+A named chat with no item header returns `400`. An unknown chat, a chat owned by another account, or an item outside that chat returns `404`. With accounts off, naming a chat returns `501`. When the conversation header is absent, Pico ignores the item and time zone headers.
 
 ## Groups
 
