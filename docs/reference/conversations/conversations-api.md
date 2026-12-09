@@ -99,6 +99,7 @@ A conversation's `version` moves only when its name changes; its `last_modified_
 - `children_ids` is derived by the server. Sending it is an error.
 - Items form a tree through `parent_id`; the first item (the root) has none.
 - Assistant items may also carry `model`, `reasoning_content`, `tool_calls`, and `timings`; tool items may carry `tool_call_id`. These are stored as sent.
+- Any message may also carry `highlights`: an array of passages a reader marked in the message, which the bundled web chat uses to restore the marks when the chat is reopened. The web UI owns each entry (for example `{ id, quote, prefix, suffix, start, createdAt }`); the server stores the array as sent, does not validate its entries, and copies it when the message is forked.
 
 ### Conversation group
 
@@ -206,6 +207,8 @@ curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d
 ### Edit an item
 
 A partial edit. A new `parent_id` moves the item. An item's `id`, `role`, and `message_type` can't change; `content` and `timestamp_ms` can't be cleared.
+
+Stored extras such as `highlights` follow the request: omit the field to keep the current value, send a new array to replace it, or send `null` to remove it.
 
 ### Delete an item
 
