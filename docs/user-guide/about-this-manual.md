@@ -23,7 +23,9 @@ Unless a page says otherwise, examples use `http://127.0.0.1:7426` and run on th
 
 - **Getting Started** installs the app, walks through settings, and connects a first client.
 - **Networking & Sharing** covers LAN Mode, server addresses, and Bonjour discovery.
-- **WebUI** covers the built-in browser chat and rich previews.
+- **WebUI** covers browser chat, passage highlights, [scheduled tasks](./webui/schedule-tasks-in-chat.md), and the [Dashboard](./webui/view-the-dashboard.md).
+- **MCP & Tools** covers built-in tools, account permissions, and [Pico Sandbox](./pico-sandbox.md).
+- **Documents** explains how to [index and search an account’s private folders](./documents/search-your-documents.md).
 - **Reference** documents the HTTP API surface, endpoint by endpoint.
 
 ## Where to go next

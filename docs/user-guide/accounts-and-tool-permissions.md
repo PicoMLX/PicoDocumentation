@@ -31,11 +31,15 @@ Turning **Require Sign-In** back off is the moment that exposes your machine, so
 
 Choose **Turn Off** to proceed or **Cancel** to keep sign-in on. If local network access is off, or every tool is disabled, there's nothing extra to expose, so Pico turns sign-in off immediately without the prompt.
 
+## Open the Dashboard from another device
+
+With accounts enabled, each person can open **Dashboard** in Web Chat and use their account key to view the live **Overview**. Administrators can also see request history and activity, export recorded requests, and run benchmarks. [View the Dashboard](./webui/view-the-dashboard.md) explains how local access works.
+
 ## Limit tools by role
 
 Signing people in also gives you two roles to assign tools to: **admin** and **non-admin**. Each role has its own tool policy, and until you choose a restriction, both roles keep full access to every enabled tool.
 
-In the **Tools** tab's **Role permissions** section, set the **Admins** and **Non-admins** policies to one of:
+In **Settings → Tools → Server Tools → Role permissions**, set the **Admins** and **Non-admins** policies to one of:
 
 - **All enabled tools** — the role can call any tool you've turned on in the **Tools** tab. This is the starting point for both roles.
 - **Read-only tools** — the role can call only tools that read; tools that write files, send non-GET web requests, drive the browser, or change Calendar, Reminders, or Contacts are withheld.

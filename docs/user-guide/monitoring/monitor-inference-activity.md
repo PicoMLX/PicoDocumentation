@@ -1,45 +1,40 @@
 ---
 title: Monitor Inference Activity
 sidebar_position: 1
-description: Read the menu extra's Inference section to see which models are resident, whether they are batching or running single stream, and live per-request throughput.
+description: Read the menu extra's Models in Memory section to see which models are resident, whether they are batching or running single stream, and live per-request throughput.
 ---
 
-Pico AI Server's menu extra shows a live **Inference** section so you can see what the engine is doing right now — which models are loaded, how requests are being scheduled, and how fast each one is generating. This is the quickest way to confirm the server is serving traffic and to spot when requests are queuing up.
+Pico AI Server's menu extra shows what the engine is doing right now — which models are loaded, how requests are being scheduled, and how fast each one is generating — in its **Models in Memory** section. This is the quickest way to confirm the server is serving traffic and to spot when requests are queuing up.
 
-Open the menu extra from the menu bar while the server is running. The Inference section updates on its own about every two seconds; you do not need to reload anything.
+Open the menu extra from the menu bar while the server is running. The section updates on its own about every two seconds while the menu is open; you do not need to reload anything.
 
-## When the section appears
+## When activity appears
 
-The Inference section is shown whenever a model is **resident** (loaded in memory). If no model is loaded, there is nothing to report and the section stays empty.
+**Models in Memory** lists every model that is **resident** (loaded in memory). If nothing is loaded, it shows `No models loaded`.
 
-When a model is resident but not currently handling any requests, the section shows a quiet line:
+A resident model that is not currently handling any requests shows no per-request details — it is ready and waiting. The live activity appears as soon as a request arrives.
 
-> Idle — no active requests
+## Reading a model row
 
-That line means the model is ready and waiting, not that anything is wrong.
+Each resident model appears once, as a row with a live **activity label** on its right:
 
-## Reading a model block
+- **A running or queued count** — such as `3 running`, `2 queued`, or `3 running · 2 queued` — while the model is serving requests.
+- **`Embeddings Model`** — for a resident embedder. Embedders have their own lifetime and are shown without an eviction action.
 
-Inference is grouped **by model**. Each model with active or queued requests gets its own block.
-
-- **Status dot** — a small indicator that the model is resident and active.
-- **Model name** — the model the block refers to.
-- **Mode summary** — how requests to this model are being scheduled right now (see below).
-
-Under the block, active requests running in a batch can have individual stat lines.
+Text and vision containers that belong to the same model share one row. **Clear Idle** unloads eligible idle chat models. Use a model's remove-from-memory button to unload it individually.
 
 ### Mode summary: batched vs. single stream
 
-The mode summary tells you how this model handles concurrent requests:
+Beneath a busy model, Pico shows a details block. The first line identifies the backend as `MLX LLM` for the text engine or `MLX VLM` for the vision engine. The scheduling mode follows the engine name, as in `MLX LLM · Batched 3/32 · 2 queued`.
 
-- **`Batched 3/32 · 2 queued`** — the model can batch requests. Three requests are active, the batch has 32 slots, and two requests are waiting to start. The counts include requests using the model's single-stream path.
-- **`Single stream`** — the model runs one request at a time. Additional requests wait until the current one finishes.
+- **`Batched 3/32 · 2 queued`** — the model can batch requests. Three requests are active, the batch has 32 slots, and two requests are waiting to start.
+- **`Single stream`** — the model runs one request at a time. Additional requests wait until the current one finishes. A `· N queued` suffix appears when requests are waiting.
 
-Batching depends on the model's architecture and the request. Compatible vision models can batch text and image requests. Video requests use a single stream. Use the live mode summary to check how Pico is serving a loaded model.
+Batching depends on the model's architecture and the request. Compatible vision models can batch text and image requests. Video requests use a single stream.
 
 ### Per-request stats
 
-An active request running in a batch can show this stat line.
+Under the mode summary, each active request running in a batch can show a stat line:
 
 > 1200 prompt · 412 tok · 38 tok/s · 0.4 s to first token
 
@@ -50,7 +45,7 @@ Reading left to right:
 - **Mean tok/s** (`38 tok/s`) — the average generation speed for that request since its first token.
 - **Time to first token** (`0.4 s to first token`) — how long the request waited before the first output token appeared, including any time queued behind other rows.
 
-The rate and time-to-first-token fields appear after the first token. While Pico is processing the prompt, the line shows the token counts. The section shows up to eight stat lines across all models. When more batched requests are active, the block shows `+ N more streams` for its remaining streams.
+The rate and time-to-first-token fields appear after the first token. While Pico is processing the prompt, the line shows the token counts only. The section shows up to eight stat lines across all models. When more batched requests are active, a model's block ends with `+ N more streams` for its remaining streams.
 
 ## What the section does not show
 
@@ -59,9 +54,9 @@ The rate and time-to-first-token fields appear after the first token. While Pico
 
 ## Try it now
 
-Send some traffic so the Inference section has something live to report:
+Send some traffic so the section has something live to report:
 
-1. Start the server and load a model, then open the menu extra. With no traffic, the Inference section shows the model as **Idle — no active requests**.
+1. Start the server and load a model, then open the menu extra. With no traffic, the model's row shows no per-request details.
 2. Send one request that generates long enough to still be running when the section refreshes. A short prompt can finish inside the roughly two-second refresh, so ask for a long answer and raise the token cap:
 
    ```bash
@@ -75,7 +70,7 @@ Send some traffic so the Inference section has something live to report:
      }'
    ```
 
-   Replace `MODEL_NAME` with an installed model — list them with `GET /v1/models`.
+   Replace `MODEL_NAME` with an installed model from `GET /v1/models`. With **Require Sign-In** on, add `-H "Authorization: Bearer $PICO_API_KEY"` to each request after setting `PICO_API_KEY` to your account key.
 3. To drive batching, send several long requests at once against a batch-capable model:
 
    ```bash
@@ -93,21 +88,21 @@ Send some traffic so the Inference section has something live to report:
 
 ## Verify it worked
 
-- **One request against a batch-capable model:** the model block shows a mode summary and a stat line with live token counts and tok/s. The summary reads `Batched 1/32`.
+- **One request against a batch-capable model:** the model's row shows a running count, and its details block shows a mode summary and a stat line with live token counts and tok/s. For example, a text model with 32 batch slots shows `MLX LLM · Batched 1/32`.
 - **Several requests against a batch-capable model:** the active count rises — for example, `Batched 5/32` — as the requests share one engine.
 - **Requests waiting to start** appear as `· N queued`. To see the count rise and drain on the batch path, send more simultaneous requests than the model's batch can hold and watch the mode summary.
 
 ## Troubleshooting
 
-- **Symptom:** The Inference section does not appear at all.
-  **Cause:** No model is resident — nothing is loaded in memory yet.
-  **Fix:** Open the **Models** tab in the native app and select or load a model. Once it is resident, the section appears (showing **Idle — no active requests** until traffic arrives).
+- **Symptom:** A loaded model shows no activity at all.
+  **Cause:** No requests are in flight, or the generation finished inside the roughly two-second refresh window.
+  **Fix:** Use the longer request above (raise `max_completion_tokens` and ask for a long answer), or send several at once so at least one is always in flight when the section refreshes.
+- **Symptom:** `Models in Memory` shows `No models loaded`.
+  **Cause:** Nothing is resident yet.
+  **Fix:** Open the **Models** tab in the native app and select or load a model. Once it is resident, its row appears.
 - **Symptom:** A model always shows **Single stream**, even when you send several requests at once.
   **Cause:** Pico loaded the model for single-stream inference. For example, the model's cache may prevent batching, or its weights may be split across a Mac Cluster.
   **Fix:** For requests that need to share a batch, choose a batch-capable model and confirm that the mode summary reads `Batched` while it serves the requests.
-- **Symptom:** You sent a request but never saw its stat line.
-  **Cause:** The generation finished inside the roughly two-second refresh window, so it was gone before the next update.
-  **Fix:** Use the longer request above (raise `max_completion_tokens` and ask for a long answer), or send several at once so at least one is always in flight when the section refreshes.
 
 ## Diagnose a request
 
@@ -117,5 +112,7 @@ Signed-in accounts can inspect their own recorded events. Admins can also inspec
 
 ## Next steps
 
+- [View the Dashboard](../webui/view-the-dashboard.md)
+- [Use the Menu Bar Menu](../getting-started/use-the-menu-bar-menu.md)
 - [Install and Run Pico AI Server](../getting-started/install-and-run-pico-ai-server.md)
 - [Enable Built-in Tools](../enable-built-in-tools.md) — the System Info tool reports host memory, which pairs with watching inference load.

@@ -17,15 +17,16 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 3. Invite other people (optional).
    During setup you can prepare invitations for several people at once. Pico creates a separate, personalized invitation for each person as an email draft; if a draft fails, you can retry it.
 4. On the Ready page, set `Open Pico at login` and, with network access, `Keep This Mac Awake`, then click `Start Server`.
+   Once the server is running with these settings, an Apple silicon Mac on macOS 26 shows a `Faster text generation` tip noting that some models generate text faster on macOS Golden Gate, with an `Open Software Update…` link. The upgrade is optional — you can finish setup without it.
 5. Click `Open Web UI`.
    Pico opens the WebUI at `http://localhost:7426/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
-   If setup's chat model is still downloading when setup finishes, Pico opens a `Getting Pico ready` page with progress and opens the chat automatically once the model is ready. If that download fails or stops, the page offers `Open Pico Settings` on the same Mac; from another device it asks the person running Pico to retry.
+   If your first chat model is still downloading, the WebUI shows **Downloads** at the same address. Chat opens automatically when a chat model is ready.
 6. If you want LAN access, leave `Allow local network connections` on.
    With that setting on, Pico AI Server binds to `0.0.0.0`.
 7. If you want local-only access, turn `Allow local network connections` off in the native app settings.
    With that setting off, Pico AI Server binds to `127.0.0.1`.
 8. Use the menu extra when you need quick control.
-   When the server is running, it shows the status, a `Start` or `Stop` button, and an IP-based server address with a copy button. It also has a live [Inference](../monitoring/monitor-inference-activity.md) section showing which models are loaded and how fast they are generating.
+   When the server is running, it shows the status, a `Start` or `Stop` button, and an IP-based server address with a copy button. Check **Models in Memory** for resident models and their [inference activity](../monitoring/monitor-inference-activity.md).
    While the server is starting up or shutting down, the status reads `Starting…` or `Stopping…` and the `Start`/`Stop` button is disabled until the transition finishes.
    The menu extra also has a `Memory` section with a usage bar and legend. The legend breaks memory into `Apps` (everything other than the models), `Inactive` (inactive pages macOS can reclaim), `MLX` (memory the loaded models are actively using), `Cache` (reclaimable MLX memory, which the system can free under pressure), and `Free`, alongside a memory `Pressure` indicator. Use the `GB` / `%` button to switch the legend between gigabytes and percentages.
 
@@ -52,7 +53,7 @@ Expect `HTTP/1.1 200 OK`. Use the port shown in **Settings → Server** if you c
   **Fix:** Turn the setting on and test again from the other device.
 - **Symptom:** The WebUI opens, but no model is usable.
   **Cause:** No model is available yet.
-  **Fix:** Open the `Models` tab in the native app and download a model; see [Download and Manage Models](./download-and-manage-models.md). If a setup download failed, the `Open Pico Settings` link on the `Getting Pico ready` page (same Mac only) jumps to the model settings.
+  **Fix:** Open the `Models` tab in the native app and download a model; see [Download and Manage Models](./download-and-manage-models.md). If the first download stopped and no transfer is active, choose **Open Model Settings** on the browser's **Downloads** screen on the server Mac. From another device, ask the person running Pico to retry.
 - **Symptom:** Setup reports that the server could not start.
   **Cause:** Pico AI Server could not bind its port.
   **Fix:** Use the retry option on the startup page. Before it continues, Pico verifies that this instance actually bound the port. If it keeps failing, make sure no other app — or another copy of Pico AI Server — is already using port `7426`.

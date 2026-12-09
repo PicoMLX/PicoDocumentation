@@ -6,17 +6,20 @@ keywords:
   - time to first token
   - queue depth
   - batch inference
+  - dashboard benchmarks
   - model idle timeout
   - startup preload
+  - EngineRouter version
   - out of memory
 ---
 
 # Monitor inference and memory
 
-- Open the Pico menu bar and check **Inference** while requests run. Pico shows active and queued counts, resident models, and available per-request token counts, throughput, and time to first token.
+- Open the Pico menu bar and check **Models in Memory**. A busy model shows running and queued counts, its MLX LLM or MLX VLM backend, and available per-request token counts, throughput, and time to first token. Resident embedders appear as **Embeddings Model**. **Clear Idle** unloads eligible idle chat models.
+- Open **Dashboard** in Web Chat for live **Overview**. Administrators and the local owner also have **History**, **Activity**, exports, and **Benchmarks**. A signed-in browser uses its account role even on localhost.
 - Pico batches automatically when the model and request support it. Compatible vision models can batch image requests. Video requests and some model architectures use a single stream. Excess work can queue and raise latency before the first token.
 - Use **Settings → Inference → Memory** to control **Unload idle models after** or use **Unload Idle Models Now**. Use **Load default model at startup** to preload a supported local model on a standalone Mac. A previous fatal launch can skip that preload once.
 - For a slow request, compare one request in isolation with a parallel run. Stream if you need early tokens. Check queueing and prompt processing before assuming a timeout or aggressively retrying.
-- Use the **About Pico Server** window for the engine versions when reporting a problem.
+- Open **About Pico Server** for the app and engine package versions. Release builds use built-in MLX. The engine menu in **Settings → Models** appears when the build offers more than one engine. A developer build serving a Local Code checkpoint shows an additional **Local Code** version in About.
 
-[Monitor Inference Activity](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/monitoring/monitor-inference-activity.md) · [Concurrency and Throughput](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/reference/concurrency-and-throughput.md)
+[View the Dashboard](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/webui/view-the-dashboard.md) · [Monitor Inference Activity](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/monitoring/monitor-inference-activity.md) · [Concurrency and Throughput](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/reference/concurrency-and-throughput.md) · [Check App and Engine Versions](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/getting-started/check-app-and-engine-versions.md)

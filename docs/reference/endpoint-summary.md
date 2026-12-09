@@ -18,7 +18,7 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `POST` | `/v1/chat/completions` | OpenAI-compatible | Chat Completions |
 | `POST` | `/v1/responses` | OpenResponses | Public Responses entry point |
 | `GET` | `/api/tags` | Ollama-compatible | Lists available models |
-| `GET` | `/api/download-status` | WebUI | Reports download progress for the requested model IDs |
+| `GET` | `/api/download-status` | WebUI | Reports [first-model availability and transfers](#first-model-download-status) |
 | `POST` | `/api/chat` | Ollama-compatible | Chat |
 | `POST` | `/api/generate` | Ollama-compatible | Single-prompt completion, without tools |
 | `GET` | `/api/version` | Ollama-compatible | Version route |
@@ -36,6 +36,8 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET`, `POST` | `/v1/conversation_groups` | Conversations | List or create sidebar groups |
 | `POST`, `DELETE` | `/v1/conversation_groups/{id}` | Conversations | Rename or delete a group |
 | `GET` | `/v1/conversation_events` | Conversations | Server-Sent change notices |
+| `GET` | `/v1/scheduled_tasks` | Scheduled Tasks | Lists the caller's [scheduled tasks](./scheduled-tasks-api.md) (user accounts only) |
+| `DELETE` | `/v1/scheduled_tasks/{id}` | Scheduled Tasks | Cancels one scheduled task (user accounts only) |
 | `GET`, `POST` | `/v1/pico/recording_notice` | Pico | Reads or acknowledges the current [recording notice](#recording-notice) |
 | `GET`, `POST`, `DELETE` | `/mcp` | MCP | [Streamable HTTP](#mcp) with stateless requests and legacy sessions |
 
@@ -54,6 +56,17 @@ curl http://127.0.0.1:7426/v1/models
 ```
 
 A successful request returns a JSON object with a `data` array. With **Require Sign-In** on, include your account's API key as described under [Authentication](#authentication).
+
+## First-model download status
+
+Web Chat calls `GET /api/download-status` while waiting for its first chat model. The request takes no parameters. If sign-in is on, set `PICO_API_KEY` to the account's key. With sign-in off, omit the header.
+
+```bash
+curl --fail-with-body http://127.0.0.1:7426/api/download-status \
+  -H "Authorization: Bearer $PICO_API_KEY"
+```
+
+Once a chat model is available, `has_chat_model` is `true` and `models` is empty. While waiting, each transfer entry includes `model_id`, `model_name`, and a `state` of `queued`, `downloading`, `cancelling`, `stopped`, or `error`. During a download, `progress` gives the fraction complete when known. A direct local connection can also return `can_open_settings: true` and an `open_settings_url` for the native Models settings.
 
 ## MCP
 
@@ -95,7 +108,7 @@ The current build attaches auth middleware that keys off the **Require Sign-In**
 
 - When **Require Sign-In** is off, inference requests and MCP requests can run without an API key. The [Conversations API](./conversations/conversations-api.md) requires accounts to be enabled.
 - When **Require Sign-In** is on, send a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header on API requests. A missing or invalid token returns `401`. If you send both headers, Pico uses `Authorization`.
-- The web chat page and its static assets, `HEAD /`, `OPTIONS` preflight, and `/api/download-status` are exempt from API key authentication. Other `/v1/` or `/api/` routes still require authentication even when their path ends in a static extension such as `.json`. Cluster model-file transfers use a separate transfer token. The [dashboard](../user-guide/monitoring/monitor-inference-activity.md) has its own access rules.
+- The web chat page and its static assets, `HEAD /`, and `OPTIONS` preflight are exempt from API key authentication. API routes, including `/api/download-status`, require authentication even when their path ends in a static extension such as `.json`. Cluster model-file transfers use a separate transfer token. The [dashboard](../user-guide/webui/view-the-dashboard.md) has its own access rules.
 
 ## Edge cases
 - `GET /api/chat/completions` exists, but it is an internal helper that returns an empty `200` JSON body. Do not use it as the public Chat Completions route.

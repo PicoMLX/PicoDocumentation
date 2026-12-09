@@ -3,7 +3,7 @@ title: Use the Menu Bar Menu
 sidebar_position: 4
 ---
 
-Pico AI Server runs as a menu bar app. The menu bar menu is the quickest way to check status and reach the common commands. This page covers what the menu shows and how to drive it.
+Open the Pico AI Server menu to copy the server address, check which models are in memory, or launch Web Chat.
 
 ## Open the menu
 
@@ -16,7 +16,9 @@ The menu behaves like any standard macOS menu, so you can also move through it w
 
 ## Status at the top
 
-The top of the menu shows a live status area: the current server status and a button that starts or stops the server. The button reads **Stop** while the server is running and **Start** while it is stopped. While the server is running, the status area also shows an IP-based server address with a copy button. Below the server status, the menu shows `Memory` and `Models in Memory`. When applicable, it also shows `Mac Cluster`, `Inference`, and `Downloads`. The status area keeps refreshing while the menu is open; if it is taller than your screen it scrolls, and the commands below it stay in place, so a command never moves out from under the pointer while you are reaching for it.
+The top of the menu shows a live status area: the current server status and a button that starts or stops the server. The button reads **Stop** while the server is running and **Start** while it is stopped. While the server is running, the status area also shows an IP-based server address with a copy button. Below the server status, the menu shows `Memory` and `Models in Memory`. When applicable, it also shows `Mac Cluster` and `Downloads`. The status area keeps refreshing while the menu is open; if it is taller than your screen it scrolls, and the commands below it stay in place, so a command never moves out from under the pointer while you are reaching for it.
+
+Each loaded model appears once under `Models in Memory` with a live activity label on its right — a running or queued request count for a busy model, or `Embeddings Model` for a resident embedder — and per-request details beneath a busy model. **Clear Idle** unloads eligible idle chat models. Each of those models also has a remove-from-memory button. Embedding models stay under the control of the feature that uses them. For how to read the per-request details, see [Monitor Inference Activity](../monitoring/monitor-inference-activity.md).
 
 After a fatal MLX error, a badge appears on the menu bar icon and the next launch shows a notice above server status. If Pico skipped loading the default model at startup, the notice names the model. You can still load it manually. Choose **Dismiss** to clear the notice.
 
@@ -24,12 +26,9 @@ After a fatal MLX error, a badge appears on the menu bar icon and the next launc
 
 Below the status area are the menu commands:
 
-- **Open Dashboard…** — `⌘⇧D` — opens Pico's dashboard.
-- **Benchmarks…** — opens the benchmarks window.
+- **Open Pico Web Chat** opens the built-in chat in your browser when the server is running and **Enable Web Chat** is on.
+- **Open Dashboard** (`⌘⇧D`) opens the native dashboard. Choose **Benchmarks** there to run model health or speed checks. See [View the Dashboard](../webui/view-the-dashboard.md).
 - **Downloads** — opens the Downloads window.
-- **Show Logs…** — shows Pico's logs.
-- **Open Dashboard in Browser** — opens the dashboard in your browser. Available only while the server is running.
-- **Open Pico Web Chat** — opens Pico's built-in web chat in your browser. Available only while the server is running.
 - **Documentation** — `⌘⇧?` — opens the online documentation. Hold Option to switch this command to **Open Discord**.
 - **Settings…** — `⌘,` — opens the app settings. Hold Option to switch this command to **Set Up Pico…** (`⌘⌥,`).
 - **Quit Pico AI Server** — `⌘Q` — quits the app.
@@ -51,8 +50,7 @@ If the web chat loads in both cases, the menu command is working.
 ## Troubleshooting
 
 - **Symptom:** **Open Pico Web Chat** is dimmed and cannot be chosen.
-  **Cause:** The server is not running.
-  **Fix:** Use the `Start` button in the menu's status area (or start the server in the app), then reopen the menu and choose the command again.
+  **Fix:** Start the server. In **Settings → Server**, turn on **Enable Web Chat** and apply the change if needed. Reopen the menu.
 
 ## Next steps
 

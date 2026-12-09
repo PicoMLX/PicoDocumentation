@@ -31,7 +31,7 @@ Choose **Open Pico Web Chat** and confirm the chat opens on the configured port.
 
 ## Troubleshooting
 
-- If **Open Pico Web Chat** is dimmed, start the server and reopen the menu.
+- If **Open Pico Web Chat** is dimmed, start the server and check **Enable Web Chat** in **Settings → Server**. Apply any change and reopen the menu.
 - If the browser cannot connect, check that the address uses the port shown in **Settings → Server**.
 - If the chat opens without a model, check that an installed model is selected under **Settings → Inference → Default model**.
 

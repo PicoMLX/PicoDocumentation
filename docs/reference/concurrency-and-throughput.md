@@ -5,12 +5,12 @@ description: How Pico AI Server handles simultaneous requests from multiple clie
 ---
 
 ## Summary
-Pico AI Server is a multi-user server: several clients can call it at the same time. This page describes how the server handles simultaneous requests so you can set client timeouts and expectations correctly. It applies to the chat, completion, and responses endpoints.
+Pico AI Server is a multi-user server: several clients can call it at the same time. This page describes the built-in MLX engine's batching and queuing behavior for chat, completion, and Responses requests.
 
 ## Concurrent requests
 You can send multiple requests at once. When they target a compatible model, Pico AI Server serves them together in a single batched decoding pass instead of running them strictly one after another. Batching is automatic: there is no setting to turn it on, and no per-request field controls it.
 
-Requests that cannot share a batch — for example, a model family that does not support batched decoding — fall back to a single-stream path and are served one at a time for that model.
+A compatible vision model can also batch image requests. Requests carrying video or audio, and models that lack batched decoding support, use the single-stream path.
 
 ### Try it now
 
@@ -20,6 +20,7 @@ Send three requests in parallel and confirm each one returns its own HTTP status
 for i in 1 2 3; do
   curl -sS -o /dev/null -w "request $i: HTTP %{http_code}\n" \
     http://127.0.0.1:7426/v1/chat/completions \
+    -H "Authorization: Bearer ${PICO_API_KEY}" \
     -H "Content-Type: application/json" \
     -d '{
       "model": "MODEL_NAME",
@@ -29,7 +30,7 @@ done
 wait
 ```
 
-Replace `MODEL_NAME` with an installed model — list them with `GET /v1/models`. Each request runs concurrently and prints its own status line (the order varies):
+Set `PICO_API_KEY` to your account key and replace `MODEL_NAME` with an installed chat model from `GET /v1/models`. With sign-in off, omit the authorization header. Each request runs concurrently and prints its own status line (the order varies):
 
 ```text
 request 1: HTTP 200

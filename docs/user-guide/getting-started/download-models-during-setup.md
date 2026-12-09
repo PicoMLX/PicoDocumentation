@@ -14,7 +14,7 @@ Pico AI Server downloads models onto your Mac. The first-run flow offers a recom
    - Skip to continue without downloading now.
    - Open the model browser to choose a different chat model instead.
    Only models you do not already have count toward the download total.
-3. Continue. Chat becomes available as soon as its chat model finishes — you do not have to wait for every download.
+3. Finish setup and choose **Open Web UI**. The browser shows **Downloads** while the first chat model is queued or downloading, including a percentage when available. It opens chat as soon as a chat model is ready, even if the retrieval model is still downloading.
 
 ColBERT is registered as an embedding model used for tool retrieval, so it is not offered as a chat default.
 
@@ -51,7 +51,7 @@ The model you downloaded should appear in the JSON response. These endpoints onl
   **Fix:** Start the download again. Pico keeps the partial files from a canceled active transfer and continues from them.
 - **Symptom:** The WebUI opens, but no model is usable.
   **Cause:** No chat model has finished downloading yet.
-  **Fix:** Open the Downloads window from the `Window` menu to check progress, or download a chat model from the `Models` tab in the native app.
+  **Fix:** Check the WebUI's **Downloads** screen. If no transfer is active, choose **Open Model Settings** on the server Mac and start or retry the chat model download. On another device, ask the person running Pico to retry.
 
 ## Next steps
 
