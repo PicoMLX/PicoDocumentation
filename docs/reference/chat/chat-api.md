@@ -275,7 +275,7 @@ When the server stops or restarts — from the menu extra's **Stop** button, fro
 In-flight requests, including active streaming completions, are given up to 10 seconds to finish before the server shuts down. A clean stop within that window lets a streaming response complete normally; any request still running after 10 seconds is terminated as the server closes.
 
 ## Edge cases
-- If `model` is omitted, the current build falls back to the configured default model.
+- If `model` is omitted, the current build falls back to the configured default model. If no default model is set, the request returns `400` with a message to choose one in Web Chat settings. A `model` that names an unknown model returns `404`.
 - If `stream` is omitted, the request is handled as non-streaming.
 - Multiple system messages are merged before generation.
 - A request with no system message receives the server's [default system prompt](../../user-guide/getting-started/default-system-prompt.md), if the admin set one. A `system` role message replaces that default; an empty `system` message means no instructions.

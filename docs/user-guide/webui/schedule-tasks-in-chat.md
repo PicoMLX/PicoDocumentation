@@ -28,7 +28,7 @@ Scheduled tasks live in saved chats, so they need accounts:
   on by default. The role you sign in as must be allowed to call the scheduling
   tools; see [Limit tools by role](../accounts-and-tool-permissions.md#limit-tools-by-role).
 - The chat uses a tool-capable model, so it can call the scheduling tools.
-- For a **run task**, a **Default model** is set in **Settings → Inference**.
+- For a **run task**, a **Default model** is set in **Settings → Web Chat**.
   Runs execute on the server's default model at the time they are due, not the
   chat's selected model. Without one, the run posts "There's no default model to
   run it on."
@@ -104,7 +104,7 @@ A client that reads the API directly can confirm the same task over
   **Fix:** Schedule from the built-in Web Chat, where chats are saved under your
   account, not from a stateless API request.
 - **Symptom:** A run task posts "There's no default model to run it on."
-  **Cause:** No **Default model** is set in **Settings → Inference**.
+  **Cause:** No **Default model** is set in **Settings → Web Chat**.
   **Fix:** Choose a default model, then let the run fire again.
 - **Symptom:** A new task is refused with "the most allowed."
   **Cause:** You already have 20 scheduled tasks.
