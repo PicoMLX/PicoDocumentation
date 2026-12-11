@@ -17,7 +17,7 @@ A signed-in client can [attach a generation request to a stored chat](./conversa
 | --- | --- | --- | --- |
 | `input` | string or array | Yes | Pass text or a list of input items. Message items accept text and [images](#image-input) |
 | `instructions` | string | No | Replaces the server's default system prompt. Send an empty string to opt out of the default |
-| `model` | string | No | Current build falls back to the configured default model if omitted |
+| `model` | string | No | Falls back to the default model set in **Web Chat** settings if omitted. With no default set, the request returns `400` |
 | `stream` | boolean | No | `true` enables `text/event-stream` |
 | `max_output_tokens` | integer | No | Maps to the server max-completion setting |
 | `reasoning.effort` | string | No | `none` and `low` map to reasoning off |
@@ -260,6 +260,7 @@ have no equivalent.
 | `408` | `request_timeout` | Generation canceled or timed out |
 | `409` | `conflict` | Conflict state |
 | `500` | `server_error` | Internal failure |
+| `503` | `server_error` | Refused for lack of memory (`insufficient_memory`) or the chosen engine is temporarily unavailable; retry after a delay |
 
 Error body shape
 
@@ -274,6 +275,6 @@ Error body shape
 ```
 
 ## Edge cases
-- If `model` is omitted, the current build falls back to the configured default model.
+- If `model` is omitted, the request uses the default model set in **Web Chat** settings. If no default is set, or the default is no longer installed, the request returns `400`.
 - Pico generates Responses results on demand. The retrieve, delete, cancel, and input-items routes under `/v1/responses/{response_id}` return `501 Not Implemented`.
 - A request with no instructions receives the server's [default system prompt](../user-guide/getting-started/default-system-prompt.md), if the admin set one. A top-level `instructions` value or a `developer` input item replaces that default. Sending `instructions: ""` keeps an empty system message, which means no default.

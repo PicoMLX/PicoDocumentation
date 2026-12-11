@@ -11,6 +11,7 @@ The WebUI renders these kinds of content as previews:
 - **Static HTML** snippets.
 - **Diagrams** written in Mermaid syntax.
 - **Interactive cards** (OpenUI), whose controls can continue the conversation.
+- **Built-in app views**, the interactive results that several of Pico's own tools return (see [See a built-in app view](#see-a-built-in-app-view)).
 
 Every preview keeps a way back to the original: you can switch any card to its source, and charts, HTML, and interactive cards also open an expanded view. Every card can also copy its source. When a model returns content the WebUI cannot render — an unsupported or invalid specification, for example — the card falls back to showing the source instead of failing.
 
@@ -40,6 +41,20 @@ Interactive (OpenUI) cards include controls such as buttons and form fields.
 2. Use a control on the card — for example, click a button or submit a form.
 3. Read the follow-up reply.
    The control sends your selection back to the model as structured data and continues the same conversation, so the model's next turn can act on what you chose.
+
+## See a built-in app view
+
+Several of Pico's built-in tools return their results as interactive app views instead of plain text. When a tool-capable model calls one of these tools, the WebUI renders the result inline:
+
+- **Weather**, **Maps**, **Calendar**, **Reminders**, **Contacts**, **Files**, **Web Search**, and **System Information** each have their own view.
+- The **Document Search** and **DBngin** connectors render their results as views too.
+- Server replies from the diagnostics and settings-change tools appear as cards that show the overview, request, and log details, or the applied, unchanged, and pending settings.
+
+These views are read-only displays: they do not call tools or make network requests of their own. An app view can be wider than the normal chat reading width, and the **Calendar** view can expand into a seven-day grid while keeping the day you selected.
+
+1. Enable the matching tool in **Settings → Tools → Server Tools** (some, such as **Weather**, are off until you turn them on and grant the macOS permission they need). See [Enable Built-in Tools](../enable-built-in-tools.md).
+2. In Web Chat, ask a question the tool answers — for example, "What's the weather today?" or "Show me next week on my calendar."
+3. Read the inline view, and use its controls where it has them.
 
 ## Verify it worked
 

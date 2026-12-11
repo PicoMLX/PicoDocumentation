@@ -19,7 +19,7 @@ To send a single prompt in Ollama's generate format, use the [Generate API](./ge
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `messages` | array | Yes | Must contain at least one message |
-| `model` | string | No | Current build falls back to the configured default model if omitted |
+| `model` | string | No | Falls back to the default model set in **Web Chat** settings if omitted. With no default set, the request returns `400` |
 | `stream` | boolean | No | Omitted means non-streaming |
 | `temperature` | number | No | Sampling temperature |
 | `top_p` | number | No | Nucleus sampling |
@@ -261,6 +261,7 @@ Ollama-compatible streaming uses `application/x-ndjson`. A successful stream sen
 | `408` | `invalid_request_error` | Generation canceled |
 | `409` | `invalid_request_error` | Model is incomplete |
 | `500` | `server_error` | Internal failure, or media sent to a model that is not vision-capable (see [Multimodal requests](#multimodal-requests)) |
+| `503` | `server_error` | Pico refused the request for lack of memory (error code `insufficient_memory`), or the chosen engine is temporarily unavailable. Retry after a delay once memory frees up |
 
 Ollama-compatible errors use the simpler form:
 

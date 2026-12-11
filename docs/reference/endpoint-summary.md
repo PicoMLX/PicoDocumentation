@@ -102,6 +102,7 @@ To save an account's acknowledgment across devices, send `POST /v1/pico/recordin
 | `408` | Request timeout | Used when generation is canceled |
 | `409` | Conflict | Used for incomplete model states on some paths |
 | `500` | Server error | Used for internal failures and some incomplete compatibility handlers |
+| `503` | Service unavailable | The request was refused for lack of memory (error code `insufficient_memory`) or the chosen engine is temporarily unavailable. The request can succeed later, once apps quit or models unload — retry after a delay |
 
 ## Authentication
 The current build attaches auth middleware that keys off the **Require Sign-In** setting in the **Accounts** tab:
@@ -115,4 +116,4 @@ The current build attaches auth middleware that keys off the **Require Sign-In**
 - Pico checks the `Host` on browser and SDK requests separately from the API key. Use this Mac's hostname, Bonjour name, IP address, a loopback address, or a name under `.internal` such as `host.docker.internal`. Requests with an unrecognized host get `421`.
 - If a request includes an `Origin` header, Pico expects one of this Mac's names and the request's port. A local browser page can also call Pico over loopback from a different loopback port. Other origins get `403` unless **Allow cross-origin requests (CORS)** is on. The host check still applies with CORS enabled.
 - `Enable Web Chat` is in the **Web Chat** settings tab. When it is off, the server returns `404` for unmatched `GET`/`HEAD` requests to the root WebUI; API routes, the `HEAD /` reachability probe, and the dashboard stay reachable. The setting takes effect without a server restart.
-- The server does not return `429` or `503` when busy. Concurrent requests are queued and served as capacity frees up. See [Concurrency and Throughput](./concurrency-and-throughput.md).
+- The server does not return `429` when busy, and does not return `503` for load alone: concurrent requests are queued and served as capacity frees up (see [Concurrency and Throughput](./concurrency-and-throughput.md)). A `503` instead signals a refusal that a retry can clear, such as a memory refusal (`insufficient_memory`). When Pico refuses a request for lack of memory, the server Mac also posts a "Not enough memory" notification that says how much memory to free.

@@ -56,6 +56,26 @@ A role's policy shapes both what a caller sees and what actually runs:
 
 The role policy applies to both chat and `/mcp`. With **Skills** enabled, both roles can use `load_skill` and `load_skill_reference`, including with **Custom** or **Read-only tools** selected. A shared skill can describe a restricted tool. The role policy still governs calls to that tool.
 
+## Choose who can use a connector
+
+Role limits apply to Pico's own built-in tools. The external MCP servers you add as **Connectors** have a separate, per-connection audience. Open **Settings → Tools → Connectors → Connector access** and set each configured connection to one of:
+
+- **Everyone** — the shared default, which keeps a connector's existing behavior for every caller.
+- **Administrators only** — only an active administrator account may use it.
+- **Selected users** — only the accounts you check. Check administrators explicitly if they also need access.
+
+Choosing audiences needs **Require Sign-In** on; with sign-in off, every private connector stays locked. The audience narrows access on top of the Server Tools role policy and the connector's own per-tool action settings — it never widens them. Renaming a connector or a person keeps their permissions. A change to an audience takes effect on later tool calls, including calls from an open chat or MCP session, but does not remove results already saved in a conversation.
+
+### Browse a DBngin PostgreSQL database read-only
+
+The bundled **DBngin** connector can expose a PostgreSQL database for read-only browsing in chat. It is a separate opt-in, off until you enable it, and it requires **Require Sign-In**. DBngin administration stays limited to administrators with connector access; members can see server listings only when allowed.
+
+1. In DBngin, start the PostgreSQL server you want to share, and prepare a dedicated read-only PostgreSQL login. Everyone allowed to browse uses that one login and sees the same data.
+2. Edit the DBngin connector and set **List Servers** (`list_servers`) and **Browse PostgreSQL** (`browse_postgres`) to **Run Without Asking**.
+3. Set the connector's audience, turn on **Allow read-only PostgreSQL browsing**, choose the local server, enter the dedicated role and any password, and select **Verify and Save Login**. Repeat for each server you share.
+
+Pico connects to the running server over loopback; it never starts a server. The reader refuses privileged logins (including the `postgres` superuser) and omits writable tables, views, system schemas, and Pico's private document indexes. The model supplies no SQL, host, port, or login. Credentials are stored in the Mac's Keychain, and **Remove Login** deletes them. Previews are bounded — up to 200 databases, 500 tables, 64 columns, and 25 rows per page. On a shared Mac, configure database authentication separately, because the Pico account check only protects access made through Pico.
+
 ## Verify it worked
 
 In the **Accounts** tab:
