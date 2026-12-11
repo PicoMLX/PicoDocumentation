@@ -190,8 +190,8 @@ Send each request with a JSON body containing a `model` identifier from `GET /v1
 
 | Endpoint | Effect |
 | --- | --- |
-| `POST /models/load` | Loads an installed model and makes it the server default. For a model served by another engine, selects that model as the default and lets the engine open it on the next inference request |
-| `POST /models/unload` | Releases an installed model from memory. If the model is in use, returns `409`. If you unload the default, Pico selects another available model when possible |
+| `POST /models/load` | Loads an installed model and prepares it for inference. It does not change the default model. For a model served by another engine, the engine opens it on the next inference request |
+| `POST /models/unload` | Releases an installed model from memory. If the model is in use, returns `409`. Unloading does not change the default model |
 | `POST /models/context-length` | Set `context_length` to a positive integer to override the context window for a catalog model. Send `null` to clear the override |
 
 Loading and unloading return the model identifier and a `status.value` of `loaded` or `unloaded`.

@@ -31,7 +31,7 @@ Pico walks you through the setup as a short checklist, one step at a time.
 4. On the `Choose the host` step, decide which Mac runs the models. `Host on this Mac` is on by default — leave it on to host here, or turn it off to make the other Mac the host. Then click `Request pairing`.
 5. **Confirm on the other Mac.** That Mac shows a prompt — `"<name>" is asking this Mac to host`, or `"<name>" wants to add this Mac to its cluster` — with an `Accept and host` or `Join` button. Click it to confirm. (If the Macs pair over a network instead of a direct cable, the other Mac shows a six-digit code to type on this Mac.)
 6. When pairing finishes, the step reads `Connected`. Click `Done`. (In first-run setup, the host shows `Choose a model` instead, which takes you to the setup wizard's model step.)
-7. **Choose the model.** On the host, the cluster shows `No model selected`: click `Choose Model…` to open `Inference` settings, then pick the `Default model`. The cluster runs that model on both Macs. The member shows `Choose a model on "<host>" to run it on both Macs.`
+7. **Choose the model.** On the host, the cluster shows `No model selected`: click `Choose Model…` to open `Web Chat` settings, then pick the `Default model`. The cluster runs that model on both Macs. The member shows `Choose a model on "<host>" to run it on both Macs.`
 
 ## Verify it worked
 
