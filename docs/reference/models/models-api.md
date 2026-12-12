@@ -146,7 +146,7 @@ Parameters
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `model` | string | Yes | Accepts names with or without `:latest`. Matched case-insensitively as a substring of the model ID; the first matching model is returned |
+| `model` | string | Yes | An installed catalog model's full ID or short name, with or without `:latest` |
 
 Example request
 
@@ -171,7 +171,7 @@ Example response excerpt
     "parameter_size": "PARAMETER_SIZE",
     "quantization_level": "QUANTIZATION"
   },
-  "info": {
+  "model_info": {
     "llama.context_length": 4096
   },
   "capabilities": ["completion", "thinking", "tools"]
@@ -183,7 +183,7 @@ Notes
 | Field | Notes |
 | --- | --- |
 | `details.family` | Hard-coded to `llama` in the current build |
-| `parameters`, `info["llama.context_length"]` | Reports the model's context length override when one is set. Without an override, reports `4096` |
+| `parameters`, `model_info["llama.context_length"]` | Reports the model's context length override when one is set. Without an override, reports `4096` |
 | `capabilities` | Derived from model tags such as reasoning, tools, and vision |
 
 ## Model lifecycle
@@ -207,6 +207,6 @@ Loading and unloading return the model identifier and a `status.value` of `loade
 
 ## Edge cases
 - Empty arrays are valid when no models are available yet.
-- `/api/show` strips `:latest` before lookup, then matches the remaining text case-insensitively against model IDs and returns the first match. A partial name can therefore resolve to a model whose ID contains it.
+- Use the full catalog ID from `GET /api/tags` when models share a short name. For `/api/show`, `/models/load`, and `/models/unload`, a full ID must match the repository as well as the model name. A partial name doesn't select a model.
 - A missing model on `/api/show` returns `404`. A `500` from this route means the model store itself failed, not that the model was absent.
 - Client apps can list models, but they cannot download models through these routes.

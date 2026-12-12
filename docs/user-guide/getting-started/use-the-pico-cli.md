@@ -147,7 +147,8 @@ Start the server on the host Mac. The CLI can check another Mac's status but can
 - **A text editor opens.** Exit the editor and repeat the `PATH` step. Check `command -v pico` before trying again.
 - **The server doesn't respond.** Check the port under **Settings → Server**. For a local server on port `8080`, run `pico serve --port 8080` and `pico list --port 8080`.
 - **Status succeeds but the model list returns 401.** Set `PICO_API_KEY` for this account, then retry `pico list`.
+- **A model returns 404.** Copy the full ID from `pico list`, including the repository name. Models that another engine provides directly can run without a local catalog entry for `pico show` or `pico stop`.
 - **A model is missing from `pico ps`.** Check `pico list` for availability. Models that another engine opens on demand can be available without appearing in the local MLX list.
 - **Unloading returns 409.** Wait for the active request to finish, then retry `pico stop "$MODEL"`.
 
-From a PicoServer source checkout, use `./scripts/pico` in place of `pico`. Run `./scripts/pico --help` to check which commands the checkout provides.
+From a PicoServer source checkout with the Swift 6 toolchain installed, use `./scripts/pico` in place of `pico`. Run `./scripts/pico --help` to check which commands the checkout provides.
