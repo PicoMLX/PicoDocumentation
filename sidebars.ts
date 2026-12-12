@@ -17,6 +17,7 @@ const sidebars: SidebarsConfig = {
         'user-guide/getting-started/download-models-during-setup',
         'user-guide/getting-started/default-system-prompt',
         'user-guide/getting-started/connect-a-client',
+        'user-guide/getting-started/use-the-pico-cli',
         'user-guide/getting-started/use-the-menu-bar-menu',
         'user-guide/getting-started/check-app-and-engine-versions',
       ],

@@ -22,11 +22,11 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `POST` | `/api/chat` | Ollama-compatible | Chat |
 | `POST` | `/api/generate` | Ollama-compatible | Single-prompt completion, without tools |
 | `GET` | `/api/version` | Ollama-compatible | Version route |
-| `GET` | `/api/ps` | Ollama-compatible | Current build reports available models with expiry times |
+| `GET` | `/api/ps` | Ollama-compatible | Lists models in memory on the local MLX scheduler and their idle deadlines |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
 | `GET` | `/props` | llama.cpp-compatible | Properties endpoint; reports the loaded model's trained context length as `n_ctx` |
 | `GET` | `/slots` | llama.cpp-compatible | Returns `501 Not Implemented` |
-| `POST` | `/models/load` | Model lifecycle | Selects a default model and prepares it for inference |
+| `POST` | `/models/load` | Model lifecycle | Prepares an available model for inference |
 | `POST` | `/models/unload` | Model lifecycle | Releases a model |
 | `POST` | `/models/context-length` | Model lifecycle | Sets or clears a catalog model's context length override |
 | `GET`, `POST` | `/v1/conversations` | Conversations | List or create stored chats (user accounts only) |
