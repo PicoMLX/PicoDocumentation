@@ -114,5 +114,5 @@ The current build attaches auth middleware that keys off the **Require Sign-In**
 - `GET /api/chat/completions` exists, but it is an internal helper that returns an empty `200` JSON body. Do not use it as the public Chat Completions route.
 - Pico checks the `Host` on browser and SDK requests separately from the API key. Use this Mac's hostname, Bonjour name, IP address, a loopback address, or a name under `.internal` such as `host.docker.internal`. Requests with an unrecognized host get `421`.
 - If a request includes an `Origin` header, Pico expects one of this Mac's names and the request's port. A local browser page can also call Pico over loopback from a different loopback port. Other origins get `403` unless **Allow cross-origin requests (CORS)** is on. The host check still applies with CORS enabled.
-- `Enable Web Chat` is present in the Server settings tab, but the current build still serves the root WebUI unconditionally. Treat that toggle as under validation.
+- When **Enable Web Chat** is off in **Settings → Web Chat**, `GET /` and requests for chat assets return `404`. The `HEAD /` reachability check and API routes remain available.
 - The server does not return `429` or `503` when busy. Concurrent requests are queued and served as capacity frees up. See [Concurrency and Throughput](./concurrency-and-throughput.md).

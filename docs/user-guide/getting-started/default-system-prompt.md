@@ -14,8 +14,8 @@ behavior once, on the server, instead of relying on every client to send its own
 ## Set the default
 
 1. Open the native Pico AI Server app settings.
-2. Open the **Inference** tab.
-3. Edit the **System Prompt** field.
+2. Open the **Engines** tab.
+3. Edit the text under **System Prompt**.
    The shipped prompt asks Pico to lead with the answer and its main reason, then give supporting facts in order of importance. It also asks Pico to reply in the user's language.
 4. To go back to the shipped text, click **Restore Default System Prompt**.
 5. To send no default at all, clear the field and leave it empty.

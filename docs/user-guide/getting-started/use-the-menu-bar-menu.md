@@ -50,7 +50,7 @@ If the web chat loads in both cases, the menu command is working.
 ## Troubleshooting
 
 - **Symptom:** **Open Pico Web Chat** is dimmed and cannot be chosen.
-  **Fix:** Start the server. In **Settings → Server**, turn on **Enable Web Chat** and apply the change if needed. Reopen the menu.
+  **Fix:** Start the server. In **Settings → Web Chat**, turn on **Enable Web Chat**. Reopen the menu.
 
 ## Next steps
 
