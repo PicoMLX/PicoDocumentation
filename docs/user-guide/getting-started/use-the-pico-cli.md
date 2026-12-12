@@ -122,7 +122,7 @@ These examples use the model ID you saved in `MODEL`. On a paired Mac Cluster, l
 | `pico show "$MODEL"` | Show model details. Add `--parameters` for generation parameters |
 | `pico load "$MODEL"` | Prepare the model before sending a request |
 | `pico ps` | List models held in memory by the local MLX scheduler |
-| `pico stop "$MODEL"` or `pico unload "$MODEL"` | Release a model from memory and keep its files on disk |
+| `pico stop "$MODEL"` or `pico unload "$MODEL"` | Release a local MLX model from memory and keep its files on disk |
 | `pico version` or `pico --version` | Show the server version |
 | `pico launch` | Open Web Chat in your browser |
 
@@ -150,5 +150,6 @@ Start the server on the host Mac. The CLI can check another Mac's status but can
 - **A model returns 404.** Copy the full ID from `pico list`, including the repository name. Models that another engine provides directly can run without a local catalog entry for `pico show` or `pico stop`.
 - **A model is missing from `pico ps`.** Check `pico list` for availability. Models that another engine opens on demand can be available without appearing in the local MLX list.
 - **Unloading returns 409.** Wait for the active request to finish, then retry `pico stop "$MODEL"`.
+- **Unloading returns 501.** Another engine manages the model. Pico leaves it registered. Use the engine’s own controls to release it if available.
 
 From a PicoServer source checkout with the Swift 6 toolchain installed, use `./scripts/pico` in place of `pico`. Run `./scripts/pico --help` to check which commands the checkout provides.

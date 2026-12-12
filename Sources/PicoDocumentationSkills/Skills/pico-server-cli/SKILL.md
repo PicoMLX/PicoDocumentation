@@ -21,6 +21,6 @@ keywords:
 - With **Require Sign-In** on, supply the account's API key through `PICO_API_KEY`. Never ask the user to paste it into chat. Verify access with `pico list` or `pico ls`. Use a returned model ID in place of `MODEL`.
 - Use `pico run MODEL "Hello"` for one answer or `pico run MODEL` in Terminal for a conversation. Use `/help` for commands, `/clear` to clear history, and `/bye` to exit. Both modes run without tools.
 - Pipe text with `printf '%s\n' 'Say hello' | pico run MODEL --json` for a single response object. Read its `response` field. For a vision model, use `pico run MODEL "Describe this" --image - < photo.jpg`. The shell opens the image for the sandboxed command.
-- `pico show MODEL` inspects a model, `pico load MODEL` prepares it, and `pico ps` lists local MLX models in memory. `pico stop MODEL` unloads the model and keeps its files. For downloads and removal, `pico library` opens Models settings on the server Mac. `pico launch` opens Web Chat.
+- `pico show MODEL` inspects a model, `pico load MODEL` prepares it, and `pico ps` lists local MLX models in memory. `pico stop MODEL` unloads a local MLX model and keeps its files. If another engine manages the model, a 501 response means Pico can’t unload it. For downloads and removal, `pico library` opens Models settings on the server Mac. `pico launch` opens Web Chat.
 
 [Use the Pico CLI](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/getting-started/use-the-pico-cli.md)

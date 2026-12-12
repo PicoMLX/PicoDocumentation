@@ -202,11 +202,13 @@ Loading and unloading return the model identifier and a `status.value` of `loade
 
 | Status | Meaning | Notes |
 | --- | --- | --- |
-| `404` | Model not found | Returned by `/api/show` when no model ID matches the requested name |
+| `404` | Model not found | The requested model has no matching entry for this operation. Models supplied directly by another engine can run without a catalog entry for `/api/show` or `/models/unload` |
+| `409` | Model in use | Wait for active requests to finish before unloading the model |
 | `500` | Server could not read model metadata | Applies to all model routes when the local model store fails |
+| `501` | Unload unavailable | Another engine manages this catalog model. Pico leaves it registered |
 
 ## Edge cases
 - Empty arrays are valid when no models are available yet.
-- Use the full catalog ID from `GET /api/tags` when models share a short name. For `/api/show`, `/models/load`, and `/models/unload`, a full ID must match the repository as well as the model name. A partial name doesn't select a model.
+- An exact model ID registered by another engine takes precedence over a local short name. Use the full catalog ID from `GET /api/tags` when models share a short name. For `/api/show`, `/models/load`, and `/models/unload`, a full ID must match the repository as well as the model name. A partial name doesn't select a model.
 - A missing model on `/api/show` returns `404`. A `500` from this route means the model store itself failed, not that the model was absent.
 - Client apps can list models, but they cannot download models through these routes.
