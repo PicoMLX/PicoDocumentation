@@ -18,12 +18,11 @@ open http://127.0.0.1:7426/
 
 ## Choose which models Web Chat offers {#set-the-launch-target}
 
-In **Settings → Server → Web Chat**, turn on **Enable Web Chat** if needed and apply the change to restart the server. Use **Model selection** to choose which models the chat offers. The current server also serves the chat at its root URL when **Enable Web Chat** is off.
+1. Open **Settings → Web Chat** and turn on **Enable Web Chat**.
+2. Choose a **Default model** for new chats. The same default applies to API requests that omit a model.
+3. Turn on **Allow users to switch models** to show a model picker in Web Chat. Leave it off to use only the default model.
 
-- **Default Model Only** uses the model chosen in **Settings → Inference**.
-- **Allow Model Selection** lets people choose from available models in Web Chat.
-
-Changing **Model selection** takes effect immediately.
+Turning off **Enable Web Chat** stops Pico from serving the chat page immediately. API clients can still connect.
 
 ## Verify it worked
 
@@ -31,9 +30,9 @@ Choose **Open Pico Web Chat** and confirm the chat opens on the configured port.
 
 ## Troubleshooting
 
-- If **Open Pico Web Chat** is dimmed, start the server and check **Enable Web Chat** in **Settings → Server**. Apply any change and reopen the menu.
+- If **Open Pico Web Chat** is dimmed, start the server and check **Enable Web Chat** in **Settings → Web Chat**. Reopen the menu.
 - If the browser cannot connect, check that the address uses the port shown in **Settings → Server**.
-- If the chat opens without a model, check that an installed model is selected under **Settings → Inference → Default model**.
+- If the chat opens without a model, check that an installed model is selected under **Settings → Web Chat → Default model**.
 
 ## Next steps
 

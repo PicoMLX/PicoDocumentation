@@ -16,7 +16,7 @@ keywords:
 # Use Pico Web Chat
 
 - Choose **Open Pico Web Chat** in the Mac menu bar, or open the server's root URL with the configured port. The default on the same Mac is `http://127.0.0.1:7426/`.
-- In **Settings → Server → Web Chat**, choose **Default Model Only** or **Allow Model Selection**. If there is no usable model, check that a chat model is available in **Settings → Models** and that **Inference** has the intended default.
+- In **Settings → Web Chat**, turn on **Enable Web Chat** and choose a **Default model**. Turn on **Allow users to switch models** to show the picker in chat. If a model is missing, check that it is available in **Settings → Models** and supported by the engine in **Settings → Engines**.
 - Images need a vision-capable model, and audio needs an audio-capable model. For a PDF, Web Chat normally extracts text. Enable **Parse PDF as image** with a vision model when the visual layout matters.
 - Under **Personalization**, **Custom instructions** supplies instructions for new chats. Otherwise Web Chat copies the current server default into each new chat. **Start new chats without instructions** starts them blank.
 - Select a passage in a chat message and choose **Highlight**. Click the mark and choose **Ask about this** to quote it in the composer, or **Remove** to clear it.

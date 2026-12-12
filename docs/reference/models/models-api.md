@@ -97,11 +97,11 @@ Fields
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `models[].name` | string | Pico display name with `:latest` appended |
-| `models[].model` | string | Internal model identifier with `:latest` appended |
+| `models[].name` | string | Pico display name with `:latest` appended for catalog models. Models supplied directly by another engine use their exact IDs |
+| `models[].model` | string | Identifier to pass to `pico run`. Catalog IDs include `:latest`. Models supplied directly by another engine use their exact IDs |
 | `models[].size` | integer | Stored model size |
 | `models[].digest` | string | SHA if available, else empty string |
-| `models[].details.format` | string | Always `mlx` in the current build |
+| `models[].details.format` | string | `mlx` for catalog models, empty for models supplied directly by another engine |
 | `models[].details.parent_model` | string | Empty string in the current build |
 | `models[].details.family` | string | Model family from Pico metadata |
 | `models[].details.parameter_size` | string | Parameter-size string from Pico metadata |
@@ -135,7 +135,9 @@ Example response excerpt
 }
 ```
 
-In the current build, this route reports available models with idle-expiry data. It is not a strict "loaded models only" view.
+This is the list behind [`pico ps`](../../user-guide/getting-started/use-the-pico-cli.md). It includes only catalog models held in memory by Pico's local MLX scheduler. A model that another engine opens on demand can appear as `loaded` in `GET /v1/models` and still be absent here. An empty `models` array is valid.
+
+`expires_at` gives the scheduled idle deadline in UTC. The value `4001-01-01T00:00:00Z` means the scheduler has no idle deadline for this model, for example while a request is using it.
 
 ## `POST /api/show`
 Ollama-compatible model metadata lookup.
@@ -144,7 +146,7 @@ Parameters
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `model` | string | Yes | Accepts names with or without `:latest`. Matched case-insensitively as a substring of the model ID; the first matching model is returned |
+| `model` | string | Yes | An installed catalog model's full ID or short name, with or without `:latest` |
 
 Example request
 
@@ -169,7 +171,7 @@ Example response excerpt
     "parameter_size": "PARAMETER_SIZE",
     "quantization_level": "QUANTIZATION"
   },
-  "info": {
+  "model_info": {
     "llama.context_length": 4096
   },
   "capabilities": ["completion", "thinking", "tools"]
@@ -181,7 +183,7 @@ Notes
 | Field | Notes |
 | --- | --- |
 | `details.family` | Hard-coded to `llama` in the current build |
-| `parameters`, `info["llama.context_length"]` | Reports the model's context length override when one is set. Without an override, reports `4096` |
+| `parameters`, `model_info["llama.context_length"]` | Reports the model's context length override when one is set. Without an override, reports `4096` |
 | `capabilities` | Derived from model tags such as reasoning, tools, and vision |
 
 ## Model lifecycle
@@ -190,21 +192,23 @@ Send each request with a JSON body containing a `model` identifier from `GET /v1
 
 | Endpoint | Effect |
 | --- | --- |
-| `POST /models/load` | Loads an installed model and makes it the server default. For a model served by another engine, selects that model as the default and lets the engine open it on the next inference request |
-| `POST /models/unload` | Releases an installed model from memory. If the model is in use, returns `409`. If you unload the default, Pico selects another available model when possible |
+| `POST /models/load` | Loads a local MLX model. Another engine may open its model on the first inference request. On a paired cluster, loading a cluster model selects it on both Macs |
+| `POST /models/unload` | Releases a local MLX model from memory. If the model is in use, the request returns `409`. Unloading the selected cluster model clears the selection on both Macs |
 | `POST /models/context-length` | Set `context_length` to a positive integer to override the context window for a catalog model. Send `null` to clear the override |
 
-Loading and unloading return the model identifier and a `status.value` of `loaded` or `unloaded`.
+Loading and unloading return the model identifier and a `status.value` of `loaded` or `unloaded`. Both leave the saved default model unchanged.
 
 ## Errors
 
 | Status | Meaning | Notes |
 | --- | --- | --- |
-| `404` | Model not found | Returned by `/api/show` when no model ID matches the requested name |
+| `404` | Model not found | The requested model has no matching entry for this operation. Models supplied directly by another engine can run without a catalog entry for `/api/show` or `/models/unload` |
+| `409` | Model in use | Wait for active requests to finish before unloading the model |
 | `500` | Server could not read model metadata | Applies to all model routes when the local model store fails |
+| `501` | Unload unavailable | Another engine manages this catalog model. Pico leaves it registered |
 
 ## Edge cases
 - Empty arrays are valid when no models are available yet.
-- `/api/show` strips `:latest` before lookup, then matches the remaining text case-insensitively against model IDs and returns the first match. A partial name can therefore resolve to a model whose ID contains it.
+- An exact model ID registered by another engine takes precedence over a local short name. Use the full catalog ID from `GET /api/tags` when models share a short name. For `/api/show`, `/models/load`, and `/models/unload`, a full ID must match the repository as well as the model name. A partial name doesn't select a model.
 - A missing model on `/api/show` returns `404`. A `500` from this route means the model store itself failed, not that the model was absent.
 - Client apps can list models, but they cannot download models through these routes.

@@ -22,11 +22,11 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `POST` | `/api/chat` | Ollama-compatible | Chat |
 | `POST` | `/api/generate` | Ollama-compatible | Single-prompt completion, without tools |
 | `GET` | `/api/version` | Ollama-compatible | Version route |
-| `GET` | `/api/ps` | Ollama-compatible | Current build reports available models with expiry times |
+| `GET` | `/api/ps` | Ollama-compatible | Lists models in memory on the local MLX scheduler and their idle deadlines |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
 | `GET` | `/props` | llama.cpp-compatible | Properties endpoint; reports the loaded model's trained context length as `n_ctx` |
 | `GET` | `/slots` | llama.cpp-compatible | Returns `501 Not Implemented` |
-| `POST` | `/models/load` | Model lifecycle | Selects a default model and prepares it for inference |
+| `POST` | `/models/load` | Model lifecycle | Prepares an available model for inference |
 | `POST` | `/models/unload` | Model lifecycle | Releases a model |
 | `POST` | `/models/context-length` | Model lifecycle | Sets or clears a catalog model's context length override |
 | `GET`, `POST` | `/v1/conversations` | Conversations | List or create stored chats (user accounts only) |
@@ -114,5 +114,5 @@ The current build attaches auth middleware that keys off the **Require Sign-In**
 - `GET /api/chat/completions` exists, but it is an internal helper that returns an empty `200` JSON body. Do not use it as the public Chat Completions route.
 - Pico checks the `Host` on browser and SDK requests separately from the API key. Use this Mac's hostname, Bonjour name, IP address, a loopback address, or a name under `.internal` such as `host.docker.internal`. Requests with an unrecognized host get `421`.
 - If a request includes an `Origin` header, Pico expects one of this Mac's names and the request's port. A local browser page can also call Pico over loopback from a different loopback port. Other origins get `403` unless **Allow cross-origin requests (CORS)** is on. The host check still applies with CORS enabled.
-- `Enable Web Chat` is present in the Server settings tab, but the current build still serves the root WebUI unconditionally. Treat that toggle as under validation.
+- When **Enable Web Chat** is off in **Settings → Web Chat**, `GET /` and requests for chat assets return `404`. The `HEAD /` reachability check and API routes remain available.
 - The server does not return `429` or `503` when busy. Concurrent requests are queued and served as capacity frees up. See [Concurrency and Throughput](./concurrency-and-throughput.md).
