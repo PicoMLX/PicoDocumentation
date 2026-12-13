@@ -22,7 +22,7 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `POST` | `/api/chat` | Ollama-compatible | Chat |
 | `POST` | `/api/generate` | Ollama-compatible | Single-prompt completion, without tools |
 | `GET` | `/api/version` | Ollama-compatible | Version route |
-| `GET` | `/api/ps` | Ollama-compatible | Current build reports available models with expiry times |
+| `GET` | `/api/ps` | Ollama-compatible | Lists catalog models resident in the local MLX scheduler, with expiry times; check `/v1/models` for availability |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
 | `GET` | `/props` | llama.cpp-compatible | Properties endpoint; reports the loaded model's trained context length as `n_ctx` |
 | `GET` | `/slots` | llama.cpp-compatible | Returns `501 Not Implemented` |

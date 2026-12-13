@@ -82,7 +82,7 @@ To download private, organization-owned, or gated models you have access to, sig
 
 ## Change a network setting
 
-The server's network settings live in the **Server** tab. Applying a change to the server name, connections, Web Chat availability, port, or CORS restarts the server, so make the change, apply it, and confirm the server still responds before you move on.
+The server's network settings live in the **Server** tab. Applying a change to the server name, connections, port, or CORS restarts the server, so make the change, apply it, and confirm the server still responds before you move on.
 
 1. Open Settings and select the **Server** tab.
 2. Review the controls you need:
