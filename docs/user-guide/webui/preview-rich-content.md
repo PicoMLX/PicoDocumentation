@@ -50,7 +50,7 @@ Several of Pico's built-in tools return their results as interactive app views i
 - The **Document Search** and **DBngin** connectors render their results as views too.
 - Server replies from the diagnostics and settings-change tools appear as cards that show the overview, request, and log details, or the applied, unchanged, and pending settings.
 
-These views are read-only displays: they do not call tools or make network requests of their own. An app view can be wider than the normal chat reading width, and the **Calendar** view can expand into a seven-day grid while keeping the day you selected.
+These views are read-only displays: they do not call tools or make network requests of their own. Pico gives an interactive view only to read-only tools that need no approval, and it rechecks the signed-in person's permissions on every tool call — a saved card cannot grant permission to call a tool. An app view can be wider than the normal chat reading width, and the **Calendar** view adapts to the space it has: an agenda in a narrow panel, a compact week grid at medium widths, and a full seven-day grid when wide, always keeping the day you selected.
 
 1. Enable the matching tool in **Settings → Tools → Server Tools** (some, such as **Weather**, are off until you turn them on and grant the macOS permission they need). See [Enable Built-in Tools](../enable-built-in-tools.md).
 2. In Web Chat, ask a question the tool answers — for example, "What's the weather today?" or "Show me next week on my calendar."

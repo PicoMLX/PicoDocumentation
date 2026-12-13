@@ -18,6 +18,8 @@ This page shows how to enable built-in tools and uses the **System Info** tool a
 
 Tools must be enabled before Pico can offer them to a model. A request can see a smaller set based on the caller's role, the endpoint's approval rules, and automatic tool selection.
 
+When you change which tools are enabled, Web Chat refreshes its **Tools** menu to match, showing a brief loading state while it fetches the current list.
+
 ## Which tools are on by default
 
 Pico AI Server enables its general-purpose tools automatically the first time you run it, so a tool-capable model can use them without any setup. The tools that are on by default include **web search**, **web fetch**, **Maps**, a **calculator**, the current **time**, **skills**, **Files**, **Scheduled Tasks**, and **System Info**.

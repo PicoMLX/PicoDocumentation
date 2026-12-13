@@ -1,7 +1,7 @@
 ---
 title: Search Your Documents
 sidebar_position: 1
-description: Set up private document search in Pico AI Server with a PostgreSQL or Qdrant database, link each account's folders, and let a model answer from them with citations.
+description: Set up private document search in Pico AI Server on this Mac or with a PostgreSQL or Qdrant database, link each account's folders, and let a model answer from them with citations.
 ---
 
 Connect a database to let people ask questions about their own documents in Web Chat. Pico extracts passages from each person's files and stores the passages, citations, and embeddings in the database you choose. The model searches the signed-in person's index. Each result names the file and, when available, the page, sheet, or slide.
@@ -11,8 +11,10 @@ Connect a database to let people ask questions about their own documents in Web 
 - Turn on **Require Sign-In** in **Settings → Accounts** and add at least one
   person. Document search is per account, so it needs accounts. See
   [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
-- Have a vector database ready. Pico supports one active connection at a time,
-  either **PostgreSQL with the pgvector extension** or **Qdrant 1.20 or later**.
+- Choose where Pico stores the search index. Pico uses one active connection at a
+  time: **On This Mac** keeps the index on the server Mac and needs no external
+  database, or you can connect **PostgreSQL with the pgvector extension** or
+  **Qdrant 1.20 or later**.
 - On first setup, Pico uses the local `mlx-community/all-MiniLM-L6-v2-bf16` embedding model to index your files. Allow network access for the download if the model is missing.
 
 ## Connect a database
@@ -20,6 +22,10 @@ Connect a database to let people ask questions about their own documents in Web 
 1. Open **Settings** and select the **Documents** tab.
 2. In **Document Database**, choose a **Backend**.
 3. Fill in the connection fields for that backend:
+
+   **On This Mac**
+   - No connection fields. Pico stores the search index on the server Mac, and
+     each account keeps a private index. This is the default for a new setup.
 
    **PostgreSQL + pgvector**
    - **Host**, **Port**, **Database**, **Database user**, and **Password**.
@@ -82,13 +88,13 @@ Once the index is active, a tool-capable model can call **Search Documents** (`s
 
 ## Interpret a search result
 
-A `search_documents` call takes a `query` of 1–2,000 characters and an optional `limit` of 1–20 passages. The default limit is 8. For example, a client inspecting the tool call might see these arguments:
+A `search_documents` call takes a `query` of 1–2,000 characters and an optional `limit` of 1–20 passages. The default limit is 8. To follow up on a single file, pass its `document_id` — the value returned with an earlier passage — and Pico searches only that file; omit it to search all of the signed-in person's documents. For example, a client inspecting the tool call might see these arguments:
 
 ```json
 {"query": "first-day checklist", "limit": 3}
 ```
 
-The result's `passages` array contains the extracted `text`, the folder's `source` name, and the file's relative `path`. A formatted document can also supply `section`, `first_page`, `last_page`, `sheet`, or `slide`. Use those fields to check a citation against the original.
+The result's `passages` array contains the extracted `text`, a `document_id` for the file, the folder's `source` name, and the file's relative `path`. A formatted document can also supply `section`, `first_page`, `last_page`, `sheet`, or `slide`. Use those fields to check a citation against the original.
 
 ## Troubleshooting
 

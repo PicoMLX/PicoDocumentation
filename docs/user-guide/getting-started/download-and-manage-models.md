@@ -53,7 +53,7 @@ A model you linked from LM Studio appears here marked `Linked from LM Studio`. T
 
 1. Click `Add a Model` (the `+` button) at the top of the screen.
 2. Choose how to add it:
-   - `Add Model from Disk…` — point Pico at a local MLX model folder.
+   - `Add Model from Disk…` — point Pico at a local model folder. This can be an MLX model folder, or a folder with a single GGUF file alongside its `config.json`, `tokenizer.json`, `tokenizer_config.json`, and chat template. Pico runs an imported GGUF model through its companion engine.
    - `Add Model from URL…` — paste a model repository URL.
 
 ## Verify it worked

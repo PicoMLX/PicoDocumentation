@@ -20,7 +20,7 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
 - **Tools** — Two views: `Server Tools` (Pico's own tools, role permissions, and the shared and personal tool folders) and `Connectors` (the external MCP servers Pico connects to). See [Enable Built-in Tools](../enable-built-in-tools.md).
-- **Documents** — Private document search: one active `Document Database` connection (PostgreSQL + pgvector or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
+- **Documents** — Private document search: one active `Document Database` connection (**On This Mac**, PostgreSQL + pgvector, or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
 - **Accounts** — `Require Sign-In` and the `People` list with each person's API key. An enabled account can view the live Dashboard overview. Administrators can also open history, activity, exports, and benchmarks. See [View the Dashboard](../webui/view-the-dashboard.md).
 
 ## Choose the engine
@@ -31,6 +31,8 @@ Pico runs every chat model on one **engine**, chosen in **Settings → Engines**
 2. Pick an engine from the **Engine** menu. Pico runs every chat model on that engine and lists only the models it runs. Embeddings always run on MLX.
 
 The built-in MLX engine is always available. Other engines appear when your build includes them or a companion engine app provides them. When no other engine is available, the menu shows MLX only, with a short note on why and a **Try Again** button to reconnect. An engine your build no longer has appears as `(not available)` until you pick another.
+
+When a chosen engine runs in a companion engine app that is not answering, **Settings → Engines** shows the reason — for example, "The engine app is on this Mac but doesn't answer. Open it, or turn it on in System Settings → Login Items." Pico retries the connection on its own about every 30 seconds, and **Try Again** joins that attempt instead of racing it. Until the engine reconnects, requests that need it fail quickly with `503` and a message that gives the reason.
 
 The **Models** tab has its own engine menu, but it only filters the catalog you browse; it does not change the engine that runs your models.
 

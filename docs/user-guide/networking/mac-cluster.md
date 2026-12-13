@@ -23,6 +23,7 @@ A member forwards client requests for models and inference to the host.
 - Streamed responses stay streamed. Server-sent event tokens arrive through the member as the host generates them.
 - A member keeps advertising itself over Bonjour, so clients that discover it still reach the host through it.
 - Dashboard and cluster model-file requests are handled by the Mac that receives them.
+- A vision-capable model that runs on the cluster can answer **image** prompts: the host processes the image, and both Macs run inference. **Audio** and **video** prompts are not supported in cluster mode. Clustered image prompts need both Macs on a Pico Server build that speaks cluster protocol 4.
 
 If the host cannot be reached, the member returns an error that names the host, in the shape of the request's API — OpenAI by default, or Ollama for `/api/` paths:
 
