@@ -13,6 +13,7 @@ Pico AI Server uses port `7426` by default. Open the server's root URL for the b
 2. If you want to share it with other devices, read [Configure Settings](./getting-started/configure-settings.md), then [LAN Sharing Basics](./networking/lan-sharing-basics.md).
 3. If you are building an API client, read [Connect a Client](./getting-started/connect-a-client.md), then [Models API](../reference/models/models-api.md) and [Chat API](../reference/chat/chat-api.md).
 4. If you want browser chat plus external tools, read [Use the WebUI](./webui/use-the-webui.md) and [Enable Built-in Tools](./enable-built-in-tools.md).
+5. To chat in Terminal, pipe text into a model, or get JSON for a script, [use the Pico CLI](./getting-started/use-the-pico-cli.md).
 
 ## Verify it worked
 
