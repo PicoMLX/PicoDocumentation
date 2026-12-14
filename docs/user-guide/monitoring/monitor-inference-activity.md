@@ -106,7 +106,9 @@ Send some traffic so the section has something live to report:
 
 ## Diagnose a request
 
-In Web Chat, ask Pico to diagnose a failed or stalled request. With **System Info** enabled and a tool-capable model, Pico can use `pico_diagnostics` to inspect request phases and effective settings. If your client shows the `X-Pico-Request-Id` response header, include its value so Pico can filter its diagnostic events to that request.
+In Web Chat, ask Pico to diagnose a failed or stalled request. With **System Information** enabled and a tool-capable model, Pico can use `pico_diagnostics` to inspect request phases and effective settings. If your client shows the `X-Pico-Request-Id` response header, include its value so Pico can filter its diagnostic events to that request.
+
+For a Mac Cluster, ask for the **cluster** section on the host. If the model failed to start before you sent a request, an administrator can [trace the startup attempt](../networking/troubleshoot-a-mac-cluster.md#trace-one-startup) on each Mac, even after returning to standalone operation.
 
 Signed-in accounts can inspect their own recorded events. Admins can also inspect events without account attribution. The [Request History settings](../getting-started/configure-settings.md#choose-what-request-history-records) determine what request-linked information is available.
 

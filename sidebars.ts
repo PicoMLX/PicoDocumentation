@@ -31,6 +31,7 @@ const sidebars: SidebarsConfig = {
         'user-guide/networking/bonjour-discovery',
         'user-guide/networking/mac-cluster',
         'user-guide/networking/set-up-a-mac-cluster',
+        'user-guide/networking/troubleshoot-a-mac-cluster',
       ],
     },
     {
