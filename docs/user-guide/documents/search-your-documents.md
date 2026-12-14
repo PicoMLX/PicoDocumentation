@@ -13,7 +13,7 @@ Connect a database to let people ask questions about their own documents in Web 
   [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
 - Have a vector database ready. Pico supports one active connection at a time,
   either **PostgreSQL with the pgvector extension** or **Qdrant 1.20 or later**.
-- On first setup, Pico uses the local `mlx-community/all-MiniLM-L6-v2-bf16` embedding model to index your files. Allow network access for the download if the model is missing.
+- Pico embeds your files on this Mac with a local embedding model. New indexes use **Nemotron 3 Embed 1B**. The first time, Pico downloads about 2.3 GB if the model isn't installed, so allow network access for that download. A library you built earlier with the previous MiniLM model (`mlx-community/all-MiniLM-L6-v2-bf16`) keeps working with its original settings until you rebuild it.
 
 ## Connect a database
 
@@ -42,6 +42,12 @@ To switch backends later, change the fields and choose **Rebuild and Activate**.
 Pico stages the new index from disk before switching, and keeps the current one
 if the switch fails. To stop document search entirely, choose **Turn Off…** and
 confirm.
+
+If a library still uses the older MiniLM model, the **Documents** tab prompts
+you to **Rebuild to switch to Nemotron 3 Embed 1B. Your current index stays
+available until the rebuild succeeds.** Choose **Rebuild and Activate** to move
+that library to the new model. Pico never upgrades an existing library on its
+own — rebuilding is the only time the embedding model changes.
 
 ## Link a person's folders
 

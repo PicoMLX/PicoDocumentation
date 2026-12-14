@@ -15,7 +15,7 @@ Open `http://127.0.0.1:7426/` on the server Mac. While the first chat model down
    open http://127.0.0.1:7426/
    ```
 
-2. Start from the chat landing screen or use `New chat`.
+2. Start from the **Explore Pico** landing screen or use `New chat`.
 3. Use the conversation sidebar to search, rename, delete, or stop a conversation.
 4. Pick a model from the model selector.
    Look under **Loaded models**, **Favorites**, or **Local models**. Each group appears when it has entries.
@@ -27,6 +27,16 @@ Open `http://127.0.0.1:7426/` on the server Mac. While the first chat model down
    The current sections are `General`, `Personalization` (where `Custom instructions` lives), `Connections`, `Data`, and `Advanced`.
 
 When you leave `Custom instructions` unset, a new chat copies the server's [default system prompt](../getting-started/default-system-prompt.md) in as its first system message, and the `Custom instructions` field shows that default as its placeholder. Turn on `Start new chats without instructions` to start new chats blank instead. A later change to the server default reaches new chats only.
+
+## Start from Explore Pico
+
+A new chat opens on **Explore Pico**, the WebUI's landing view. It offers a set of **Featured examples** to try and a **Pico Help** button for the built-in guides.
+
+1. Choose **New chat** at any time to return to **Explore Pico**.
+2. On a featured example, choose **Try in Chat** to copy its prompt into the composer. Edit it if you like, then send.
+3. Choose **Pico Help** to open the help panel. It opens on **About This Chat**, which reflects the current chat's settings, and lets you search the bundled **Help Topics**.
+
+The featured examples depend on which tools are available — for instance, an example that asks for directions appears only when the Maps tool can answer it.
 
 ## Highlight a passage
 
