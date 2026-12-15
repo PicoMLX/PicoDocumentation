@@ -22,7 +22,9 @@ Tools must be enabled before Pico can offer them to a model. A request can see a
 
 Pico AI Server enables its general-purpose tools automatically the first time you run it, so a tool-capable model can use them without any setup. The tools that are on by default include **web search**, **web fetch**, **Maps**, a **calculator**, the current **time**, **skills**, **Files**, **Scheduled Tasks**, and **System Info**.
 
-**Search the Web** uses DuckDuckGo by default. To use TinySearch, enter a key in **TinySearch API Key (Optional)** below the switch. Clear the key to switch back. A model answers from `search_web` results directly in chat and places inline citations next to the claims they support. The same switch also enables `search_wikipedia`, which returns article introductions and links without an API key, and `browse_web_sources`, an interactive source browser the model shows only when you explicitly ask to browse or inspect the sources — a plain web question or a request for citations does not open it.
+**Search the Web** uses DuckDuckGo by default. To use TinySearch, enter a key in **TinySearch API Key (Optional)** below the switch. Clear the key to switch back. The same switch enables `search_wikipedia` for introductions and links without a separate API key.
+
+Pico asks the model to cite `search_web` results inline. To inspect the results in an interactive view, ask “Show me the sources in the source browser.” The model can then use `browse_web_sources` to display the existing results.
 
 **Scheduled Tasks** lets a signed-in user ask for a reminder or a recurring model run in a saved chat. Creating or editing a task requires approval. See [Schedule Tasks in Chat](./webui/schedule-tasks-in-chat.md).
 

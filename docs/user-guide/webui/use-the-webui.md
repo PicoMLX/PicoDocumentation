@@ -36,7 +36,7 @@ A new chat opens on **Explore Pico**, the WebUI's landing view. It offers a set 
 2. On a featured example, choose **Try in Chat** to copy its prompt into the composer. Edit it if you like, then send.
 3. Choose **Pico Help** to open the help panel. It opens on **About This Chat**, which reflects the current chat's settings, and lets you search the bundled **Help Topics**.
 
-The featured examples depend on which tools are available — for instance, an example that asks for directions appears only when the Maps tool can answer it.
+The available tools determine which examples appear. For example, the directions prompt requires Maps.
 
 ## Highlight a passage
 

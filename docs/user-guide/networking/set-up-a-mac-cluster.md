@@ -48,7 +48,7 @@ Choose **Unpair…** in **Settings → Server → Mac Cluster → Configure…**
 
 ## Troubleshooting
 
-- If setup shows **Update Pico Server on both Macs**, the two Macs are running incompatible cluster versions. Both Macs must run the same Pico Server version to cluster, so update both to the same version and try connecting again.
+- If setup shows **Update Pico Server on both Macs**, the Macs use different versions of the cluster protocol. Update both to the same Pico Server release and try pairing again.
 - If the other Mac doesn't appear, [check discovery and pairing](./troubleshoot-a-mac-cluster.md#find-the-other-mac).
 - If setup shows **Connected** but the model won't run, [check the connection](./troubleshoot-a-mac-cluster.md#check-the-connection) before pairing again.
 - If the member says to try again on the host, [check model preparation](./troubleshoot-a-mac-cluster.md#start-the-model) there.

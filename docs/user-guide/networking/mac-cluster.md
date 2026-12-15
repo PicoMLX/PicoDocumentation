@@ -16,7 +16,7 @@ An administrator can [set up a Mac Cluster](./set-up-a-mac-cluster.md) in **Sett
 - The member forwards `Authorization` and `X-API-Key` to the host. The host applies its own sign-in settings and accounts. The member handles browser origin and connection headers locally.
 - Streamed responses stay streamed. A client can receive tokens through the member as the host generates them.
 - The member keeps advertising itself over Bonjour. Dashboard and cluster model file requests stay on the Mac that receives them.
-- A cluster can answer image prompts when the host's selected model is image-capable. The host encodes each image once, and both Macs run the model. Audio and video attachments are not supported in cluster mode. The model's vision capability is reported as usual — in the WebUI `/props` response and in Ollama's `/api/show` — so a client can tell whether the loaded cluster model accepts images.
+- For image prompts, select a vision-capable model on the host. The host encodes each image once and both Macs run the model. Clients can check for image support in `GET /props` or `POST /api/show`. Cluster mode does not support audio or video attachments.
 
 ## Verify it worked
 
