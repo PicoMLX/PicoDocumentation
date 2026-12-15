@@ -44,7 +44,7 @@ shown as the package's build provenance:
 
 ## Check which engines you can use
 
-Pico AI Server runs chat models on the engine chosen in **Settings → Engines**. The built-in MLX engine is always available; other engines appear there when your build includes them or a companion engine app provides them. **EngineRouter** in the About window identifies the routing package used to build Pico. The **Models** tab also has an engine menu, but it only filters the model catalog you browse — choosing an engine there does not change the engine that runs your models.
+Pico AI Server runs chat models on the engine chosen in **Settings → Engines**. MLX is built in. For other engines, check the [EngineRouter connection](./configure-settings.md#choose-the-engine) in that tab. **EngineRouter** in the About window identifies the routing package used to build Pico. The **Models** tab also has an engine menu, but it only filters the model catalog you browse — choosing an engine there does not change the engine that runs your models.
 
 If you use a developer build with the Local Code library included, open **Settings → Engines → Local Code**, click **Choose Folder…**, and select a compatible checkpoint folder. When the section shows **Serving** with the model name, the About window includes a **Local Code** version row. The server uses the folder name as that model's API ID.
 

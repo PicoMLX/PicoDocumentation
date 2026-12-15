@@ -3,7 +3,7 @@ title: Configure Settings
 sidebar_position: 2
 ---
 
-Pico AI Server keeps its configuration in the native app's **Settings** window. Settings is organized into tabs along the top of the window: **General**, **Engines**, **Web Chat**, **Models**, **Library**, **Server**, **Tools**, **Documents**, and **Accounts**. This page explains what each tab controls, then walks through the changes most admins make first: choosing the engine and default model, where models are stored, and the server's network behavior.
+Open **Settings** to choose an engine and default model, manage storage, and control how clients connect.
 
 Before you start, open Pico AI Server and keep a terminal ready so you can test with `curl` after a change.
 
@@ -14,38 +14,33 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 ## What each tab controls
 
 - **General** — Startup (`Open at Login`), energy (`Prevent automatic sleep while Pico is running`), and [Request History](#choose-what-request-history-records).
-- **Engines** — The `Engine` that runs chat models, plus the `Default system prompt`, `Default response limit`, [model loading and unloading](#manage-model-memory), and [automatic tool selection](#choose-tools-for-requests). See [Choose the engine](#choose-the-engine).
-- **Web Chat** — Whether Web Chat is on, whether people can switch models in it, and the `Default model` used for Web Chat, Mac Cluster, and requests that omit a model. See [Set the default model and Web Chat behavior](#set-the-default-model-and-web-chat-behavior).
+- **Engines** — The `Engine` that runs chat models, plus the [default system prompt](./default-system-prompt.md), `Default response limit`, [model loading and unloading](#manage-model-memory), and [automatic tool selection](#choose-tools-for-requests). See [Choose the engine](#choose-the-engine).
+- **Web Chat** — Whether Web Chat is on, whether people can switch models in it, and the `Default model` used for new chats and requests that omit a model. See [Set the default model and Web Chat behavior](#choose-a-default-model).
 - **Models** — Browse, download, and manage language and embedding models.
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
 - **Tools** — Two views: `Server Tools` (Pico's own tools, role permissions, and the shared and personal tool folders) and `Connectors` (the external MCP servers Pico connects to). See [Enable Built-in Tools](../enable-built-in-tools.md).
-- **Documents** — Private document search: one active `Document Database` connection (**On This Mac**, PostgreSQL + pgvector, or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
+- **Documents** — Private document search: one active `Document Database` connection (**On This Mac** by default, PostgreSQL + pgvector, or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
 - **Accounts** — `Require Sign-In` and the `People` list with each person's API key. An enabled account can view the live Dashboard overview. Administrators can also open history, activity, exports, and benchmarks. See [View the Dashboard](../webui/view-the-dashboard.md).
 
 ## Choose the engine
 
-Pico runs every chat model on one **engine**, chosen in **Settings → Engines**.
+1. Open **Settings → Engines** and choose the **Engine** for chat models. MLX is built in. EngineRouter can provide additional engines.
+2. Open **Settings → Web Chat** and check which models appear under **Default model**. The engine menu in **Models** only filters the catalog.
 
-1. Open Settings and select the **Engines** tab.
-2. Pick an engine from the **Engine** menu. Pico runs every chat model on that engine and lists only the models it runs. Embeddings always run on MLX.
+If an engine is missing, check the status in **Settings → Engines**.
 
-The built-in MLX engine is always available. Other engines appear when your build includes them or a companion engine app provides them. When no other engine is available, the menu shows MLX only, with a short note on why and a **Try Again** button to reconnect. An engine your build no longer has appears as `(not available)` until you pick another.
+- **EngineRouter is connected.** After installing a different EngineRouter build, let active requests finish and click **Reconnect** to refresh the list.
+- **EngineRouter is missing.** Pico can temporarily use MLX for compatible models. Choose **Keep Using MLX** to save that choice, or install EngineRouter and click **Try Again** if offered.
+- **The selected engine shows (not available).** Check that your installed EngineRouter build provides the engine, or choose another engine from the menu.
 
-When a chosen engine runs in a companion engine app that is not answering, **Settings → Engines** shows the reason — for example, "The engine app is on this Mac but doesn't answer. Open it, or turn it on in System Settings → Login Items." Pico retries the connection on its own about every 30 seconds, and **Try Again** joins that attempt instead of racing it. Until the engine reconnects, requests that need it fail quickly with `503` and a message that gives the reason.
+## Set the default model and Web Chat behavior {#choose-a-default-model}
 
-The **Models** tab has its own engine menu, but it only filters the catalog you browse; it does not change the engine that runs your models.
+1. Open **Settings → Web Chat** and choose a **Default model**. It applies to new chats and API requests that omit a model, even when **Enable Web Chat** is off.
+2. Click **Copy Model ID** to use the same identifier with [Pico CLI](./use-the-pico-cli.md) or an API client.
+3. To offer browser chat, turn on **Enable Web Chat**. Turn on **Allow users to switch models** to show a model picker. Turning off Web Chat leaves the API available.
 
-## Set the default model and Web Chat behavior
-
-The **Default model** is the model Pico uses for new web chats, the Mac Cluster, and API requests that omit a model — even when Web Chat is off. Set it in **Settings → Web Chat**.
-
-1. Open Settings and select the **Web Chat** tab.
-2. Turn **Enable Web Chat** on or off. Turning it off stops serving the browser chat right away; API requests still work. This change does not restart the server.
-3. Turn on **Allow users to switch models** to let people pick any available model in Web Chat. Leave it off to serve only the default model.
-4. Choose the **Default model**. The list shows the models the current engine runs. Use **Copy Model ID** to copy the selected model's API identifier.
-
-Loading or unloading a model — in Web Chat, from the menu bar, or through the API — no longer changes the default. Only this setting does. If the default model is later removed, Pico falls back to another installed chat model.
+On a [Mac Cluster](../networking/set-up-a-mac-cluster.md), choosing a compatible model on the host selects it on both Macs. If the default and cluster selection differ, choose **Use on Both Macs** when available. Loading or unloading a model through the API leaves the saved default unchanged.
 
 ## Choose what request history records
 
@@ -94,7 +89,7 @@ The server's network settings live in the **Server** tab. Applying a change to t
    - `Allow cross-origin requests (CORS)`.
 3. Click `Apply and Restart Server`. When the server is stopped, the same button reads `Apply and Start Server`.
 
-The app saves the configuration and restarts the server. While that restart is in flight, the button is disabled until the server finishes coming back up. Web Chat availability and model selection moved to the **Web Chat** tab and take effect without a restart.
+The app saves the configuration and restarts the server. While that restart is in flight, the button is disabled until the server finishes coming back up. Changes in the **Web Chat** tab take effect without a restart.
 
 ## Verify it worked
 

@@ -4,18 +4,20 @@ sidebar_position: 1
 description: Set up private document search in Pico AI Server on this Mac or with a PostgreSQL or Qdrant database, link each account's folders, and let a model answer from them with citations.
 ---
 
-Connect a database to let people ask questions about their own documents in Web Chat. Pico extracts passages from each person's files and stores the passages, citations, and embeddings in the database you choose. The model searches the signed-in person's index. Each result names the file and, when available, the page, sheet, or slide.
+Use **On This Mac** to search private files without setting up a database server. You can also store the index in PostgreSQL or Qdrant. Pico creates embeddings on the server Mac and searches only the signed-in person's index.
 
 ## Before you start
 
-- Turn on **Require Sign-In** in **Settings → Accounts** and add at least one
-  person. Document search is per account, so it needs accounts. See
-  [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
-- Choose where Pico stores the search index. Pico uses one active connection at a
-  time: **On This Mac** keeps the index on the server Mac and needs no external
-  database, or you can connect **PostgreSQL with the pgvector extension** or
-  **Qdrant 1.20 or later**.
-- On first setup, Pico uses the local `mlx-community/all-MiniLM-L6-v2-bf16` embedding model to index your files. Allow network access for the download if the model is missing.
+Turn on **Require Sign-In** in **Settings → Accounts** and add at least one person. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
+
+Choose one backend for the server. If the embedding model is missing, allow network access for the initial download.
+
+| Backend | Model for new indexes | Download | Content |
+| --- | --- | --- | --- |
+| **On This Mac** (default) | Nemotron 3.5 Embed 1B | 3.1 GB | Text, images, and scanned PDF pages |
+| **PostgreSQL + pgvector** or **Qdrant** 1.20 or later | Nemotron 3 Embed 1B | 2.3 GB | Text |
+
+For local image results, use a vision-capable chat model to inspect charts. Text models receive recognized text.
 
 ## Connect a database
 
@@ -44,10 +46,15 @@ If **Enable Search** is disabled, accounts are off or no eligible person exists
 yet — Pico shows "Enable Pico accounts and add a user to set up private document
 search." Add a person in the **Accounts** tab and return here.
 
-To switch backends later, change the fields and choose **Rebuild and Activate**.
-Pico stages the new index from disk before switching, and keeps the current one
-if the switch fails. To stop document search entirely, choose **Turn Off…** and
-confirm.
+### Rebuild an existing index
+
+Check **Active** and **Embedding model** in **Settings → Documents**. An existing index keeps its original model, including MiniLM, until you rebuild it.
+
+1. Choose the backend you want and check its connection settings.
+2. Choose **Rebuild and Activate**. The existing index stays available while Pico builds its replacement.
+3. Once the rebuild succeeds, check **Active** and **Embedding model** against the table above. If the rebuild fails, Pico keeps the previous index.
+
+To stop document search, choose **Turn Off…** and confirm.
 
 ## Link a person's folders
 
@@ -88,7 +95,7 @@ Once the index is active, a tool-capable model can call **Search Documents** (`s
 
 ## Interpret a search result
 
-A `search_documents` call takes a `query` of 1–2,000 characters and an optional `limit` of 1–20 passages. The default limit is 8. To follow up on a single file, pass its `document_id` — the value returned with an earlier passage — and Pico searches only that file; omit it to search all of the signed-in person's documents. For example, a client inspecting the tool call might see these arguments:
+A `search_documents` call takes a `query` of 1–2,000 characters and an optional `limit` of 1–20 passages. The default is 1 for an image-capable index and 8 for a text-only index. To follow up on a single file, pass its `document_id` — the value returned with an earlier passage — to restrict the search to that file. Omit it to search all of the signed-in person's documents. For example, a client inspecting the tool call might see these arguments:
 
 ```json
 {"query": "first-day checklist", "limit": 3}
