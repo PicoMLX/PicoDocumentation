@@ -102,8 +102,21 @@ The Responses API can search your stores automatically. Add one hosted `file_sea
 
 ## Examples
 
+Create a plain text file named `notes.txt` containing “The project acceptance code is ORCHID.” Set `PICO_TOKEN` to your account’s API key. Run either example from the folder containing the file.
+
+### Upload a file (curl)
+
+```bash
+curl --fail-with-body http://127.0.0.1:7426/v1/files \
+  -H "Authorization: Bearer $PICO_TOKEN" \
+  -F purpose=assistants \
+  -F file=@notes.txt
+```
+
+Expect a file object with an `id` and the filename `notes.txt`. The upload stays in your account until you delete it.
+
 ### End to end (Python SDK)
-This uploads a file, indexes it into a store, searches it, and answers a question with `file_search`. Set `PICO_URL` to the server root, `PICO_TOKEN` to a human account's API key, and `PICO_MODEL` to an installed chat model.
+Set `PICO_URL` to the server root and `PICO_MODEL` to an installed chat model ID. This example creates its own upload and store, searches them, then deletes both. Look for `ORCHID` in the search results and the answer.
 
 ```python
 import os, time
@@ -138,15 +151,6 @@ print(answer.output_text)
 # Clean up. Deleting the store keeps the upload; delete it too when finished.
 pico.vector_stores.delete(store.id)
 pico.files.delete(upload.id)
-```
-
-### Upload a file (curl)
-
-```bash
-curl --fail-with-body http://127.0.0.1:7426/v1/files \
-  -H "Authorization: Bearer $PICO_TOKEN" \
-  -F purpose=assistants \
-  -F file=@notes.txt
 ```
 
 ## Errors

@@ -219,6 +219,8 @@ A Responses request can search documents you uploaded through the [Files and Vec
 - With `tool_choice` set to `auto` (the default) or `required`, Pico runs one lookup on the last user question before generating. `tool_choice: "none"` skips it.
 - The response includes a `file_search_call` output item, in both streaming and non-streaming form. Add `include: ["file_search_call.results"]` to receive the retrieved passages. When the model emits valid numbered references, the answer carries file citations.
 
+Set `PICO_API_KEY` to the store owner’s API key. Replace `MODEL_NAME` with an installed chat model ID and `vs_…` with the ID of an indexed store.
+
 ```bash
 curl --fail-with-body http://127.0.0.1:7426/v1/responses \
   -H "Authorization: Bearer $PICO_API_KEY" \

@@ -36,7 +36,7 @@ Pico serves embeddings only from this set of models, and only when the model is 
 | `nomic-ai/nomic-embed-text-v1.5` |
 | `mixedbread-ai/mxbai-embed-large-v1` |
 
-The default embedding model is `nvidia/Nemotron-3.5-Embed-1B-BF16`. Each model serves its own native dimension; Pico does not reduce or expand vectors.
+Pico selects `nvidia/Nemotron-3.5-Embed-1B-BF16` by default in its embedding configuration. Both HTTP routes require an explicit `model`. Each model serves its own native dimension; Pico does not reduce or expand vectors.
 
 ## Request fields (OpenAI)
 
@@ -76,6 +76,8 @@ Vectors are L2-normalized using each model's native pooling. Token usage is repo
 
 ## Examples
 
+Install the model used below or substitute another installed embedding model. With **Require Sign-In** on, set `PICO_API_KEY` to your account’s API key. With sign-in off, omit the authorization header from both curl commands.
+
 ### OpenAI route (curl)
 
 ```bash
@@ -88,14 +90,15 @@ curl --fail-with-body http://127.0.0.1:7426/v1/embeddings \
   }'
 ```
 
-Omit the `Authorization` header when **Require Sign-In** is off.
+Expect one vector in `data[0].embedding`.
 
 ### OpenAI route (Python SDK)
 
 ```python
+import os
 from openai import OpenAI
 
-pico = OpenAI(base_url="http://127.0.0.1:7426/v1", api_key="PICO_API_KEY")
+pico = OpenAI(base_url="http://127.0.0.1:7426/v1", api_key=os.environ.get("PICO_API_KEY", "local"))
 result = pico.embeddings.create(
     model="nvidia/Nemotron-3.5-Embed-1B-BF16",
     input=["hello world", "second passage"],
@@ -107,6 +110,7 @@ print(len(result.data), len(result.data[0].embedding))
 
 ```bash
 curl --fail-with-body http://127.0.0.1:7426/api/embed \
+  -H "Authorization: Bearer $PICO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "nvidia/Nemotron-3.5-Embed-1B-BF16",
