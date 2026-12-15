@@ -87,7 +87,17 @@ For a request that reached the host, check its [diagnostic events](#look-up-an-e
 
 ## Look up an earlier failure
 
-If chat is unavailable, press **Shift-Command-L** in Pico Server on each Mac and search for `Mac Cluster` around the time of the problem. Each Mac keeps its own log.
+### Review an attempt without loading a model
+
+1. On the host, click **View Attempt…** if it appears with the failed startup. To find an earlier attempt, press **Shift-Command-L**, click **Cluster Attempts…**, and choose **Recent Attempts**.
+2. Read the finding and the suggested check. **Reported by** identifies the Mac that observed the failure. The elapsed times start when this Mac began its part of the attempt.
+3. Click **Copy attempt ID**. On the member, open **Shift-Command-L → Cluster Attempts…**, paste the ID into **Find by attempt ID**, and click **Find**. Compare the first error on each Mac. A member with a local-only ID can use **Recent Attempts** to review its own events.
+
+Each Mac reads its own log, even after disconnection. If **Cluster Attempts…** is unavailable, search the log for `Mac Cluster` around the time of the problem. A missing entry leaves that part of the diagnosis open.
+
+### Review recent issues in Web Chat
+
+When **Review server issues** appears on the welcome screen, a signed-in administrator can expand a startup issue and choose **View attempt**. The timeline shows the latest attempt in that group from the host's log. The member can report a failure to the host before the connection closes. To see what the member recorded afterward, open its local log.
 
 If you can use Web Chat, sign in and use a model that supports tools. Check **Settings → Tools → Server Tools → System Information** if diagnostics are missing. A model that fits on one Mac can help you investigate after returning to standalone operation.
 
@@ -99,16 +109,16 @@ If you can use Web Chat, sign in and use a model that supports tools. Check **Se
 ### Trace one startup
 
 1. Start with `{"section":"cluster","scope":"all"}` in `pico_diagnostics`. Check **Current status** and the time of **Last failure**. An old failure can remain visible after a successful retry.
-2. If the time matches, repeat the query with `scope` set to `all`, the `attempt_id` from `last_failure`, and `limit` set to `50`. Leave out `request_id`. Read the results from oldest to newest. A failure, a notice, and a reset can all describe one attempt.
+2. If the time matches, repeat the query with `scope` set to `all`, the `attempt_id` from `last_failure`, and `limit` set to `50`. Leave out `request_id`. Read the results from oldest to newest. A failure, a notice, and a reset can all describe one attempt. If the result includes an `assessment`, check its finding and suggested action. **Partial history** means some events may be missing.
 3. Check the unfiltered results again for a later `ready` event. A retry can have a different attempt ID. Missing events can reflect recording settings, retention, account access, or an older Pico version.
 
 ### Compare the two Macs
 
-In the administrator view, expand the event to see **Reported by** and **Link details** when available. **Local Mac** is the Mac returning diagnostics. A failure reported by **Peer** came from the other Mac. Match host-issued attempt IDs across Macs. Local IDs and elapsed times apply only on the Mac that recorded them.
+In the administrator view, expand the event to see **Reported by** and **Link details** when available. **Local Mac** is the Mac returning diagnostics. When the role is known, **Reported by** shows **Host** or **Member**. A member forwards ordinary chat requests to the host. Match host-issued attempt IDs across Macs. Local IDs and elapsed times apply only on the Mac that recorded them.
 
 - A route mismatch for `copyModel` can stop a copy. For `startRDMA`, Pico can fall back to TCP. Look for the transport and the outcome that followed.
 - `probeComparison` compares the ordinary route after a TCP check with a specific source address failed. It can't tell you which interface that check actually used. Another active interface with a link-local address alone doesn't indicate a fault.
-- If details are missing, check the other Mac's log for the same time. Avoid changing service order or IP settings based on a route comparison alone.
+- If details are missing, look for the shared ID on the other Mac. Timestamps alone can't confirm a match. Avoid changing service order or IP settings based on a route comparison alone.
 
 ## Verify it worked
 
