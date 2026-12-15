@@ -41,7 +41,7 @@ request 3: HTTP 200
 A non-`200` code, or a `curl` error in place of a status line, marks a request that did not succeed. `-sS` keeps error messages visible while hiding the progress meter, and `-o /dev/null` discards the response body so only the status lines remain.
 
 ## Queuing and backpressure
-When more work arrives than the server can decode at once, extra requests wait in a queue and start as capacity frees up. The server does not shed load with a rate-limit response: there is no `429 Too Many Requests` and no `503 Service Unavailable` on the busy path. A saturated server shows up as higher latency, not as an error.
+When more work arrives than the server can decode at once, extra requests wait in a queue and start as capacity frees up. The server does not shed load with a rate-limit response: there is no `429 Too Many Requests`, and no `503 Service Unavailable` for load alone. A saturated server shows up as higher latency, not as an error. (A `503` does signal a different, retryable condition — a memory refusal — described below.)
 
 Design clients accordingly:
 
@@ -49,7 +49,7 @@ Design clients accordingly:
 - Prefer streaming for long generations, so you receive tokens as soon as your request begins decoding. The streaming format differs by endpoint: see the [Chat API](./chat/chat-api.md) page for Chat Completions and Ollama, or the [OpenResponses API](./openresponses-api.md) page for `/v1/responses`.
 - Do not treat a slow response as a failure to retry right away. An aggressive retry adds more work to the same queue.
 
-If you cancel a non-streaming generation, the server returns `408 Request Timeout`. A request whose prompt can't fit in the memory left after other requests' reservations can fail with `500`.
+If you cancel a non-streaming generation, the server returns `408 Request Timeout`. A request that Pico can't admit for lack of memory — for example, one whose prompt won't fit in the memory left after other requests' reservations — is refused with `503 Service Unavailable` and the error code `insufficient_memory`, not `500`. On a streaming request, which has already returned `200`, that refusal arrives as an error in the stream. The server Mac also posts a "Not enough memory" notification that says how much to free. Because memory frees up as apps quit or models unload, the request can succeed on a retry.
 
 ## Vision models and memory
 When you use a vision-capable model, Pico AI Server reuses that loaded copy for text-only requests instead of loading a separate text model, which keeps memory use lower on a shared server.

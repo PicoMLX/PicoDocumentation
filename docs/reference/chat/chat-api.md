@@ -19,7 +19,7 @@ To send a single prompt in Ollama's generate format, use the [Generate API](./ge
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `messages` | array | Yes | Must contain at least one message |
-| `model` | string | No | Current build falls back to the configured default model if omitted |
+| `model` | string | No | Falls back to the default model set in **Web Chat** settings if omitted. With no default set, the request returns `400` |
 | `stream` | boolean | No | Omitted means non-streaming |
 | `temperature` | number | No | Sampling temperature |
 | `top_p` | number | No | Nucleus sampling |
@@ -261,6 +261,7 @@ Ollama-compatible streaming uses `application/x-ndjson`. A successful stream sen
 | `408` | `invalid_request_error` | Generation canceled |
 | `409` | `invalid_request_error` | Model is incomplete |
 | `500` | `server_error` | Internal failure, or media sent to a model that is not vision-capable (see [Multimodal requests](#multimodal-requests)) |
+| `503` | `server_error` | Pico refused the request for lack of memory (error code `insufficient_memory`), or the chosen engine is temporarily unavailable. Retry after a delay once memory frees up |
 
 Ollama-compatible errors use the simpler form:
 
@@ -275,7 +276,7 @@ When the server stops or restarts — from the menu extra's **Stop** button, fro
 In-flight requests, including active streaming completions, are given up to 10 seconds to finish before the server shuts down. A clean stop within that window lets a streaming response complete normally; any request still running after 10 seconds is terminated as the server closes.
 
 ## Edge cases
-- If `model` is omitted, the current build falls back to the configured default model.
+- If `model` is omitted, the current build falls back to the configured default model. If no default model is set, the request returns `400` with a message to choose one in Web Chat settings. A `model` that names an unknown model returns `404`.
 - If `stream` is omitted, the request is handled as non-streaming.
 - Multiple system messages are merged before generation.
 - A request with no system message receives the server's [default system prompt](../../user-guide/getting-started/default-system-prompt.md), if the admin set one. A `system` role message replaces that default; an empty `system` message means no instructions.

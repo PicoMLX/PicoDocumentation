@@ -3,7 +3,7 @@ title: Configure Settings
 sidebar_position: 2
 ---
 
-Use the **Settings** window in Pico AI Server to choose a default model, manage model storage, and control how clients connect.
+Open **Settings** to choose an engine and default model, manage storage, and control how clients connect.
 
 Before you start, open Pico AI Server and keep a terminal ready so you can test with `curl` after a change.
 
@@ -14,14 +14,33 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 ## What each tab controls
 
 - **General** — Startup (`Open at Login`), energy (`Prevent automatic sleep while Pico is running`), and [Request History](#choose-what-request-history-records).
-- **Engines** — Choose the engine for chat models, set the [default system prompt](./default-system-prompt.md) and response limit, and manage [model memory](#manage-model-memory) and [automatic tool selection](#choose-tools-for-requests).
-- **Web Chat** — Choose the `Default model` for new chats and API requests that omit a model. You can also [enable browser chat and let people switch models](../webui/open-web-chat-and-launch-client-apps.md#set-the-launch-target).
+- **Engines** — The `Engine` that runs chat models, plus the [default system prompt](./default-system-prompt.md), `Default response limit`, [model loading and unloading](#manage-model-memory), and [automatic tool selection](#choose-tools-for-requests). See [Choose the engine](#choose-the-engine).
+- **Web Chat** — Whether Web Chat is on, whether people can switch models in it, and the `Default model` used for new chats and requests that omit a model. See [Set the default model and Web Chat behavior](#choose-a-default-model).
 - **Models** — Browse, download, and manage language and embedding models.
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
 - **Tools** — Two views: `Server Tools` (Pico's own tools, role permissions, and the shared and personal tool folders) and `Connectors` (the external MCP servers Pico connects to). See [Enable Built-in Tools](../enable-built-in-tools.md).
-- **Documents** — Private document search: one active `Document Database` connection (PostgreSQL + pgvector or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
+- **Documents** — Private document search: one active `Document Database` connection (**On This Mac** by default, PostgreSQL + pgvector, or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
 - **Accounts** — `Require Sign-In` and the `People` list with each person's API key. An enabled account can view the live Dashboard overview. Administrators can also open history, activity, exports, and benchmarks. See [View the Dashboard](../webui/view-the-dashboard.md).
+
+## Choose the engine
+
+1. Open **Settings → Engines** and choose the **Engine** for chat models. MLX is built in. EngineRouter can provide additional engines.
+2. Open **Settings → Web Chat** and check which models appear under **Default model**. The engine menu in **Models** only filters the catalog.
+
+If an engine is missing, check the status in **Settings → Engines**.
+
+- **EngineRouter is connected.** After installing a different EngineRouter build, let active requests finish and click **Reconnect** to refresh the list.
+- **EngineRouter is missing.** Pico can temporarily use MLX for compatible models. Choose **Keep Using MLX** to save that choice, or install EngineRouter and click **Try Again** if offered.
+- **The selected engine shows (not available).** Check that your installed EngineRouter build provides the engine, or choose another engine from the menu.
+
+## Set the default model and Web Chat behavior {#choose-a-default-model}
+
+1. Open **Settings → Web Chat** and choose a **Default model**. It applies to new chats and API requests that omit a model, even when **Enable Web Chat** is off.
+2. Click **Copy Model ID** to use the same identifier with [Pico CLI](./use-the-pico-cli.md) or an API client.
+3. To offer browser chat, turn on **Enable Web Chat**. Turn on **Allow users to switch models** to show a model picker. Turning off Web Chat leaves the API available.
+
+On a [Mac Cluster](../networking/set-up-a-mac-cluster.md), choosing a compatible model on the host selects it on both Macs. If the default and cluster selection differ, choose **Use on Both Macs** when available. Loading or unloading a model through the API leaves the saved default unchanged.
 
 ## Choose what request history records
 
@@ -34,14 +53,6 @@ In **Settings → General**, the **Request History** row shows the current recor
 Pico stores request history on the server Mac. It excludes prompts, responses, tool arguments, credentials, and raw error messages. Choose seven, 30, or 90 days under **Keep request details**. The default is 30 days. Shortening retention removes older request details. Hourly usage totals are kept for one year.
 
 **Notice shown to people** previews the recording notice. Enter an HTTPS URL in **Privacy policy** to include a link in the notice. Web Chat shows the notice again when you switch to a mode that records more data. Client developers can read the policy through the [recording notice endpoint](../../reference/endpoint-summary.md#recording-notice). To trace an individual inference request, see [Diagnose a request](../monitoring/monitor-inference-activity.md#diagnose-a-request).
-
-## Choose a default model
-
-1. Open **Settings → Web Chat**. You can set the default even when **Enable Web Chat** is off.
-2. Choose a **Default model**. The list shows models that the engine selected in **Settings → Engines** can run.
-3. To use the same model in the [Pico CLI](./use-the-pico-cli.md), click **Copy Model ID** next to the picker and paste the ID after `pico show`.
-
-On a [Mac Cluster](../networking/set-up-a-mac-cluster.md), choosing a compatible model on the host selects it on both Macs.
 
 ## Manage model memory
 
@@ -78,7 +89,7 @@ The server's network settings live in the **Server** tab. Applying a change to t
    - `Allow cross-origin requests (CORS)`.
 3. Click `Apply and Restart Server`. When the server is stopped, the same button reads `Apply and Start Server`.
 
-The app saves the configuration and restarts the server. While that restart is in flight, the button is disabled until the server finishes coming back up.
+The app saves the configuration and restarts the server. While that restart is in flight, the button is disabled until the server finishes coming back up. Changes in the **Web Chat** tab take effect without a restart.
 
 ## Verify it worked
 

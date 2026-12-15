@@ -192,8 +192,8 @@ Send each request with a JSON body containing a `model` identifier from `GET /v1
 
 | Endpoint | Effect |
 | --- | --- |
-| `POST /models/load` | Loads a local MLX model. Another engine may open its model on the first inference request. On a paired cluster, loading a cluster model selects it on both Macs |
-| `POST /models/unload` | Releases a local MLX model from memory. If the model is in use, the request returns `409`. Unloading the selected cluster model clears the selection on both Macs |
+| `POST /models/load` | Loads a local MLX model and prepares it for inference. It does not change the default model. A model served by another engine opens on its first inference request. On a paired cluster, loading a cluster model selects it on both Macs |
+| `POST /models/unload` | Releases a local MLX model from memory. If the model is in use, the request returns `409`. Unloading does not change the default model, and unloading the selected cluster model clears the selection on both Macs |
 | `POST /models/context-length` | Set `context_length` to a positive integer to override the context window for a catalog model. Send `null` to clear the override |
 
 Loading and unloading return the model identifier and a `status.value` of `loaded` or `unloaded`. Both leave the saved default model unchanged.

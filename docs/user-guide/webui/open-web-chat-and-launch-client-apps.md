@@ -22,7 +22,7 @@ open http://127.0.0.1:7426/
 2. Choose a **Default model** for new chats. The same default applies to API requests that omit a model.
 3. Turn on **Allow users to switch models** to show a model picker in Web Chat. Leave it off to use only the default model.
 
-Turning off **Enable Web Chat** stops Pico from serving the chat page immediately. API clients can still connect.
+These settings take effect immediately, without restarting the server. Turning off **Enable Web Chat** stops Pico from serving the chat page at its root URL right away; API clients can still connect.
 
 ## Verify it worked
 
