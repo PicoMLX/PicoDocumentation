@@ -20,7 +20,9 @@ Identify the host, the member, and the last step that worked. Start at that step
 
 - For one failed request, use `pico_diagnostics` on the host with `section: cluster` and the original `request_id` from `X-Pico-Request-Id` if available. Keep the caller's own scope. Personal results omit startup IDs and network snapshots. Use `pico-server-request-history` for request logs and recording limits.
 - For startup, a signed-in admin can query `{"section":"cluster","scope":"all"}` on the affected Mac even after returning to standalone operation. Check `availability` and the timestamp of `last_failure`. If it matches, repeat with its `attempt_id`, `scope: all`, and `limit: 50`. Read oldest first. Check the unfiltered results for a newer `ready`. Several rows can describe one attempt.
-- Use `section: guide` for field meanings. Check `failure_source` and compare the two Macs' own logs using a shared host-issued ID or time. If tools or chat are unavailable, use Shift-Command-L on each Mac and search for `Mac Cluster`. Request only the relevant redacted lines.
+- With the default severity and no request filter, use the selected attempt's `assessment` when available. Explain its `finding`, `reporter`, and `action` using `evidence`. Mention partial history when `limited` is true. Keep incomplete outcomes, unknown causes, and failures after readiness distinct.
+- Use `section: guide` for field meanings. Web Chat on the member normally forwards to the host. For an independent view, open **Shift-Command-L → Cluster Attempts…** on each Mac and use **Find** with the host-issued ID. A local-only ID stays on that Mac. Never join timelines by elapsed time or timestamp alone.
+- If the view is unavailable, search the local log for `Mac Cluster`. Request only relevant redacted lines. An administrator can also expand a startup group under **Review server issues** and choose **View attempt** for the latest recorded sequence in that group.
 
 ## Act on the first failed step
 
