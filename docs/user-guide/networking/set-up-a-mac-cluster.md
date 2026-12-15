@@ -3,91 +3,56 @@ title: Set up a Mac Cluster
 sidebar_position: 5
 ---
 
-A Mac Cluster links two Macs over Thunderbolt so they run a model together: the pair pools its memory to fit a model too large for either Mac alone, and both Macs work on each response, which can improve performance. One Mac is the **host** and the other is a **member**. The member forwards model and inference requests to the host, so a client reaches the same models through either Mac.
+Use a Mac Cluster to run a model across two Macs. Choose one Mac as the **host**. It handles model selection, sign-in, and inference requests. The other Mac is the **member**. Both run part of the model.
 
-This page covers setting up and ending a cluster from Pico AI Server. For what clustering means to a connecting client — which server answers and which API key applies — see [Mac Cluster](./mac-cluster.md).
-
-Before you start:
-
-- Two Macs, each running Pico AI Server. A cluster works best with two Macs that have the same chip and memory.
-- A Thunderbolt cable between the two Macs. Thunderbolt 5 on both Macs unlocks the fastest link (RDMA); without it, a cluster still works, but transfers may be slower.
-- On each Mac, the server running with `Allow local network connections` and `Discoverable on the local network` on, so the two Macs can find each other. Pico's setup checklist flags any of these that's off and gives you a button to fix it.
+Open Pico Server on both Macs. For a direct connection, connect the Macs with a Thunderbolt cable. You can [set up RDMA](#get-the-fastest-link-rdma) later if both Macs support Thunderbolt 5.
 
 ## Open the cluster setup
 
-1. On the Mac you want to set the cluster up from, open `Settings` → `Server`.
-2. Under `Run with Another Mac`, next to `Mac Cluster`, click `Configure…`.
-3. In the sheet, turn on `Enable Clustering`. Pico opens the guided setup; if it doesn't, click `Set up pair…`.
+1. On each Mac, open **Settings → Server** and start the server. Turn on **Allow local network connections** and **Discoverable on the local network**.
+2. Under **Run with Another Mac**, next to **Mac Cluster**, click **Configure…**.
+3. Turn on **Enable Clustering**. If setup doesn't open, click **Set up pair…**. For a saved pair, click **Review pair…** when available.
 
-You can also reach this during first-run setup: on the setup wizard's `Mac cluster` step, turn on `Enable Clustering`.
+During first-run setup, you can also turn on **Enable Clustering** on the **Mac cluster** step.
 
 ## Pair the two Macs
 
-Pico walks you through the setup as a short checklist, one step at a time.
-
-1. **Open Pico on your other Mac** and turn on `Enable Clustering` there too. When both are ready, the step reads `Pico Server is open on both Macs`.
-2. **Connect the two Macs with a Thunderbolt cable.** Once the cable is in, the step reads `Connected` with the link and speed, such as `Thunderbolt 5 · 80 Gb/s`. When both Macs have Thunderbolt 5, use a Thunderbolt 5 cable for the fastest link.
-3. **Choose the other Mac.** If more than one Mac is nearby, pick it from the `Choose a Mac` menu.
-4. On the `Choose the host` step, decide which Mac runs the models. `Host on this Mac` is on by default — leave it on to host here, or turn it off to make the other Mac the host. Then click `Request pairing`.
-5. **Confirm on the other Mac.** That Mac shows a prompt — `"<name>" is asking this Mac to host`, or `"<name>" wants to add this Mac to its cluster` — with an `Accept and host` or `Join` button. Click it to confirm. (If the Macs pair over a network instead of a direct cable, the other Mac shows a six-digit code to type on this Mac.)
-6. When pairing finishes, the step reads `Connected`. Click `Done`. (In first-run setup, the host shows `Choose a model` instead, which takes you to the setup wizard's model step.)
-7. **Choose the model.** On the host, click `Choose Model…` to open **Settings → Web Chat**. Choose a cluster-compatible `Default model` to select it on both Macs. If the model is already the default, click `Use on Both Macs` when it appears.
+1. Check the connection shown in setup. For a direct cable, look for Thunderbolt and the link speed. If more than one Mac appears, select the other Mac from **Choose a Mac**.
+2. On **Choose the host**, leave **Host on this Mac** on to host here, or turn it off to host on the other Mac. Click **Request pairing**.
+3. On the other Mac, confirm the request with **Accept and host** or **Join**. For network pairing, enter the six-digit code on the requesting Mac when prompted.
+4. When the pair shows **Connected**, click **Done**. During first-run setup, use **Choose a model** on the host if offered.
+5. On the host, click **Choose Model…** or open **Settings → Web Chat**. Select a cluster-compatible **Default model**. If it's already the default, click **Use on Both Macs** when available. Keep both apps open while Pico prepares the model.
 
 ## Verify it worked
 
-On the host, the cluster shows `This Mac is the host`; on the member, `This Mac is a cluster member` — each with the link, for example `Connected over Thunderbolt 5 with RDMA`. Once the model is loaded on both Macs, the model row reads `<model> runs on both Macs`.
-
-Confirm from a client that either Mac answers. A request sent to the **member** is answered by the host — for example, list the models the host serves:
-
-```bash
-curl --fail-with-body http://MEMBER_ADDRESS:7426/v1/models \
-  -H "Authorization: Bearer HOST_API_KEY"
-```
-
-Replace `MEMBER_ADDRESS` with the member Mac's host name or IP address. Use the member's configured port if it differs from the default. Replace `HOST_API_KEY` with an API key issued by the **host**, which checks the request against its own accounts. The response lists the host's models. If the host doesn't require sign-in, you can omit the `Authorization` header. See [Mac Cluster](./mac-cluster.md) for how authentication and errors work when a client talks to a member.
+1. Confirm that the host shows **Cluster ready** and the member shows **Model loaded on this Mac**. The model row in settings identifies the model running on both Macs.
+2. Open Web Chat on the host, select that model, and send `Reply with the word ready.` Check that you receive a complete reply.
+3. If you connect through the member, [verify forwarding and inference](./mac-cluster.md#verify-it-worked) using the host's credentials.
 
 ## Keep the cluster across restarts
 
-Once paired, the two Macs stay paired across restarts — you don't set the cluster up again each time. Quit and reopen Pico on either Mac and the pair reconnects on its own over the Thunderbolt cable: you'll see `Waiting for "<name>"…`, then `Reconnecting to "<name>"…`, while it restores. Keep Pico open on both Macs and keep the cable connected.
+The Macs remember their pairing. When you reopen Pico Server, leave it running on both Macs and keep the connection available. You may see **Waiting** and **Reconnecting** while the pair restores. Check the selected model again once they reconnect.
 
 ## Get the fastest link (RDMA)
 
-On two Thunderbolt 5 Macs, a cluster can move model data directly over Thunderbolt 5 (RDMA), which is faster than running over the cable as plain TCP. RDMA needs, on both Macs:
+Remote direct memory access (RDMA) lets the Macs transfer data directly over Thunderbolt 5. A cluster can also run over TCP, including with a Thunderbolt 4 Mac.
 
-- Thunderbolt 5 ports, connected by a Thunderbolt 5 cable.
-- macOS 26.2 or later.
-- RDMA turned on, then a restart. On macOS 27 or later, turn it on in `Privacy & Security` → `Developer Tools`. On earlier macOS, start up in macOS Recovery, open `Utilities` → `Terminal`, enter `rdma_ctl enable`, and restart.
-- An IP address on the Thunderbolt port — its own active network service, with `Configure IPv4` set to `Using DHCP`.
-
-The setup checklist's `Set Up RDMA` steps walk you through whatever is missing and open the right macOS settings for you. A Mac without Thunderbolt 5 can still cluster; it just runs without RDMA.
+1. Check for Thunderbolt 5 on both Macs, a Thunderbolt 5 cable, and macOS 26.2 or later on each Mac.
+2. Open **Set Up RDMA** in the checklist. Follow the steps shown for each Mac and restart when prompted.
+3. Check that the connected Thunderbolt port on each Mac has its own active network service and IPv4 address. Follow Pico's highlighted port diagram when available. A Thunderbolt Bridge address alone can support TCP.
+4. Start the model and check the connection for RDMA. If Pico still shows Thunderbolt without RDMA, [compare the two Macs](./troubleshoot-a-mac-cluster.md#check-rdma).
 
 ## End the cluster
 
-Click `Unpair…` — from `Settings` → `Server` → `Mac Cluster` → `Configure…`, or from Pico's menu bar item — then confirm `Unpair Macs`. Clustering turns off on both Macs; if the other Mac is offline, it unpairs once the two Macs can reach each other again. Unpairing restores each Mac's own models, accounts, and API keys.
+Choose **Unpair…** in **Settings → Server → Mac Cluster → Configure…** or in Pico's menu bar item. Confirm **Unpair Macs**. This turns clustering off on both Macs and restores independent operation. If the other Mac is offline, it unpairs when the Macs can reach each other again.
 
 ## Troubleshooting
 
-- **Symptom:** The other Mac doesn't appear in the checklist.
-  **Cause:** Pico isn't open there with clustering on, or a Mac can't be discovered.
-  **Fix:** Open Pico on the other Mac and turn on `Enable Clustering`, and make sure both Macs have the server running with `Allow local network connections` and `Discoverable on the local network` on. The checklist names whichever is missing, with a button to fix it.
-- **Symptom:** The step reads `Update Pico Server on both Macs`.
-  **Cause:** The two Macs run incompatible versions of Pico.
-  **Fix:** Update both Macs to the same version, then try again.
-- **Symptom:** The step reads `"<name>" is in another cluster`.
-  **Cause:** That Mac is already paired.
-  **Fix:** Unpair it there first, or pair with a different Mac.
-- **Symptom:** The step reads `Try connecting to "<name>" again`.
-  **Cause:** Pico couldn't connect to the other Mac.
-  **Fix:** Make sure Pico is open on that Mac, then click `Try Again`.
-- **Symptom:** The pair runs without RDMA even over a Thunderbolt 5 cable.
-  **Cause:** One RDMA requirement isn't met — Thunderbolt 4 on one Mac, macOS older than 26.2, RDMA off, or no IP address on the Thunderbolt port.
-  **Fix:** Open the `Set Up RDMA` steps and follow what each one names.
-
-:::caution
-While a Mac is a member, the host answers every request, and the host's accounts and API keys apply — the member's own accounts and keys don't work until you unpair. See [Mac Cluster](./mac-cluster.md) for what this means for clients.
-:::
+- If the other Mac doesn't appear, [check discovery and pairing](./troubleshoot-a-mac-cluster.md#find-the-other-mac).
+- If setup shows **Connected** but the model won't run, [check the connection](./troubleshoot-a-mac-cluster.md#check-the-connection) before pairing again.
+- If the member says to try again on the host, [check model preparation](./troubleshoot-a-mac-cluster.md#start-the-model) there.
 
 ## Next steps
 
-- [Mac Cluster](./mac-cluster.md) — what connecting to a cluster member means for a client
-- [Bonjour Discovery](./bonjour-discovery.md)
+- [Mac Cluster](./mac-cluster.md) explains which account and API key apply to forwarded requests.
+- [Troubleshoot a Mac Cluster](./troubleshoot-a-mac-cluster.md) covers failure messages, diagnostic events, and recovery.

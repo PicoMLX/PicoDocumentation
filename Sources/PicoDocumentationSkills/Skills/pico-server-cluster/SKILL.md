@@ -1,23 +1,40 @@
 ---
 name: pico-server-cluster
-description: "Pair two Macs in a Pico AI Server Mac Cluster. Set up Thunderbolt or RDMA, choose the host model, and diagnose member forwarding or pairing failures."
+description: "Set up or troubleshoot a Pico AI Server Mac Cluster. Use for pairing, a connected pair that won't load a model, Thunderbolt without RDMA, copy or connection timeouts, member forwarding, and distributed inference failures."
 keywords:
   - two Macs
-  - Mac Cluster
-  - Thunderbolt 5
+  - Thunderbolt Bridge
   - RDMA
   - pairing code
-  - host and member
-  - 502 forwarding
+  - Try again on the host
+  - pico_diagnostics
+  - attempt_id
+  - 502 or 503
 ---
 
-# Set up a Mac Cluster
+# Troubleshoot a Mac Cluster
 
-- Connect the Macs by Thunderbolt and open Pico on both. In **Settings → Server → Mac Cluster → Configure…**, turn on **Enable Clustering** and follow the checklist. Enable local network access and discovery as prompted.
-- Choose the host and request pairing, then accept on the other Mac. For network pairing, follow the six-digit verification prompt when shown. On the host, choose a cluster-compatible **Default model** in **Settings → Web Chat**. If it is already the default, click **Use on Both Macs** when it appears.
-- For RDMA, use Thunderbolt 5 on both Macs and macOS 26.2 or later with RDMA enabled and the Thunderbolt network service configured. Follow Pico's **Set Up RDMA** steps. A Thunderbolt link can still run without RDMA.
-- The member forwards model and inference requests. If the host requires sign-in, use a key belonging to an account on the host. The member's own dashboard remains local.
-- A vision-capable clustered model can answer image prompts: the host processes the image and both Macs run inference. Audio and video prompts are not supported in cluster mode, which needs cluster protocol 4 on both Macs.
-- Verify pairing status on both Macs and test `GET /v1/models` against the member. A 503 means the member could not find the host. A 502 means forwarding failed after discovery. Use **Unpair…** to restore independent server operation.
+Identify the host, the member, and the last step that worked. Start at that step. Give one action on the affected Mac and explain what result to look for. Keep an existing pair intact unless the user wants to end it.
 
-[Set up a Mac Cluster](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/networking/set-up-a-mac-cluster.md) · [Mac Cluster](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/networking/mac-cluster.md)
+## Find the evidence
+
+- For one failed request, use `pico_diagnostics` on the host with `section: cluster` and the original `request_id` from `X-Pico-Request-Id` if available. Keep the caller's own scope. Personal results omit startup IDs and network snapshots. Use `pico-server-request-history` for request logs and recording limits.
+- For startup, a signed-in admin can query `{"section":"cluster","scope":"all"}` on the affected Mac even after returning to standalone operation. Check `availability` and the timestamp of `last_failure`. If it matches, repeat with its `attempt_id`, `scope: all`, and `limit: 50`. Read oldest first. Check the unfiltered results for a newer `ready`. Several rows can describe one attempt.
+- With the default severity and no request filter, use the selected attempt's `assessment` when available. Explain its `finding`, `reporter`, and `action` using `evidence`. Mention partial history when `limited` is true. Keep incomplete outcomes, unknown causes, and failures after readiness distinct.
+- Use `section: guide` for field meanings. Web Chat on the member normally forwards to the host. For an independent view, open **Shift-Command-L → Cluster Attempts…** on each Mac and use **Find** with the host-issued ID. A local-only ID stays on that Mac. Never join timelines by elapsed time or timestamp alone.
+- If the view is unavailable, search the local log for `Mac Cluster`. Request only relevant redacted lines. An administrator can also expand a startup group under **Review server issues** and choose **View attempt** for the latest recorded sequence in that group.
+
+## Act on the first failed step
+
+- **Discovery or pairing.** In **Settings → Server → Mac Cluster → Configure…** on both Macs, enable clustering. Check that both servers are running with local connections and discovery on. Choose the host, request pairing, and accept on the other Mac only when prompted. For network pairing, follow the six-digit verification prompt.
+- **Connected but waiting.** Check **Connection Details** on the named Mac. Use the highlighted socket on its picture. A service label such as Thunderbolt 4 doesn't establish the link generation. For `noIPv4` check the active service, for `linkChanged` wait for the link to settle, and for `noPort` let the previous session release its TCP port.
+- **Connection check.** `beforeCopy` and `beforeStart` go from member to host. `reverse` goes from host to member. For `bind` check the starting Mac's address. For `timeout` check both apps and whether the receiving Mac permits Pico connections. An unbound route comparison cannot establish where the failed check went. Avoid guessing at DHCP, firewall, VPN, or cable faults.
+- **Thunderbolt without RDMA.** TCP can work. For RDMA, follow **Set Up RDMA** on both Macs. Each needs Thunderbolt 5, macOS 26.2 or later, RDMA enabled, and an active service with IPv4 directly on the connected port. IPv4 only on the bridge can explain fallback. A TCP timeout needs separate investigation.
+- **Copy or load.** For `copyRoute` or `modelMismatch`, check the link or install matching model files on both Macs. For `transferTimeout` or `transfer`, check progress, connectivity, free space, and the receiving Mac's message. For `start` check the preceding connection or load event. Wait for cleanup, then retry on the host.
+- **Client or generation.** A member error naming a missing host (`503`) points to discovery. A forwarding error (`502`) follows discovery. Use the host's credentials and compare a request sent directly to the host. `member_ready` means the member accepted a turn. For `link_failed` check the connection. For `turn_declined` or `text_only` try a short text-only prompt if ready.
+
+## Verify recovery
+
+On the host, select a compatible **Default model** in **Settings → Web Chat**. If already selected, click **Use on Both Macs** when offered. Confirm **Cluster ready**, then complete a short prompt with that model. A model list tests forwarding alone. Repeat the original client request if needed.
+
+[Set up a Mac Cluster](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/networking/set-up-a-mac-cluster.md) · [Troubleshoot a Mac Cluster](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/networking/troubleshoot-a-mac-cluster.md) · [Check member forwarding](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/networking/mac-cluster.md)
