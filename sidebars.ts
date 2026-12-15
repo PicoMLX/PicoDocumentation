@@ -79,6 +79,7 @@ const sidebars: SidebarsConfig = {
         'reference/openresponses-api',
         'reference/scheduled-tasks-api',
         'reference/embeddings/embeddings-api',
+        'reference/retrieval/files-and-vector-stores-api',
       ],
     },
   ],
