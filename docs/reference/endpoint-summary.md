@@ -17,6 +17,7 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET` | `/v1/models` | OpenAI-compatible | Lists available models |
 | `POST` | `/v1/chat/completions` | OpenAI-compatible | Chat Completions |
 | `POST` | `/v1/responses` | OpenResponses | Public Responses entry point |
+| `POST` | `/v1/embeddings` | OpenAI-compatible | [Text embeddings](./embeddings/embeddings-api.md) from an installed model |
 | `GET` | `/api/tags` | Ollama-compatible | Lists available models |
 | `GET` | `/api/download-status` | WebUI | Reports [first-model availability and transfers](#first-model-download-status) |
 | `POST` | `/api/chat` | Ollama-compatible | Chat |
@@ -24,6 +25,7 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET` | `/api/version` | Ollama-compatible | Version route |
 | `GET` | `/api/ps` | Ollama-compatible | Lists models in memory on the local MLX scheduler and their idle deadlines |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
+| `POST` | `/api/embed` | Ollama-compatible | [Text embeddings](./embeddings/embeddings-api.md) from an installed model |
 | `GET` | `/props` | llama.cpp-compatible | Properties endpoint; reports the loaded model's trained context length as `n_ctx` |
 | `GET` | `/slots` | llama.cpp-compatible | Returns `501 Not Implemented` |
 | `POST` | `/models/load` | Model lifecycle | Prepares an available model for inference |
@@ -38,6 +40,10 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET` | `/v1/conversation_events` | Conversations | Server-Sent change notices |
 | `GET` | `/v1/scheduled_tasks` | Scheduled Tasks | Lists the caller's [scheduled tasks](./scheduled-tasks-api.md) (user accounts only) |
 | `DELETE` | `/v1/scheduled_tasks/{id}` | Scheduled Tasks | Cancels one scheduled task (user accounts only) |
+| `GET`, `POST` | `/v1/files` | Files | List or [upload files](./retrieval/files-and-vector-stores-api.md) (document-storage accounts only) |
+| `GET`, `DELETE` | `/v1/files/{id}` | Files | Retrieve or delete a file; `/{id}/content` returns its bytes |
+| `GET`, `POST` | `/v1/vector_stores` | Vector Stores | List or [create vector stores](./retrieval/files-and-vector-stores-api.md) (document-storage accounts only) |
+| `GET`, `POST`, `DELETE` | `/v1/vector_stores/{id}` | Vector Stores | Retrieve, delete, or (with `/files`, `/search`) manage and search a store |
 | `GET`, `POST` | `/v1/pico/recording_notice` | Pico | Reads or acknowledges the current [recording notice](#recording-notice) |
 | `GET`, `POST`, `DELETE` | `/mcp` | MCP | [Streamable HTTP](#mcp) with stateless requests and legacy sessions |
 
@@ -45,8 +51,6 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 
 | Path | Current state |
 | --- | --- |
-| `/v1/embeddings` | Route is not registered in the current build |
-| `/api/embed` | Route is not registered in the current build |
 | `/v1/responses/:response_id*` | Returns `501 Not Implemented`. Pico does not store Responses results |
 
 ## Example

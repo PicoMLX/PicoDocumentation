@@ -9,6 +9,7 @@ keywords:
   - mcp_approval_response
   - server_label
   - OpenAI Responses
+  - file_search
 ---
 
 # Call the Responses API
@@ -19,5 +20,6 @@ keywords:
 - Use `max_tool_calls` to bound the number of tool-calling passes in one request. The default is 10. Values below 1 return 400 and values above 32 use a limit of 32. Several calls can run in one pass.
 - To opt into Pico tools and approval events, add one MCP tool entry with `server_label` set to `pico`. Limit it with `allowed_tools` when the client only needs particular tools.
 - To resume a turn that returned `mcp_approval_request`, include its request ID and the user's actual decision in an `mcp_approval_response` item. Supply `function_call_output` for completed client-side functions from that turn.
+- To search uploaded documents, add one `file_search` tool with `vector_store_ids` (1–8 of your own stores) and no other tools. Pico runs one lookup on the last user question; add `include: ["file_search_call.results"]` to receive the passages. See the `pico-server-retrieval` topic.
 
 [OpenResponses API](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/reference/openresponses-api.md)

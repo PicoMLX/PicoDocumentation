@@ -21,7 +21,7 @@ A signed-in client can [attach a generation request to a stored chat](./conversa
 | `stream` | boolean | No | `true` enables `text/event-stream` |
 | `max_output_tokens` | integer | No | Maps to the server max-completion setting |
 | `reasoning.effort` | string | No | `none` and `low` map to reasoning off |
-| `tools` | array | No | Function tools are bridged into the Pico tool format. One `mcp` entry can opt into Pico's own tools — see [Pico tools over MCP](#pico-tools-over-mcp) |
+| `tools` | array | No | Function tools are bridged into the Pico tool format. One `mcp` entry can opt into Pico's own tools — see [Pico tools over MCP](#pico-tools-over-mcp). One `file_search` entry searches your uploaded [vector stores](#search-uploaded-files-file_search) |
 | `tool_choice` | string or object | No | Defaults to `auto` when omitted |
 | `max_tool_calls` | integer | No | Maximum tool-calling passes. The default is `10`, the minimum is `1`, and the effective limit is `32`. The response echoes the requested value. See [Limit tool calls](#limit-tool-calls) |
 | `temperature` | number | No | Generation uses `0.6` when omitted. Some response objects report `1` for an omitted value |
@@ -206,6 +206,32 @@ A call you approve runs once. If you send its approval again while it is still r
 | --- | --- |
 | `400` | An `mcp` opt-in for a server other than `pico`, a second `pico` entry, an approval sent without the opt-in, an unanswered approval request, or an approval that refers to an earlier turn |
 | `409` | An approval re-sent while its call is still running |
+
+## Search uploaded files (file_search)
+A Responses request can search documents you uploaded through the [Files and Vector Stores API](./retrieval/files-and-vector-stores-api.md) by adding one hosted `file_search` tool. This path requires a signed-in account allowed to store documents.
+
+```json
+{ "type": "file_search", "vector_store_ids": ["vs_…"] }
+```
+
+- Send exactly one `file_search` tool, with one to eight of your own stores, and no other tools in the same request.
+- `max_num_results` (1–50, default 8) and `ranking_options.score_threshold` (0–1) are allowed. Filters, custom rankers, and static chunking return `400`.
+- With `tool_choice` set to `auto` (the default) or `required`, Pico runs one lookup on the last user question before generating. `tool_choice: "none"` skips it.
+- The response includes a `file_search_call` output item, in both streaming and non-streaming form. Add `include: ["file_search_call.results"]` to receive the retrieved passages. When the model emits valid numbered references, the answer carries file citations.
+
+Set `PICO_API_KEY` to the store owner’s API key. Replace `MODEL_NAME` with an installed chat model ID and `vs_…` with the ID of an indexed store.
+
+```bash
+curl --fail-with-body http://127.0.0.1:7426/v1/responses \
+  -H "Authorization: Bearer $PICO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "MODEL_NAME",
+    "input": "What is the project acceptance code?",
+    "tools": [{"type": "file_search", "vector_store_ids": ["vs_…"]}],
+    "include": ["file_search_call.results"]
+  }'
+```
 
 ## Limit tool calls
 
