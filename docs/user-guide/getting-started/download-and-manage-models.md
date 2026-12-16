@@ -11,11 +11,11 @@ The `Models` screen appears in two places: during the first-run onboarding flow,
 
 1. Open the native app settings and select `Models` (during setup, `Browse All Models…` on the model step opens the same screen).
 2. Choose a tab at the top of the screen:
-   - `Recommended` — the default tab. It lists curated models whose current build fits this Mac.
+   - `Recommended` — the default tab. It lists curated models whose current build fits this Mac. The newest curated build in a family is marked `Latest · Recommended`.
    - `All Models` — the full catalog.
    - `On This Mac` — models already downloaded or partially downloaded. On iPhone and iPad this tab is named `On This Device`.
 3. Read the line under the tabs to see how much room you have.
-   It shows this Mac's total RAM and the free disk space, so you can judge what a model needs before you download it.
+   It shows this Mac's total RAM and the free disk space, so you can judge what a model needs before you download it. When a [Mac Cluster](../networking/set-up-a-mac-cluster.md) is connected, it also shows the cluster's combined memory (`N GB Mac cluster`), which the browser uses to judge models that can split across both Macs.
 4. Download a suggested model from `Recommended`.
    Each family shows a `Suggested download` matched to your Mac. Select it and click `Download`.
 
@@ -32,12 +32,34 @@ Use this when you want a particular release, size, or quantization instead of th
    - `Release` — the model release. Superseded releases are marked `(older)`.
    - `Model size` — the parameter size, when a family offers more than one.
    - `Download format` — the quantization or file format for that size.
-4. Check the compatibility note before downloading.
-   The page shows `N GB recommended unified memory` for a build that fits, or `Insufficient disk space` or `Exceeds available memory` when it does not.
+4. Check the compatibility note before downloading:
+   - A build that fits shows `N GB recommended unified memory`.
+   - A build larger than this Mac's memory shows `You can still download this model. Weight streaming can reduce memory use on supported engines.` You can still download it — see [Download a model larger than memory](#download-a-model-larger-than-memory).
+   - A build that can split across a connected Mac Cluster shows `Each Mac needs a full copy on disk. Pico checks memory when the model loads.`
+   - A build that does not fit the free disk shows `Insufficient disk space`, and `Download` stays disabled until you free space.
 5. Click `Download`.
    Your search and selection are preserved if you go back to the list and return.
 
 To read more about a model before downloading, click `Model card`. It shows the model's published card in Pico, and `Open in browser` opens it on the configured hub.
+
+## Download a model larger than memory
+
+A model whose weights exceed this Mac's memory is no longer blocked. Pico shows a warning and keeps `Download` (and `Resume`, `Retry`, and `Update`) available; only a disk-space shortage disables them. In the model list, such a build is labeled `May exceed memory on this device`, and a build that can run across a connected Mac Cluster is labeled `May fit on your Mac cluster`.
+
+Each Mac still needs enough free disk for the full download, and the engine checks memory again when the model loads, so a build you download may still decline to load if it cannot fit at runtime.
+
+### Stream experts for very large models
+
+Some builds, such as `DeepSeek → Flash 1214 oQ2e`, can stream their routed experts from disk instead of holding every weight in memory. This lets a large model run on a Mac that could not hold it in full.
+
+1. Open the build on `All Models`, then click `Choose variant…`.
+2. Under `Experimental`, set `Weight streaming`:
+   - `Automatic` — keeps the weights resident when they fit, and streams experts only when the model exceeds available memory. This is the default.
+   - `Always stream` — streams experts from disk even when the model would fit in memory.
+   - `Never stream` — requires the fully resident model to fit.
+3. Download and load the model as usual.
+
+Before you download, the `Experimental` section estimates the build's `Download size`, `Resident memory`, and `Streaming memory`. While a model is streaming, Pico shows `Streaming weights` (and `Will stream weights from SSD` when `Automatic` chooses to stream). Streaming keeps the model files on disk and serves text on a single device, one request at a time, with speculative decoding off. Changing the setting while the model is idle reloads it before its next request.
 
 ## Resume or remove a download
 
@@ -53,7 +75,7 @@ A model you linked from LM Studio appears here marked `Linked from LM Studio`. T
 
 1. Click `Add a Model` (the `+` button) at the top of the screen.
 2. Choose how to add it:
-   - `Add Model from Disk…` — point Pico at a local model folder. This can be an MLX model folder, or a folder with a single GGUF file alongside its `config.json`, `tokenizer.json`, `tokenizer_config.json`, and chat template. Pico runs an imported GGUF model through its companion engine.
+   - `Add Model from Disk…` — point Pico at a local model folder. This can be an MLX model folder, or a folder with a GGUF model — a single file, or a complete set of shards when the model is split — alongside its `config.json`, `tokenizer.json`, `tokenizer_config.json`, and chat template. Pico runs an imported GGUF model through its companion engine.
    - `Add Model from URL…` — paste a model repository URL.
 
 ## Verify it worked
@@ -70,9 +92,12 @@ The downloaded model's ID should appear in the JSON response. If it does, any co
 
 ## Troubleshooting
 
-- **Symptom:** A model you want is greyed out or shows `Exceeds available memory or storage`.
-  **Cause:** The build is too large for this Mac's memory or free disk.
-  **Fix:** Use `Choose variant…` and pick a smaller size or a more compressed `Download format`, or free up disk space.
+- **Symptom:** A build shows `May exceed memory on this device` or `May fit on your Mac cluster`.
+  **Cause:** The build is larger than this Mac's memory. This is a warning, not a block — `Download` stays available.
+  **Fix:** Download it anyway (the engine checks memory again at load time), stream experts where the build supports it, or use `Choose variant…` to pick a smaller size or a more compressed `Download format`.
+- **Symptom:** `Download` is disabled and the build shows `Insufficient disk space`.
+  **Cause:** There is not enough free disk for the full download.
+  **Fix:** Free up disk space, move the library to a larger drive, or pick a smaller `Download format`.
 - **Symptom:** The `Recommended` tab is empty.
   **Cause:** No curated build currently fits this Mac.
   **Fix:** Switch to `All Models` and download a suggested or smaller variant instead.
