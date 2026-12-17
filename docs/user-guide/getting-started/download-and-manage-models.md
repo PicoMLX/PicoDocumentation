@@ -59,7 +59,7 @@ Some builds, such as `DeepSeek → Flash 1214 oQ2e`, can stream their routed exp
    - `Never stream` — requires the fully resident model to fit.
 3. Download and load the model as usual.
 
-Before you download, the `Experimental` section estimates the build's `Download size`, `Resident memory`, and `Streaming memory`. While a model is streaming, Pico shows `Streaming weights` (and `Will stream weights from SSD` when `Automatic` chooses to stream). Streaming keeps the model files on disk and serves text on a single device, one request at a time, with speculative decoding off. Changing the setting while the model is idle reloads it before its next request.
+Before you download, the `Experimental` section estimates the build's `Download size`, `Resident memory`, and `Streaming memory`. While a model is streaming, Pico shows `Streaming weights` (and `Will stream weights from SSD` when `Automatic` chooses to stream). Streaming keeps the model files on disk and serves text on a single device with speculative decoding off. It can serve up to two compatible requests at once; a request with custom prefill settings runs on its own. Changing the setting while the model is idle reloads it before its next request.
 
 ## Resume or remove a download
 
