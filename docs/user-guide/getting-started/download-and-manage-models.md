@@ -50,16 +50,25 @@ Each Mac still needs enough free disk for the full download, and the engine chec
 
 ### Stream experts for very large models
 
-Some builds, such as `DeepSeek → Flash 1214 oQ2e`, can stream their routed experts from disk instead of holding every weight in memory. This lets a large model run on a Mac that could not hold it in full.
+A few large mixture-of-experts builds can stream their routed experts from disk instead of holding every weight in memory. This lets a model run on a Mac that could not hold it in full. Streaming is supported on these builds only:
 
-1. Open the build on `All Models`, then click `Choose variant…`.
-2. Under `Experimental`, set `Weight streaming`:
-   - `Automatic` — keeps the weights resident when they fit, and streams experts only when the model exceeds available memory. This is the default.
-   - `Always stream` — streams experts from disk even when the model would fit in memory.
-   - `Never stream` — requires the fully resident model to fit.
-3. Download and load the model as usual.
+- `DeepSeek V4.1 Flash oQ2e` — in the `DeepSeek` family, shown as `DeepSeek → Flash 1214 oQ2e`.
+- `Qwen 4 35B A3B 4-bit` — the `4bit` build in the `Qwen 4` family.
+- `Inkling 2 Mini oQ3e` — the `oQ3e` build in the `Inkling 2` family.
 
-Before you download, the `Experimental` section estimates the build's `Download size`, `Resident memory`, and `Streaming memory`. While a model is streaming, Pico shows `Streaming weights` (and `Will stream weights from SSD` when `Automatic` chooses to stream). Streaming keeps the model files on disk and serves text on a single device with speculative decoding off. It can serve up to two compatible requests at once; a request with custom prefill settings runs on its own. Changing the setting while the model is idle reloads it before its next request.
+To set it up, open the build on `All Models`, click `Choose variant…`, and use the `Experimental` section. Download and load the model as usual afterward.
+
+**DeepSeek V4.1 Flash** offers a `Weight streaming` menu:
+
+- `Automatic` — keeps the weights resident when they fit, and streams experts only when the model exceeds available memory. This is the default.
+- `Always stream` — streams experts from disk even when the model would fit in memory.
+- `Never stream` — requires the fully resident model to fit.
+
+A streaming DeepSeek model serves text on a single device with speculative decoding off, and it can serve up to two compatible requests at once; a request with custom prefill settings runs on its own.
+
+**Qwen 4 35B A3B 4-bit** and **Inkling 2 Mini oQ3e** are opt-in. Each shows a single `Stream expert weights from SSD` switch that starts off. Turn it on to read the experts (and, for Qwen 4, its n-gram tables) from local storage. While streaming, each serves local text **one request at a time**, and vision, speculative decoding, and Mac Cluster are unavailable. Inkling 2 Mini keeps a 4 GiB expert cache.
+
+Before you download, the `Experimental` section estimates the build's `Download size`, `Resident memory`, and `Streaming memory`. While a model is streaming, Pico shows `Streaming weights` (and `Will stream weights from SSD` when DeepSeek's `Automatic` chooses to stream). Streaming keeps the model files on disk. Changing the setting while the model is idle reloads it before its next request.
 
 ## Resume or remove a download
 
