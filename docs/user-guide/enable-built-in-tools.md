@@ -95,6 +95,8 @@ A tool's switch controls its availability in chat and to MCP clients at `/mcp`. 
 
 With **Require Sign-In** on, MCP clients connect as the signed-in user and see the tools their role permits. With sign-in off, they connect without credentials and see the enabled tools. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md) and the [MCP endpoint](../reference/endpoint-summary.md#mcp).
 
+When the set of tools a connected client may use changes — because you enabled or disabled a tool, edited a connector, or changed that caller's permissions — Pico notifies MCP clients that opened a stream, the same way Web Chat refreshes its **Tools** menu. See [Live tool-list updates](../reference/endpoint-summary.md#live-tool-list-updates).
+
 With **Skills** enabled, clients that support the MCP Skills capability can list shared skills and read their files. Pico shares the bundled `presentation-guidance` skill and tool skills whose packages explicitly opt in to MCP sharing.
 
 ## Tools that need approval
