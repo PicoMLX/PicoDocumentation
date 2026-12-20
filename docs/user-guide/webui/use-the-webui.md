@@ -17,7 +17,7 @@ Open `http://127.0.0.1:7426/` on the server Mac. While the first chat model down
 
 2. Start from the **Explore Pico** landing screen or use `New chat`.
 3. Use the conversation sidebar to search, rename, delete, or stop a conversation.
-4. Pick a model from the model selector.
+4. If the server allows model switching, pick a model from the model selector.
    Look under **Loaded models**, **Favorites**, or **Local models**. Each group appears when it has entries.
 5. Enter your question in the composer and send it.
 6. Attach files when needed.
@@ -27,6 +27,26 @@ Open `http://127.0.0.1:7426/` on the server Mac. While the first chat model down
    The current sections are `General`, `Personalization` (where `Custom instructions` lives), `Connections`, `Data`, and `Advanced`.
 
 When you leave `Custom instructions` unset, a new chat copies the server's [default system prompt](../getting-started/default-system-prompt.md) in as its first system message, and the `Custom instructions` field shows that default as its placeholder. Turn on `Start new chats without instructions` to start new chats blank instead. A later change to the server default reaches new chats only.
+
+## Choose how Pico answers
+
+1. In the message composer, select the model name. Even if the server uses a fixed model, you can open this menu when the model or server offers response settings.
+2. If **Thinking** appears, choose how much effort the model should spend reasoning, or leave **Model default** selected. The choices depend on the model.
+3. If **Document search** appears, choose how far Pico should look when the model searches your [document libraries](../documents/search-your-documents.md). Web Chat remembers this choice for the conversation.
+
+   - **Auto** (default) checks the first matches and looks further when the question or the evidence calls for it.
+   - **Quick** focuses on the closest matches. Try it for a detail you expect to find in one passage.
+   - **Thorough** checks more passages and can follow references between documents. Allow more time for comparisons and exceptions.
+
+You can change **Thinking** and **Document search** independently. Selecting a depth leaves the model free to answer without searching. To ask for a search, name the documents in your question. [Web search](../enable-built-in-tools.md) is a separate tool.
+
+## Check sources and search deeper
+
+1. Below a finished answer, check the cited file names and any page numbers or section names. Web sources show the site name and open in a new tab. If the answer cites more than three sources, use the button below the list to see the rest.
+2. If you need more detail, choose **Search deeper** when it appears. Pico answers the same question again using only the document search tool. Your chat's search setting stays the same.
+3. Use **Previous version** and **Next version** below the answer to compare the two replies.
+
+**Search deeper** appears only if Pico ran a document search that it can expand. An **Auto** search can already reach **Thorough search**. In that case, ask a follow-up about the missing detail or name a specific file.
 
 ## Start from Explore Pico
 
@@ -62,6 +82,8 @@ You can send a message, get a response, and find the conversation again in the s
 
 ## Troubleshooting
 
+- **Thinking** is missing. The current model may not support it. Choose a model that supports reasoning if your server allows switching.
+- **Document search** is missing. On a desktop, open **+ → Tools** and check that **Search Documents** is enabled under **Pico**. If the tool is missing, ask the administrator to check [document search and role permissions](../documents/search-your-documents.md#search-from-chat).
 - **Symptom:** The WebUI loads, but the model picker is empty.
   **Cause:** No model is available, or the available model is hidden from the WebUI.
   **Fix:** Check the native app `Models` tab first.

@@ -26,7 +26,7 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET` | `/api/ps` | Ollama-compatible | Lists catalog models resident in the local MLX scheduler, with expiry times; check `/v1/models` for availability |
 | `POST` | `/api/show` | Ollama-compatible | Model metadata |
 | `POST` | `/api/embed` | Ollama-compatible | [Text embeddings](./embeddings/embeddings-api.md) from an installed model |
-| `GET` | `/props` | llama.cpp-compatible | Properties endpoint; reports the loaded model's trained context length as `n_ctx` |
+| `GET` | `/props` | llama.cpp-compatible | Reports the trained context length as `n_ctx` and [search capabilities](./openresponses-api.md#search-depth) under `pico_extensions` |
 | `GET` | `/slots` | llama.cpp-compatible | Returns `501 Not Implemented` |
 | `POST` | `/models/load` | Model lifecycle | Loads an installed model and prepares it for inference; it does not change the default model |
 | `POST` | `/models/unload` | Model lifecycle | Releases a model |
