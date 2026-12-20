@@ -1,101 +1,79 @@
 ---
 title: Search Your Documents
 sidebar_position: 1
-description: Set up private document search in Pico AI Server on this Mac or with a PostgreSQL or Qdrant database, link each account's folders, and let a model answer from them with citations.
+description: Search private folders and shared libraries in Web Chat, check citations, and try a more thorough search for one answer.
 ---
 
-Use **On This Mac** to search private files without setting up a database server. You can also store the index in PostgreSQL or Qdrant. Pico creates embeddings on the server Mac and searches only the signed-in person's index.
+Ask Pico to find a detail in your files and cite its source. If your administrator has already set up your document libraries, [try a search in Web Chat](#search-from-chat).
 
 ## Before you start
 
-Turn on **Require Sign-In** in **Settings → Accounts** and add at least one person. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
+On the server Mac, turn on **Require Sign-In** in **Settings → Accounts** and add at least one person. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
 
-Choose one backend for the server. If the embedding model is missing, allow network access for the initial download.
+Pico uses Nemotron 3.5 Embed 1B (3.1 GB) to index text, images, and scanned pages. The Mac that builds the index needs internet access for the initial model download. To inspect charts, choose a vision-capable chat model. Text models receive recognized text.
 
-| Backend | Model for new indexes | Download | Content |
-| --- | --- | --- | --- |
-| **On This Mac** (default) | Nemotron 3.5 Embed 1B | 3.1 GB | Text, images, and scanned PDF pages |
-| **PostgreSQL + pgvector** or **Qdrant** 1.20 or later | Nemotron 3 Embed 1B | 2.3 GB | Text |
+## Enable document search {#connect-a-database}
 
-For local image results, use a vision-capable chat model to inspect charts. Text models receive recognized text.
+1. Open **Settings → Documents**. Under **Document Libraries**, set **Process documents on** to **This Mac**.
+2. Choose **Enable Search…**, review the confirmation, and choose **Build Index**.
+3. Wait for **Search** to show **On This Mac**. Pico leaves the original files in their folders.
 
-## Connect a database
+You can also use a paired document Mac. Choose a Mac you trust. It receives files from enabled libraries, future changes, and search queries. It stores extracted text, embeddings, and citation details. Anyone with administrative or disk access to that Mac may be able to read this data.
 
-1. Open **Settings** and select the **Documents** tab.
-2. In **Document Database**, choose a **Backend**.
-3. Fill in the connection fields for that backend:
-
-   **On This Mac**
-   - No connection fields. Pico stores the search index on the server Mac, and
-     each account keeps a private index. This is the default for a new setup.
-
-   **PostgreSQL + pgvector**
-   - **Host**, **Port**, **Database**, **Database user**, and **Password**.
-   - **Allow a connection without TLS on this Mac** — only for a loopback
-     database on the same Mac.
-   - Enable the `pgvector` extension in that database first, and give the
-     database user permission to create schemas.
-
-   **Qdrant**
-   - Enter the **REST endpoint** and the **API key** if your database requires one. Remote endpoints require HTTPS. A database on the same Mac can use a loopback address such as `http://127.0.0.1:6333`.
-
-4. Choose **Enable Search**. Pico builds the initial index and activates the connection when it succeeds.
-   The **Active** row changes from **Off** to the backend name.
-
-If **Enable Search** is disabled, accounts are off or no eligible person exists
-yet — Pico shows "Enable Pico accounts and add a user to set up private document
-search." Add a person in the **Accounts** tab and return here.
+To move processing to a paired Mac, select it under **Process documents on**, choose **Switch to Document Mac…**, then confirm with **Build Index**. Check the **Search** row to see which Mac is active.
 
 ### Rebuild an existing index
 
-Check **Active** and **Embedding model** in **Settings → Documents**. An existing index keeps its original model, including MiniLM, until you rebuild it.
-
-1. Choose the backend you want and check its connection settings.
-2. Choose **Rebuild and Activate**. The existing index stays available while Pico builds its replacement.
-3. Once the rebuild succeeds, check **Active** and **Embedding model** against the table above. If the rebuild fails, Pico keeps the previous index.
+To check for file changes, choose **Rescan**. To build a replacement index on the active Mac, choose **Rebuild Index…**, then **Build Index**.
 
 To stop document search, choose **Turn Off…** and confirm.
 
 ## Link a person's folders
 
-Each eligible person gets a **personal folder** that Pico syncs automatically.
-You can also link read-only folders that already hold their documents.
+Pico indexes each person's **My Documents** folder and any additional folders you link for them. The rest of their personal folder stays outside search.
 
 1. In the **Documents** tab, under **Private Folders**, choose the person in the
    **Pico user** picker.
-2. The **Personal folder** row shows **Synced automatically** — files there are
-   indexed without any extra step.
+2. Next to **My Documents**, choose **Show in Finder** to open the folder Pico indexes automatically.
 3. To add an existing folder, choose **Link Folder…** and pick it. Pico indexes
    it read-only and leaves the source files in place.
 4. To stop indexing a linked folder, choose **Unlink** next to it.
 
-Pico reconciles each folder on its own: it indexes new and changed files and
-drops deleted ones. The status line reads **Waiting for the first folder scan…**
-until the first pass finishes, then **Folder sync is up to date.** Oversize or
-unsupported files are skipped.
+Pico indexes new and changed files and removes deleted files from search. Check **Last scan** for the scan time and the number of files indexed or removed.
+
+## Share a folder
+
+Everyone you select can search all supported files in the folder, including future additions. Pico does not apply individual file permissions. Review the folder before you share it.
+
+1. Under **Shared Libraries**, choose **Add Shared Library…**.
+2. Click **Choose Folder…**, select the folder, and check **Library name**.
+3. Under **Who can search**, choose **Selected people** and select the people who need access. You can also choose **Administrators** or **Everyone signed in**.
+4. Choose **Share Library** and check the audience listed under the library name.
+
+While a file is updating, search can return its previous version. Before removing sensitive content, choose **Pause Search**. After editing, choose **Resume and Rescan**. Previously saved answers stay in chat history.
 
 ## Search from chat
 
-Once the index is active, a tool-capable model can call **Search Documents** (`search_documents`) to find passages in the signed-in person's files. The **Read-only tools** policy includes it. For a **Custom** policy, open **Settings → Tools → Server Tools → Role permissions** and allow **Search Documents** after configuring the database. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md#limit-tools-by-role).
+Once the index is active, a tool-capable model can use **Search Documents** (`search_documents`) to find passages in your private folders and libraries shared with you. The **Read-only tools** policy includes it. For a **Custom** policy, open **Settings → Tools → Server Tools → Role permissions** and allow **Search Documents**. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md#limit-tools-by-role).
 
 ### Try it now
 
-1. Save a text file named `onboarding.txt` containing “The first-day checklist starts with collecting a violet badge” in your personal or linked folder. Wait for **Folder sync is up to date.**
-2. Open the [Web Chat](../webui/use-the-webui.md), signed in as that person, and
-   select a tool-capable model.
-3. Ask a question whose answer is in that file, for example:
+1. Save a text file named `onboarding.txt` containing “The first-day checklist starts with collecting a violet badge” in **My Documents**. Wait for **Last scan** to update.
+2. Sign in to [Web Chat](../webui/use-the-webui.md) as the person who owns the folder.
+3. Select the model name in the composer. Under **Document search**, choose **Quick** for this lookup.
+4. Send this question.
 
    > Search my documents for the first-day checklist. What should I collect? Cite the file.
 
 ### Verify it worked
 
-- The answer identifies a violet badge and cites `onboarding.txt`. Results from formatted files can also include a page range, sheet name, or slide number.
-- Signed in as a **different** person, the same question cannot reach the first
-  person's files. Each index is private to its owner.
+Check that the answer identifies a violet badge and lists `onboarding.txt` below the reply. For longer documents, the citation can include a page or section. Check that location in the original file to verify the answer.
+
+If **Search deeper** appears, choose it to try a more thorough search for that question. Use **Previous version** to return to the original answer. The chat stays on **Quick**. Choose **Auto** to let Pico decide how far to search for future questions. See [Choose how Pico answers](../webui/use-the-webui.md#choose-how-pico-answers).
 
 ## Interpret a search result
 
-A `search_documents` call takes a `query` of 1–2,000 characters and an optional `limit` of 1–20 passages. The default is 1 for an image-capable index and 8 for a text-only index. To follow up on a single file, pass its `document_id` — the value returned with an earlier passage — to restrict the search to that file. Omit it to search all of the signed-in person's documents. For example, a client inspecting the tool call might see these arguments:
+A `search_documents` call takes a `query` of 1–2,000 characters and an optional `limit` of 1–20 passages. To restrict a follow-up search to one file, pass the `document_id` from an earlier passage. This example asks for up to three passages.
 
 ```json
 {"query": "first-day checklist", "limit": 3}
@@ -105,23 +83,10 @@ The result's `passages` array contains the extracted `text`, a `document_id` for
 
 ## Troubleshooting
 
-- **Symptom:** The **Documents** tab says "Document search needs attention."
-  **Cause:** The active database connection or the local embedding model is
-  unavailable.
-  **Fix:** Check that the database is reachable with the connection details you
-  entered, and that the embedding model is installed.
-- **Symptom:** **Enable Search** is disabled.
-  **Cause:** **Require Sign-In** is off, or no eligible person exists.
-  **Fix:** Turn on **Require Sign-In** and add a person in the **Accounts** tab.
-- **Symptom:** A person's folder shows "Some files couldn't be indexed."
-  **Cause:** Pico could not read some files or reach the database while scanning.
-  **Fix:** Check folder access and the database connection, then wait for the
-  next scan.
-- **Symptom:** The model never searches documents.
-  **Cause:** The model isn't tool-capable, the caller's role excludes the tool,
-  or that person has no synced folders.
-  **Fix:** Use a tool-capable model, allow the tool for the role, and confirm the
-  person's folder sync is up to date.
+- **Enable Search…** is disabled. In **Accounts**, turn on **Require Sign-In** and confirm at least one person has an enabled account. If you selected a document Mac, check that it’s online.
+- **Document search needs attention.** Check the index, available storage, and embedding model on the Mac shown in the **Search** row.
+- **Some files couldn’t be indexed.** Check folder access and available storage, then choose **Rescan**. Look for an updated **Last scan** time.
+- **The model never searches documents.** Choose a tool-capable model, check [the chat’s tool settings](../webui/use-the-webui.md#troubleshooting), and confirm the folder has finished scanning. Ask the model explicitly to search your documents.
 
 ## Next steps
 

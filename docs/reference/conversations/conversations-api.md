@@ -205,6 +205,16 @@ curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d
   }'
 ```
 
+### Saved citations
+
+Save [Responses citations](../openresponses-api.md#citations) in the assistant item's single `output_text` part. Standard clients can read and write its `annotations` array without an extension header. Offsets refer to the exact text stored in that part.
+
+To preserve [search depth and page or section details](../openresponses-api.md#search-depth), send `X-Pico-Extensions: search-v1` on item reads and writes. Include `pico_search` alongside `content` on the assistant item. Without the header, the server ignores incoming `pico_search` and omits it from the response.
+
+When combining several output parts into one item, adjust the annotation offsets for any preceding text. Set each detail's `output_index` and `content_index` to `0` and set `annotation_index` to its position in the saved array. The file ID must match the annotation. The server rejects invalid positions, unsafe URLs, and filenames containing paths.
+
+Replacing `content` clears previous citations and search details unless the replacement supplies them. To clear just the search details, send `"pico_search": null` with the header. Saved citations are editable display data. They grant no access to documents and supply no evidence for a new answer.
+
 ### Edit an item
 
 A partial edit. A new `parent_id` moves the item. An item's `id`, `role`, and `message_type` can't change; `content` and `timestamp_ms` can't be cleared.

@@ -20,7 +20,7 @@ Open **Settings** from the Pico AI Server menu bar, or press `Cmd+,`. The window
 - **Library** — Where models are stored, linked libraries such as LM Studio, and your Hugging Face account.
 - **Server** — Start and stop the server, set the `Server name`, control network access and discovery, the `Port`, CORS, and Mac Cluster. Applying a change here restarts the server.
 - **Tools** — Two views: `Server Tools` (Pico's own tools, role permissions, and the shared and personal tool folders) and `Connectors` (the external MCP servers Pico connects to). See [Enable Built-in Tools](../enable-built-in-tools.md).
-- **Documents** — Private document search: one active `Document Database` connection (**On This Mac** by default, PostgreSQL + pgvector, or Qdrant) and the per-account `Private Folders` Pico indexes. See [Search Your Documents](../documents/search-your-documents.md).
+- **Documents** — Choose where Pico processes documents, link **Private Folders**, and control who can search **Shared Libraries**. See [Search Your Documents](../documents/search-your-documents.md).
 - **Accounts** — `Require Sign-In` and the `People` list with each person's API key. An enabled account can view the live Dashboard overview. Administrators can also open history, activity, exports, and benchmarks. See [View the Dashboard](../webui/view-the-dashboard.md).
 
 ## Choose the engine
