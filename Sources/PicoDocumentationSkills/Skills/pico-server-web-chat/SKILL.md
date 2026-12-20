@@ -13,6 +13,7 @@ keywords:
   - model picker
   - Thinking
   - Document search
+  - Web search
   - Search deeper
 ---
 
@@ -20,8 +21,10 @@ keywords:
 
 - Choose **Open Pico Web Chat** in the Mac menu bar, or open the server's root URL with the configured port. The default on the same Mac is `http://127.0.0.1:7426/`.
 - In **Settings → Web Chat**, turn on **Enable Web Chat** and choose a **Default model**. Turn on **Allow users to switch models** to let people select another model. If a model is missing, check **Settings → Models** and **Settings → Engines**.
-- Select the model name in the composer for response settings, even with a fixed model. **Thinking** depends on model support. For **Document search**, **Auto** chooses how far to look, **Quick** checks close matches, and **Thorough** can follow references. This choice stays with the chat. Web search is a separate tool.
-- Review the cited sources below the answer. When available, **Search deeper** retries the question once using a thorough document search. The chat preference stays the same. Choose **Previous version** to see the original reply.
+- Select the model name in the composer for response settings, even with a fixed model. **Thinking** depends on model support. **Search** covers enabled sources. With one source the label is **Document search** or **Web search**. The choice stays with the chat and leaves tool access unchanged.
+- **Auto** adapts to the question. **Quick** checks nearby matches or makes one web query and reads up to two pages. **Thorough** can follow document references and checks web sources for corroboration. Web queries leave the Mac. Provider limits still apply.
+- Select a linked label like `[W1]` to open the cited web page or review the sources below the answer. **Auto** can stop early if two sites agree on a simple fact.
+- When available, **Search deeper** retries once with **Thorough** for the original source. Mixed answers retry only the document search. The chat preference stays the same. Choose **Previous version** to see the original reply.
 - Images need a vision-capable model, and audio needs an audio-capable model. For a PDF, Web Chat normally extracts text. Enable **Parse PDF as image** with a vision model when the visual layout matters.
 - Under **Personalization**, **Custom instructions** supplies instructions for new chats. Otherwise Web Chat copies the current server default into each new chat. **Start new chats without instructions** starts them blank.
 - A new chat opens on **Explore Pico**. Select **Try in Chat** on a featured example to fill the composer, or **Pico Help** for **About This Chat** and the searchable **Help Topics**. Choose **New chat** to return to it.
