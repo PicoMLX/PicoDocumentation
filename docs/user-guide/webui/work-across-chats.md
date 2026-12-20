@@ -43,9 +43,35 @@ asks for your approval every time it runs:
 | Tool | What it does |
 | --- | --- |
 | **List Chats** (`list_chats`) | Lists your other recent saved chats by title and ID. |
-| **Search Chats** (`search_chats`) | Finds your other saved chats by title, and by visible message text when asked. Returns titles and IDs only. |
+| **Search Chats** (`search_chats`) | Finds your other saved chats by title and by visible message text, and can point to the exact matching message. The search can be narrowed to who asked or to a chat group. |
 | **Read Chat** (`read_chat`) | Reads recent visible text on another chat's current branch, as reference material. |
 | **Send to Chat** (`send_to_chat`) | Relays a standalone message into one other chat, and can ask that chat for one reply. |
+
+## Find where you discussed something
+
+A search of your other chats can point to the exact message, not just the chat.
+Ask in plain language:
+
+> Which chat did I ask about the CEDAR contract in?
+
+**Search Chats** matches your other saved chats by title and by the visible
+text of their messages. When a message matches, it returns that message's text,
+who sent it, and when, together with a link that opens the chat at that message.
+Pico answers with a short citation whose chat title is the link — for example,
+*You asked in Weekly Review* — so you can click straight through. As before,
+searching matches text literally and does not use the document search index.
+
+You can narrow a search:
+
+- **By who asked.** Ask where *you* raised something and Pico requires a
+  matching **user** message, so a chat whose title contains the term but whose
+  messages do not is left out. Finding an **assistant** answer works the same
+  way.
+- **By chat group.** Limit the search to a single group of chats by naming the
+  group.
+
+Reading and relaying are unchanged; only search gained message-level matches
+and these filters.
 
 ## Relay a message to another chat
 
@@ -101,6 +127,12 @@ your current work takes precedence. Without a default model set in
   as reference in another chat.
 - **No document index.** Searching other chats matches text literally; it does
   not use the document search index or embeddings.
+- **Archived and deleted chats are out of reach.** Search skips an archived chat
+  unless you explicitly ask to include archived chats, and an archived chat can
+  never be read from or relayed to while it stays archived — restore it first.
+  A deleted chat is never listed, searched, read, or written. You archive and
+  restore chats in Web Chat, or through the [Conversations
+  API](../../reference/conversations/conversations-api.md).
 
 ## Verify it worked
 
@@ -128,6 +160,11 @@ your current work takes precedence. Without a default model set in
   continued the source chat and Pico skipped the late reply.
   **Fix:** Set a default model, and let the destination finish before you keep
   typing.
+- **Symptom:** The model cannot find or reach a chat you know exists.
+  **Cause:** The chat is archived, so it is left out of search and cannot be
+  read or relayed to, or you are signed in as someone other than its owner.
+  **Fix:** Restore the chat in Web Chat, or ask Pico to include archived chats
+  when it searches; make sure you are signed in as the chat's owner.
 - **Symptom:** A **Read-only tools** role can read other chats but cannot relay.
   **Cause:** Relaying is a write, which a read-only policy withholds.
   **Fix:** Switch the role to a **Custom** policy and allow **Send to Chat**, or

@@ -67,6 +67,7 @@ A conversation's `version` moves only when its name changes; its `last_modified_
   "metadata": {},
   "current_item_id": null,
   "pinned": false,
+  "archived": false,
   "group_id": null,
   "forked_from_conversation_id": null,
   "settings": {}
@@ -77,6 +78,7 @@ A conversation's `version` moves only when its name changes; its `last_modified_
 - `settings` holds the web UI's per-chat settings and is opaque to the server.
 - `metadata` is a flat map of strings.
 - Nullable fields (`current_item_id`, `group_id`, `forked_from_conversation_id`) are always present, as `null` when unset.
+- `archived` is a boolean. An archived conversation stays stored but is excluded from [cross-chat](../../user-guide/webui/work-across-chats.md) search, reads, and sends; set `archived` back to `false` to restore it. Archiving is not deletion — the chat and its items are kept. Set it with [Update a conversation](#update-a-conversation).
 
 ### Conversation item (message)
 
@@ -155,13 +157,22 @@ To fork another chat, send `fork_from` with the source `conversation_id`, the `i
 
 ### Update a conversation
 
-A partial update: an omitted field stays, and `null` clears it. `settings` is patched per key, where a `null` value removes that key. Accepts `name`, `pinned`, `group_id`, `current_item_id`, `settings`, `metadata`, and `if_version`.
+A partial update: an omitted field stays, and `null` clears it. `settings` is patched per key, where a `null` value removes that key. Accepts `name`, `pinned`, `archived`, `group_id`, `current_item_id`, `settings`, `metadata`, and `if_version`.
 
 ```bash
 curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d \
   -H "Authorization: Bearer $PICO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "name": "Renamed chat", "pinned": true }'
+```
+
+Archive a chat by sending `archived: true`, and restore it with `archived: false`:
+
+```bash
+curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d \
+  -H "Authorization: Bearer $PICO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "archived": true }'
 ```
 
 ### Delete a conversation
