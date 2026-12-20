@@ -34,7 +34,7 @@ When you leave `Custom instructions` unset, a new chat copies the server's [defa
 2. If **Thinking** appears, choose how much effort the model should spend reasoning, or leave **Model default** selected. The choices depend on the model.
 3. Under **Search**, choose how far Pico should look. If only one source is available, the menu says **Document search** or **Web search**. Web Chat remembers this choice for the conversation.
 
-   - **Auto** (default) can stop early for a simple fact when two sites agree. It looks further for comparisons or weak matches and reads nearby passages when a document needs context.
+   - **Auto** (default) plans web searches based on your question. For news and comparisons, it looks for other sources that support the answer. For documents, it reads nearby passages when a match needs context.
    - **Quick** focuses on the closest passages or makes one web query and reads up to two pages. Try it for a single fact.
    - **Thorough** can follow references in your documents and checks web results for corroboration. Allow more time for comparisons and exceptions.
 
@@ -46,7 +46,7 @@ You can change **Thinking** and **Search** independently. Choosing a depth leave
 2. If you need more detail, choose **Search deeper** when it appears. Pico retries the question once with **Thorough** for the original source. For an answer that used both sources, the retry searches only your documents. Your chat's search setting stays the same.
 3. Use **Previous version** and **Next version** below the answer to compare the two replies.
 
-**Search deeper** can appear after **Quick** or when **Auto** stopped early. Pico hides it when a deeper retry is unavailable or would send private information to the web. If you see **Web search was limited** or **Thorough web search was limited**, Pico reached a request or provider limit. Check the cited sources or ask a narrower follow-up.
+**Search deeper** can appear after **Quick** or when **Auto** runs a quick lookup. Pico hides it when a deeper retry is unavailable or would send private information to the web. If you see **Web search was limited** or **Thorough web search was limited**, Pico reached a request or provider limit. Check the cited sources or ask a narrower follow-up.
 
 ## Start from Explore Pico
 

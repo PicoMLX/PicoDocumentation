@@ -347,7 +347,7 @@ With `search-v1`, `auto` is the default. An unsupported depth returns `400`. Wit
 
 | Depth | Documents | Web |
 | --- | --- | --- |
-| `auto` | Expand the first matches when the question or evidence calls for it. | For a simple fact, start with up to two pages and expand if they disagree or lack evidence. News and comparisons use broader searches immediately. |
+| `auto` | Expand the first matches when the question or evidence calls for it. | Plan queries by topic. By default, check for corroboration on news and comparisons. |
 | `quick` | Look up the closest passages. | Make one provider request and read up to two pages. Skip the corroboration pass. |
 | `thorough` | Expand context and follow references when available. | Request a corroboration check even for ordinary lookups. |
 
