@@ -1,25 +1,26 @@
 ---
 name: pico-server-documents
-description: "Set up private document search in Pico AI Server. Choose On This Mac, PostgreSQL, or Qdrant, index a person's folders, or diagnose missing search results and citations."
+description: "Set up and troubleshoot Pico document search on this Mac or a paired Mac. Explain which private folders and shared libraries a person can search and how to check citations."
 keywords:
-  - Documents settings
+  - Document Libraries
   - search_documents
-  - On This Mac
+  - My Documents
+  - Link Folder
+  - Shared Libraries
+  - Last scan
+  - document Mac
   - Nemotron
-  - MiniLM
-  - pgvector
-  - Qdrant
-  - private folders
+  - SyncRAG
   - document citations
 ---
 
-# Search a person's documents
+# Search private and shared documents
 
-- Turn on **Settings → Accounts → Require Sign-In** and enable a human account. In **Settings → Documents**, choose one backend, enter any connection details and select **Enable Search**.
-- **On This Mac** is the default. It uses Nemotron 3.5 Embed 1B (3.1 GB) for text, images and scanned PDF pages. **PostgreSQL + pgvector** and **Qdrant** 1.20 or later use Nemotron 3 Embed 1B (2.3 GB) for text. PostgreSQL needs permission to create schemas. Allow network access to download a missing model.
-- Check **Active** and **Embedding model** before suggesting a change. Older indexes can still use MiniLM. **Rebuild and Activate** applies the selected backend and its model only after a successful rebuild.
-- Under **Private Folders**, select the **Pico user** and choose **Link Folder…** to index an existing folder for that account. Pico also syncs the account's personal folder. Wait for **Folder sync is up to date.**
-- Sign in as the same person and ask a tool-capable model to search for a passage and cite its file. The read-only `search_documents` tool returns matching passages with source paths and available page, sheet, or slide references. Each request searches the signed-in person's index. Pass a passage's `document_id` to search only that file, or omit it to search everything.
-- If the role uses a **Custom** policy, allow **Search Documents** in **Settings → Tools → Server Tools → Role permissions** after enabling the database. The **Read-only tools** policy includes it.
+- Turn on **Settings → Accounts → Require Sign-In** and enable a human account. In **Settings → Documents → Document Libraries**, set **Process documents on** to **This Mac**, choose **Enable Search…**, then **Build Index**. Check that **Search** shows **On This Mac**. The first download of Nemotron 3.5 Embed 1B (3.1 GB) needs internet access.
+- Before switching to a paired document Mac, explain that it receives files from enabled libraries, changes and queries, and stores extracted text, embeddings and citation details. Choose a trusted Mac under **Process documents on**, select **Switch to Document Mac…**, and confirm with **Build Index**.
+- Under **Private Folders**, select the **Pico user**. Pico automatically indexes **My Documents**. The rest of the personal folder stays outside search. Choose **Show in Finder** to locate **My Documents** or **Link Folder…** to include another folder read-only. Check **Last scan** and choose **Rescan** to check for changes.
+- Under **Shared Libraries**, choose **Add Shared Library…** and review **Who can search** before choosing **Share Library**. People in that audience can search all supported files in the folder, including future additions.
+- Sign in as the person and ask a tool-capable model to find a known phrase and cite the file. Check the cited file and page or section against the original. The read-only `search_documents` tool searches that person's private folders and permitted shared libraries. Pass a returned `document_id` to narrow a search to one file.
+- For a **Custom** role policy, allow **Search Documents** under **Settings → Tools → Server Tools → Role permissions**. The **Read-only tools** policy includes it.
 
 [Search Your Documents](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/documents/search-your-documents.md)
