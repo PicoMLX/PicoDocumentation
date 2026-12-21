@@ -402,6 +402,12 @@ Show **Search deeper** only on a finished answer when the source reports `can_de
 
 For a mixed answer, retry only the document tool. Once private document evidence arrives, Pico blocks further native web lookups for that question. Clients that run tools themselves must keep document text, filenames and derived queries out of web requests.
 
+### Combined document and web answers {#combined-answers}
+
+When a new, signed-in Responses request negotiates `search-v1` and preapproves both `search_documents` and `search_web`, Pico plans the searches on the server instead of leaving each call to the model. It derives the queries from the latest question, validates the public query, retrieves public evidence before private evidence, and rechecks access before each call. The response reports the real tool calls, results, and annotations, and `pico_search.results` carries the `documents` entry, the `web` entry, or both. A request that runs the tools itself keeps the existing client loop.
+
+Pico does not synthesize an answer it cannot support. If a planned source is unavailable, the caller's access to it changed, or the public part of the question cannot be separated from private context, the model asks for a narrower, standalone question or answers from documents alone rather than inventing a result. Compact citation labels that Pico never issued are dropped from the answer before it is returned; a label that remains still only identifies a source, so check the source to judge whether it supports the claim.
+
 ## Limit tool calls
 
 `max_tool_calls` limits how many times Pico can run tools and return their results to the model in one request. Several parallel calls in one pass count once. Retrying a call the parser rejected also uses a pass. A turn that pauses for approval or a client function result ends that request.

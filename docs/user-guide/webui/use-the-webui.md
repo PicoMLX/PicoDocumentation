@@ -40,6 +40,8 @@ When you leave `Custom instructions` unset, a new chat copies the server's [defa
 
 You can change **Thinking** and **Search** independently. Choosing a depth leaves the model free to answer without searching. To ask for a search, name the [document library](../documents/search-your-documents.md) or ask for public web sources. Depth never turns on a tool. [Web search](../enable-built-in-tools.md) sends queries to an external provider. Keep private details out of questions you want to send to the web.
 
+When a question needs both your documents and the web, Auto can search each source and cite both in one answer. If Pico cannot get the evidence an answer needs — a source is unavailable, your library access changed, or it cannot look up the public part of your question without revealing private details — it asks you to narrow the question or answers from your documents alone instead of guessing.
+
 ## Check sources and search deeper
 
 1. Select a linked label such as `[W1]` in the answer to open the cited web page. Below the answer, check the site names, cited files and any page numbers or sections. If the answer cites more than three sources, use the button below the list to see the rest.
