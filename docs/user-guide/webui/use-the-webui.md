@@ -40,7 +40,16 @@ When you leave `Custom instructions` unset, a new chat copies the server's [defa
 
 You can change **Thinking** and **Search** independently. Choosing a depth leaves the model free to answer without searching. To ask for a search, name the [document library](../documents/search-your-documents.md) or ask for public web sources. Depth never turns on a tool. [Web search](../enable-built-in-tools.md) sends queries to an external provider. Keep private details out of questions you want to send to the web.
 
-When a question needs both your documents and the web, Auto can search each source and cite both in one answer. If Pico cannot get the evidence an answer needs — a source is unavailable, your library access changed, or it cannot look up the public part of your question without revealing private details — it asks you to narrow the question or answers from your documents alone instead of guessing.
+When a question needs both your documents and the web, **Auto** can search each source and cite both in one answer. If a source is unavailable or your access changes, Pico may ask you to narrow the question or answer from your documents alone.
+
+## Review a web query
+
+When you’re signed in and both searches are enabled, Pico may ask **Search the web for this?** if it needs help separating a public question from private details. For example, you might want to check whether Eurostar allows the bike on your receipt.
+
+1. Review the suggested query or enter one if the field is blank. Keep it public, such as `Eurostar assembled bicycle policy`. Leave out your name, receipt number and other private details.
+2. Choose **Search and continue** to send the text in the field to the search provider. Pico makes one web query, reads up to two pages, then searches your documents to answer the original question. Choose **Documents only** to skip the web lookup.
+
+The choice applies to this answer. **Search deeper** stays hidden for answers you confirm this way. If the prompt expires after 10 minutes or you reload the page, regenerate the original reply to start again.
 
 ## Check sources and search deeper
 

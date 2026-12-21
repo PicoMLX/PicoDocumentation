@@ -15,6 +15,8 @@ keywords:
   - Document search
   - Web search
   - Search deeper
+  - Search and continue
+  - Documents only
 ---
 
 # Use Pico Web Chat
@@ -24,7 +26,7 @@ keywords:
 - Select the model name in the composer for response settings, even with a fixed model. **Thinking** depends on model support. **Search** covers enabled sources. With one source the label is **Document search** or **Web search**. The choice stays with the chat and leaves tool access unchanged.
 - **Auto** adapts to the question. **Quick** checks nearby matches or makes one web query and reads up to two pages. **Thorough** can follow document references and checks web sources for corroboration. Web queries leave the Mac. Provider limits still apply.
 - Select a linked label like `[W1]` to open the cited web page or review the sources below the answer.
-- On **Auto**, a question that needs both sources can search your documents and the web and cite each. When Pico cannot get required evidence — a source is unavailable, library access changed, or the public part cannot be asked without revealing private details — it asks you to narrow the question or answers from documents alone instead of guessing.
+- **Auto** can combine document and web results. When **Search the web for this?** appears, enter or edit a public query and remove any private details. Choose **Search and continue** to send that query to the provider once, then search documents. **Documents only** skips the web. Both choices keep the original question. If the choice expires, regenerate the reply.
 - When available, **Search deeper** retries once with **Thorough** for the original source. Mixed answers retry only the document search. The chat preference stays the same. Choose **Previous version** to see the original reply.
 - Images need a vision-capable model, and audio needs an audio-capable model. For a PDF, Web Chat normally extracts text. Enable **Parse PDF as image** with a vision model when the visual layout matters.
 - Under **Personalization**, **Custom instructions** supplies instructions for new chats. Otherwise Web Chat copies the current server default into each new chat. **Start new chats without instructions** starts them blank.

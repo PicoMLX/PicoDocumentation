@@ -20,6 +20,7 @@ A signed-in client can [attach a generation request to a stored chat](./conversa
 | `model` | string | No | Falls back to the default model set in **Web Chat** settings if omitted. With no default set, the request returns `400` |
 | `stream` | boolean | No | `true` enables `text/event-stream` |
 | `pico_search_depth` | string | No | With the [Pico search extension](#search-depth), select `auto`, `quick`, or `thorough` for supported document and web searches |
+| `pico_search_confirmation` | object | No | Return a [one-time search decision](#search-confirmation) for the original question |
 | `max_output_tokens` | integer | No | Maps to the server max-completion setting |
 | `reasoning.effort` | string | No | `none` and `low` map to reasoning off |
 | `tools` | array | No | Function tools are bridged into the Pico tool format. One `mcp` entry can opt into Pico's own tools — see [Pico tools over MCP](#pico-tools-over-mcp). One `file_search` entry searches your uploaded [vector stores](#search-uploaded-files-file_search) |
@@ -406,7 +407,61 @@ For a mixed answer, retry only the document tool. Once private document evidence
 
 When a new, signed-in Responses request negotiates `search-v1` and preapproves both `search_documents` and `search_web`, Pico plans the searches on the server instead of leaving each call to the model. It derives the queries from the latest question, validates the public query, retrieves public evidence before private evidence, and rechecks access before each call. The response reports the real tool calls, results, and annotations, and `pico_search.results` carries the `documents` entry, the `web` entry, or both. A request that runs the tools itself keeps the existing client loop.
 
-Pico does not synthesize an answer it cannot support. If a planned source is unavailable, the caller's access to it changed, or the public part of the question cannot be separated from private context, the model asks for a narrower, standalone question or answers from documents alone rather than inventing a result. Compact citation labels that Pico never issued are dropped from the answer before it is returned; a label that remains still only identifies a source, so check the source to judge whether it supports the claim.
+If Pico cannot separate the public query from private details, it can ask for clarification before searching. If a required source is unavailable or access changes, Pico can report missing evidence or answer from documents alone. Pico drops compact citation labels it never issued. Check each cited source to see whether it supports the claim.
+
+### Web search confirmation {#search-confirmation}
+
+To offer a choice when Pico needs clarification, send `X-Pico-Extensions: search-v1, search-confirmation-v1` on both requests. This option keeps automatic searches enabled for questions Pico can separate. With `search-v1` alone, clients still receive the clarification as text.
+
+This example preapproves both tools. A public query can reach an external search provider on the first request. Use a signed-in account with access to both tools and a tool-capable default model.
+
+```bash
+curl --fail-with-body http://127.0.0.1:7426/v1/responses \
+  -H "Authorization: Bearer $PICO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-Pico-Extensions: search-v1, search-confirmation-v1" \
+  -d '{
+    "input": "Could the bike in my purchase receipt go on Eurostar as it is? See what their latest online policy says about assembled bicycles.",
+    "pico_search_depth": "auto",
+    "tools": [{
+      "type": "mcp", "server_label": "pico", "server_url": "http://127.0.0.1:7426/mcp",
+      "allowed_tools": ["search_documents", "search_web"], "require_approval": "never"
+    }]
+  }'
+```
+
+Offer the choice only if the completed response has a top-level `pico_search_confirmation` object. In a stream, check the `response` on `response.completed`. Never infer a decision from assistant text. An example response fragment follows.
+
+```json
+{
+  "pico_search_confirmation": {
+    "id": "3896da92-443c-45fc-84b0-4f3c5197eb1b",
+    "expires_at": 1798108800,
+    "suggested_query": "Eurostar policy on transporting assembled bicycles"
+  }
+}
+```
+
+Show `suggested_query` as editable text. Leave the field blank if Pico omits it. Wait for the user to choose. Repeat the original request with the same account, [stored chat](./conversations/conversations-api.md#use-a-stored-chat-in-a-generation-request) if any, model, input and depth. Keep both tools preapproved. Leave the clarification out of `input`.
+
+For **Search and continue**, add the following field to the original body. Use the UUID from `pico_search_confirmation.id` and the text the user approved. With the OpenAI Python SDK, include this field alongside `pico_search_depth` in `extra_body`.
+
+```json
+{
+  "pico_search_confirmation": {
+    "id": "3896da92-443c-45fc-84b0-4f3c5197eb1b",
+    "action": "search",
+    "query": "Eurostar assembled bicycle policy"
+  }
+}
+```
+
+- `search` requires a single line of 1–180 UTF-8 bytes after trimming. Pico rejects the original question as the query, along with control characters, invisible formatting and some sensitive patterns such as email addresses. Have the user remove private details before approving. Pico sends the exact trimmed query for one **Quick** web lookup, reads up to two result pages and then searches documents at the requested depth.
+- For **Documents only**, set `action` to `"documents_only"` and omit `query` entirely. Pico skips the web lookup.
+
+Pico rechecks access to both tools before answering the original question. Confirmed turns report `can_deepen: false` for each source used. Keep the confirmation out of saved conversation items and later requests.
+
+The ID works once, for up to 10 minutes. `expires_at` gives the deadline in Unix seconds. Restarting the server clears pending IDs. An invalid, expired or reused decision returns `400`, as does sending a decision without both extensions. Ask the user to regenerate the original reply to start again.
 
 ## Limit tool calls
 

@@ -12,6 +12,7 @@ keywords:
   - file_search
   - citation annotations
   - pico_search_depth
+  - pico_search_confirmation
 ---
 
 # Call the Responses API
@@ -19,7 +20,9 @@ keywords:
 - Read `file_citation` and `url_citation` from `annotations` on assistant `output_text` parts. In a stream, use `response.output_text.annotation.added` and reconcile with the final part. A SyncRAG file ID identifies a source for display within that answer. It grants no file access.
 - Check `GET /props` for `pico_extensions.search` version 1 and the advertised `sources`. Send `X-Pico-Extensions: search-v1` and `pico_search_depth` (`auto`, `quick`, or `thorough`) for authorized searches. Standard citations need no header.
 - Read `pico_search.results.documents` and `pico_search.results.web` when present. Both report actual depth and retry eligibility. Documents can include citation details. Web results include provider and page request counts and can report a limit. Retry once only if `can_deepen` is true. Keep document evidence out of web queries.
-- On a new, signed-in request that negotiates `search-v1` and preapproves both `search_documents` and `search_web`, Pico plans and runs the searches on the server, retrieving public evidence before private evidence and rechecking access each time. It will not synthesize an answer it cannot support: when a source is unavailable, access changed, or the public part cannot be separated from private context, the model asks for a narrower standalone question or answers from documents alone. A client that runs the tools itself keeps the existing loop.
+- With a signed-in account, `search-v1` and both `search_documents` and `search_web` preapproved, Pico can plan a combined answer. It retrieves public evidence before documents and rechecks access each time. A client that runs the tools itself keeps its existing loop.
+- For an editable web query when clarification is needed, send `X-Pico-Extensions: search-v1, search-confirmation-v1`. Act only on top-level `pico_search_confirmation` in a completed response. Show the optional `suggested_query` for review. Wait for a user decision.
+- Repeat the original request with both extensions and add `pico_search_confirmation` containing its `id`, `action: "search"` and the exact approved `query` (1–180 UTF-8 bytes), or `action: "documents_only"` and no query. The first makes one Quick web lookup before documents. The second skips web search. Never save or replay the decision. IDs work once, for up to 10 minutes or until a server restart.
 - For web citations, link the exact span of each `url_citation` to its URL. A label such as `[W1]` applies to that answer only. Keep the original text for history and leave unannotated numbers as text.
 
 - Use `POST /v1/responses` with a string or list of input items. To send an image, include an `input_image` content part with `image_url` set to a reachable image URL or a data URL, and use a vision-capable model.
