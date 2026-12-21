@@ -11,7 +11,7 @@ Pico AI Server exposes OpenAI-compatible **Files** and **Vector Stores** APIs so
 - A request for a file or store owned by another account returns `404`. Accounts never see each other's uploads or stores.
 - Install the `nvidia/Nemotron-3.5-Embed-1B-BF16` embedding model so stores can be indexed, and install a local chat model to answer with `file_search`.
 
-Uploads and stores persist separately from chat attachments and from the [personal document folders](../../user-guide/documents/search-your-documents.md) used by the `search_documents` tool. They use their own local PicoCore indexes, separate from the per-account index behind `search_documents`.
+Uploads and stores persist separately from chat attachments and from the [document libraries](../../user-guide/documents/search-your-documents.md) used by `search_documents`. They use their own local PicoCore indexes. See [Citations](../openresponses-api.md#citations) for how to identify a file in an answer.
 
 ## Files API
 

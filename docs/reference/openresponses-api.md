@@ -19,6 +19,7 @@ A signed-in client can [attach a generation request to a stored chat](./conversa
 | `instructions` | string | No | Replaces the server's default system prompt. Send an empty string to opt out of the default |
 | `model` | string | No | Falls back to the default model set in **Web Chat** settings if omitted. With no default set, the request returns `400` |
 | `stream` | boolean | No | `true` enables `text/event-stream` |
+| `pico_search_depth` | string | No | With the [Pico search extension](#search-depth), select `auto`, `quick`, or `thorough` for supported document and web searches |
 | `max_output_tokens` | integer | No | Maps to the server max-completion setting |
 | `reasoning.effort` | string | No | `none` and `low` map to reasoning off |
 | `tools` | array | No | Function tools are bridged into the Pico tool format. One `mcp` entry can opt into Pico's own tools — see [Pico tools over MCP](#pico-tools-over-mcp). One `file_search` entry searches your uploaded [vector stores](#search-uploaded-files-file_search) |
@@ -93,6 +94,7 @@ The stream uses `text/event-stream`. Each server-sent event names its type on th
 | `response.content_part.added` / `.done` | A content part within an output item opened or closed. |
 | `response.output_text.delta` | A chunk of answer text. Concatenate the `delta` values to rebuild the answer. |
 | `response.output_text.done` | The answer text for the current content part is complete. |
+| `response.output_text.annotation.added` | A citation for the answer. Use `output_index`, `content_index`, and `annotation_index` to place `annotation` in the response. |
 | `response.reasoning_text.delta` | A chunk of the model's reasoning (thinking), for models that emit it. |
 | `response.reasoning_text.done` | The reasoning text is complete. |
 | `response.function_call_arguments.delta` / `.done` | Streamed arguments for a function (tool) call. |
@@ -232,6 +234,173 @@ curl --fail-with-body http://127.0.0.1:7426/v1/responses \
     "include": ["file_search_call.results"]
   }'
 ```
+
+## Citations
+
+Every client can read OpenAI-compatible citations in `output[].content[].annotations` on an assistant message's `output_text` part. No extension header is required. Check all output items because tool calls and reasoning can precede the message.
+
+The annotation types identify the source and its position in `text`. Positions count Unicode code points from zero in the original text, before rendering Markdown.
+
+| Type | Fields | Meaning |
+| --- | --- | --- |
+| `file_citation` | `file_id`, `filename`, `index` | A document or uploaded file. `index` points to the start of the citation label. |
+| `url_citation` | `url`, `title`, `start_index`, `end_index` | A link to a page returned by Pico's web search. The range includes the start and excludes the end. |
+
+For example, this answer cites a document in a shared library.
+
+```json
+{
+  "type": "output_text",
+  "text": "The badge is violet. [Team/onboarding.txt]",
+  "annotations": [
+    {"type": "file_citation", "file_id": "file-syncrag-39078edf-77b4-42ab-ab17-e833970b7991", "filename": "onboarding.txt", "index": 21}
+  ]
+}
+```
+
+For `search_documents`, `file_id` identifies the file within the answer. It cannot download the document or authorize another search. For [uploaded files](#search-uploaded-files-file_search), the citation uses the Files API ID.
+
+An empty array means Pico found no matching citations in the answer. A match identifies a source returned during that request. Check the source to judge whether it supports the claim. During streaming, use the final content part to reconcile any citations already received as events.
+
+With [search depth](#search-depth) enabled for the web, Pico can issue labels such as `[W1]` for the model to cite. Link only the exact text span of a `url_citation` to its `url`. Each appearance can have its own annotation. Keep the original text unchanged in history so the offsets still match.
+
+```json
+{
+  "type": "output_text",
+  "text": "Read the guide [W1].",
+  "annotations": [{
+    "type": "url_citation",
+    "url": "https://example.org/guide",
+    "title": "Guide",
+    "start_index": 15,
+    "end_index": 19
+  }]
+}
+```
+
+Labels apply only to one answer. Leave unmatched labels and plain numbers such as `[1]` as text. Never infer a URL from the position of a result in the list.
+
+## Search depth
+
+Web Chat detects support automatically. Other clients can request the same controls on `POST /v1/responses`. Set `PICO_API_KEY` to a signed-in user's API key and check the server's capabilities.
+
+```bash
+curl --fail-with-body http://127.0.0.1:7426/props \
+  -H "Authorization: Bearer $PICO_API_KEY"
+```
+
+Look for this entry in the response.
+
+```json
+{"pico_extensions":{"search":{"version":1,"sources":["documents","web"],"depths":["auto","quick","thorough"],"default_depth":"auto"}}}
+```
+
+If the entry is absent, omit the extension header and depth field. Check `sources` for each tool you offer. Some servers advertise only `documents`. A single preference covers `search_documents` for `documents` and `search_web` for `web`. Hosted `file_search` keeps its own behavior. The extension grants no tool permissions.
+
+The following example uses the [sample onboarding file](../user-guide/documents/search-your-documents.md#try-it-now) and a tool-capable default model. It allows only `search_documents` to run and approves that read for this request.
+
+```bash
+curl --fail-with-body http://127.0.0.1:7426/v1/responses \
+  -H "Authorization: Bearer $PICO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-Pico-Extensions: search-v1" \
+  -d '{
+    "input": "What color badge does onboarding.txt mention? Cite the file.",
+    "pico_search_depth": "auto",
+    "tool_choice": "required",
+    "tools": [{
+      "type": "mcp", "server_label": "pico", "server_url": "http://127.0.0.1:7426/mcp",
+      "allowed_tools": ["search_documents"], "require_approval": "never"
+    }]
+  }'
+```
+
+With the OpenAI Python SDK, set `PICO_MODEL` to an installed chat model ID. Use `extra_headers` and `extra_body` for the Pico fields. Remove those two arguments to read standard annotations alone.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:7426/v1", api_key=os.environ["PICO_API_KEY"])
+answer = client.responses.create(
+    model=os.environ["PICO_MODEL"],
+    input="What color badge does onboarding.txt mention? Cite the file.",
+    tools=[{
+        "type": "mcp", "server_label": "pico", "server_url": "http://127.0.0.1:7426/mcp",
+        "allowed_tools": ["search_documents"], "require_approval": "never",
+    }],
+    tool_choice="required",
+    extra_headers={"X-Pico-Extensions": "search-v1"},
+    extra_body={"pico_search_depth": "auto"},
+)
+for item in answer.output:
+    if item.type == "message":
+        for part in item.content:
+            if part.type == "output_text":
+                print(part.text, part.annotations)
+print(getattr(answer, "pico_search", None))
+```
+
+To try public web search, first confirm that `sources` includes `web`. In either example, set `allowed_tools` to `["search_web"]` and change the input to `"Find the official Swift language guide and cite the link."` The example approves the lookup automatically. Web queries leave the Mac.
+
+With `search-v1`, `auto` is the default. An unsupported depth returns `400`. Without the header, Pico ignores `pico_search_depth` and uses its configured search behavior.
+
+| Depth | Documents | Web |
+| --- | --- | --- |
+| `auto` | Expand the first matches when the question or evidence calls for it. | Plan queries by topic. By default, check for corroboration on news and comparisons. |
+| `quick` | Look up the closest passages. | Make one provider request and read up to two pages. Skip the corroboration pass. |
+| `thorough` | Expand context and follow references when available. | Request a corroboration check even for ordinary lookups. |
+
+For `auto` and `thorough`, native web searches share a budget of eight distinct page reads and up to seven TinySearch requests for one generation. Without a TinySearch key, Pico uses DuckDuckGo. It allows one initial query and at most one targeted follow-up after a successful lookup. Provider retries consume the same budget. HTTP redirects within a request count as part of that request.
+
+When resuming an approval or client function, include the tool history. If Pico already ran `search_web` for that question, the continuation cannot make another native web lookup, even if the first one failed. A pending approval alone consumes no budget. A new user message starts a fresh budget.
+
+After a successful document search, the response object includes `pico_search`. In a stream, read it on the terminal event's `response`. This example assumes the cited message is the third output item.
+
+```json
+{
+  "pico_search": {
+    "requested_depth": "auto",
+    "results": {
+      "documents": {
+        "actual_depth": "quick",
+        "can_deepen": true,
+        "citation_details": [{
+          "file_id": "file-syncrag-39078edf-77b4-42ab-ab17-e833970b7991",
+          "output_index": 2, "content_index": 0, "annotation_index": 0
+        }]
+      }
+    }
+  }
+}
+```
+
+- `actual_depth` reports the deepest completed operation. A scoped lookup, a tool limit, an image, or incomplete results can prevent expansion. In that case, `limited_by` can be `"source_limitation"`.
+- `citation_details` can add `page` or `section`. Match each entry to `output[output_index].content[content_index].annotations[annotation_index]` and check `file_id`. See [saving citations in conversation items](./conversations/conversations-api.md#saved-citations).
+
+A successful web lookup adds `results.web`. A mixed response can contain both source entries. Here a web-only request finished with room to expand.
+
+```json
+{
+  "pico_search": {
+    "requested_depth": "quick",
+    "results": {
+      "web": {
+        "actual_depth": "quick",
+        "can_deepen": true,
+        "search_requests": 1,
+        "page_requests": 2
+      }
+    }
+  }
+}
+```
+
+`search_requests` and `page_requests` count attempts during this response, including failures. An optional `limited_by` of `provider_limit` or `request_budget` means the provider cap or shared request budget constrained the search. Read URL citations from the answer's standard `annotations`.
+
+Show **Search deeper** only on a finished answer when the source reports `can_deepen: true`. Retry the original question once with `thorough` and only that tool. Keep approvals and the chat preference unchanged. A thorough request that returned a quick result cannot trigger another retry.
+
+For a mixed answer, retry only the document tool. Once private document evidence arrives, Pico blocks further native web lookups for that question. Clients that run tools themselves must keep document text, filenames and derived queries out of web requests.
 
 ## Limit tool calls
 

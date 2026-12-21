@@ -10,9 +10,16 @@ keywords:
   - server_label
   - OpenAI Responses
   - file_search
+  - citation annotations
+  - pico_search_depth
 ---
 
 # Call the Responses API
+
+- Read `file_citation` and `url_citation` from `annotations` on assistant `output_text` parts. In a stream, use `response.output_text.annotation.added` and reconcile with the final part. A SyncRAG file ID identifies a source for display within that answer. It grants no file access.
+- Check `GET /props` for `pico_extensions.search` version 1 and the advertised `sources`. Send `X-Pico-Extensions: search-v1` and `pico_search_depth` (`auto`, `quick`, or `thorough`) for authorized searches. Standard citations need no header.
+- Read `pico_search.results.documents` and `pico_search.results.web` when present. Both report actual depth and retry eligibility. Documents can include citation details. Web results include provider and page request counts and can report a limit. Retry once only if `can_deepen` is true. Keep document evidence out of web queries.
+- For web citations, link the exact span of each `url_citation` to its URL. A label such as `[W1]` applies to that answer only. Keep the original text for history and leave unannotated numbers as text.
 
 - Use `POST /v1/responses` with a string or list of input items. To send an image, include an `input_image` content part with `image_url` set to a reachable image URL or a data URL, and use a vision-capable model.
 - Set top-level `instructions` to override the server default. An empty string opts out. With `stream: true`, keep `response.output_text` and `response.reasoning_text` events separate.

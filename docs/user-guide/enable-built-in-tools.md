@@ -39,6 +39,12 @@ Tools that read personal data or need a system permission stay **off until you t
 
 Turn these on only when you want them. Turning one on asks macOS for the matching permission: location for Weather, Apple Music for Music.
 
+## Control web search in Web Chat
+
+Select the model name and look for **Search** or **Web search**. Leave **Auto** selected for everyday questions. Choose **Quick** for one lookup or **Thorough** to check more sources when available. The [search setting](./webui/use-the-webui.md#choose-how-pico-answers) applies to the current chat. It leaves tool permissions and approval requirements in place.
+
+Web queries go to an external search provider. Without a TinySearch key, Pico uses DuckDuckGo and limits a search to one initial query and at most one follow-up after a successful lookup. **Thorough** respects this limit. If you need to keep a question private, turn off web tools before asking it.
+
 ## Use skills in chat
 
 With **Skills** enabled, a tool-capable model can load instructions from `SKILL.md` files. Pico uses bundled skills, skills you install, and skills exported by PicoXcodeBridge. Enabled MCP servers can supply standalone skills and skills linked to their tools.

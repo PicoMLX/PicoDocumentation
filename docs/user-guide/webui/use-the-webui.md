@@ -17,7 +17,7 @@ Open `http://127.0.0.1:7426/` on the server Mac. While the first chat model down
 
 2. Start from the **Explore Pico** landing screen or use `New chat`.
 3. Use the conversation sidebar to search, rename, delete, or stop a conversation.
-4. Pick a model from the model selector.
+4. If the server allows model switching, pick a model from the model selector.
    Look under **Loaded models**, **Favorites**, or **Local models**. Each group appears when it has entries.
 5. Enter your question in the composer and send it.
 6. Attach files when needed.
@@ -27,6 +27,26 @@ Open `http://127.0.0.1:7426/` on the server Mac. While the first chat model down
    The current sections are `General`, `Personalization` (where `Custom instructions` lives), `Connections`, `Data`, and `Advanced`.
 
 When you leave `Custom instructions` unset, a new chat copies the server's [default system prompt](../getting-started/default-system-prompt.md) in as its first system message, and the `Custom instructions` field shows that default as its placeholder. Turn on `Start new chats without instructions` to start new chats blank instead. A later change to the server default reaches new chats only.
+
+## Choose how Pico answers
+
+1. In the message composer, select the model name. Even if the server uses a fixed model, you can open this menu when the model or server offers response settings.
+2. If **Thinking** appears, choose how much effort the model should spend reasoning, or leave **Model default** selected. The choices depend on the model.
+3. Under **Search**, choose how far Pico should look. If only one source is available, the menu says **Document search** or **Web search**. Web Chat remembers this choice for the conversation.
+
+   - **Auto** (default) plans web searches based on your question. For news and comparisons, it looks for other sources that support the answer. For documents, it reads nearby passages when a match needs context.
+   - **Quick** focuses on the closest passages or makes one web query and reads up to two pages. Try it for a single fact.
+   - **Thorough** can follow references in your documents and checks web results for corroboration. Allow more time for comparisons and exceptions.
+
+You can change **Thinking** and **Search** independently. Choosing a depth leaves the model free to answer without searching. To ask for a search, name the [document library](../documents/search-your-documents.md) or ask for public web sources. Depth never turns on a tool. [Web search](../enable-built-in-tools.md) sends queries to an external provider. Keep private details out of questions you want to send to the web.
+
+## Check sources and search deeper
+
+1. Select a linked label such as `[W1]` in the answer to open the cited web page. Below the answer, check the site names, cited files and any page numbers or sections. If the answer cites more than three sources, use the button below the list to see the rest.
+2. If you need more detail, choose **Search deeper** when it appears. Pico retries the question once with **Thorough** for the original source. For an answer that used both sources, the retry searches only your documents. Your chat's search setting stays the same.
+3. Use **Previous version** and **Next version** below the answer to compare the two replies.
+
+**Search deeper** can appear after **Quick** or when **Auto** runs a quick lookup. Pico hides it when a deeper retry is unavailable or would send private information to the web. If you see **Web search was limited** or **Thorough web search was limited**, Pico reached a request or provider limit. Check the cited sources or ask a narrower follow-up.
 
 ## Start from Explore Pico
 
@@ -62,6 +82,8 @@ You can send a message, get a response, and find the conversation again in the s
 
 ## Troubleshooting
 
+- **Thinking** is missing. The current model may not support it. Choose a model that supports reasoning if your server allows switching.
+- **Document search** is missing. On a desktop, open **+ → Tools** and check that **Search Documents** is enabled under **Pico**. If the tool is missing, ask the administrator to check [document search and role permissions](../documents/search-your-documents.md#search-from-chat).
 - **Symptom:** The WebUI loads, but the model picker is empty.
   **Cause:** No model is available, or the available model is hidden from the WebUI.
   **Fix:** Check the native app `Models` tab first.
