@@ -60,7 +60,7 @@ Once the index is active, a tool-capable model can use **Search Documents** (`se
 
 1. Save a text file named `onboarding.txt` containing “The first-day checklist starts with collecting a violet badge” in **My Documents**. Wait for **Last scan** to update.
 2. Sign in to [Web Chat](../webui/use-the-webui.md) as the person who owns the folder.
-3. Select the model name in the composer. Under **Document search**, choose **Quick** for this lookup.
+3. Select the model name in the composer. Under **Search** or **Document search**, choose **Quick** for this lookup.
 4. Send this question.
 
    > Search my documents for the first-day checklist. What should I collect? Cite the file.

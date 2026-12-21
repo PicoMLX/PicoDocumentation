@@ -32,21 +32,21 @@ When you leave `Custom instructions` unset, a new chat copies the server's [defa
 
 1. In the message composer, select the model name. Even if the server uses a fixed model, you can open this menu when the model or server offers response settings.
 2. If **Thinking** appears, choose how much effort the model should spend reasoning, or leave **Model default** selected. The choices depend on the model.
-3. If **Document search** appears, choose how far Pico should look when the model searches your [document libraries](../documents/search-your-documents.md). Web Chat remembers this choice for the conversation.
+3. Under **Search**, choose how far Pico should look. If only one source is available, the menu says **Document search** or **Web search**. Web Chat remembers this choice for the conversation.
 
-   - **Auto** (default) checks the first matches and looks further when the question or the evidence calls for it.
-   - **Quick** focuses on the closest matches. Try it for a detail you expect to find in one passage.
-   - **Thorough** checks more passages and can follow references between documents. Allow more time for comparisons and exceptions.
+   - **Auto** (default) plans web searches based on your question. For news and comparisons, it looks for other sources that support the answer. For documents, it reads nearby passages when a match needs context.
+   - **Quick** focuses on the closest passages or makes one web query and reads up to two pages. Try it for a single fact.
+   - **Thorough** can follow references in your documents and checks web results for corroboration. Allow more time for comparisons and exceptions.
 
-You can change **Thinking** and **Document search** independently. Selecting a depth leaves the model free to answer without searching. To ask for a search, name the documents in your question. [Web search](../enable-built-in-tools.md) is a separate tool.
+You can change **Thinking** and **Search** independently. Choosing a depth leaves the model free to answer without searching. To ask for a search, name the [document library](../documents/search-your-documents.md) or ask for public web sources. Depth never turns on a tool. [Web search](../enable-built-in-tools.md) sends queries to an external provider. Keep private details out of questions you want to send to the web.
 
 ## Check sources and search deeper
 
-1. Below a finished answer, check the cited file names and any page numbers or section names. Web sources show the site name and open in a new tab. If the answer cites more than three sources, use the button below the list to see the rest.
-2. If you need more detail, choose **Search deeper** when it appears. Pico answers the same question again using only the document search tool. Your chat's search setting stays the same.
+1. Select a linked label such as `[W1]` in the answer to open the cited web page. Below the answer, check the site names, cited files and any page numbers or sections. If the answer cites more than three sources, use the button below the list to see the rest.
+2. If you need more detail, choose **Search deeper** when it appears. Pico retries the question once with **Thorough** for the original source. For an answer that used both sources, the retry searches only your documents. Your chat's search setting stays the same.
 3. Use **Previous version** and **Next version** below the answer to compare the two replies.
 
-**Search deeper** appears only if Pico ran a document search that it can expand. An **Auto** search can already reach **Thorough search**. In that case, ask a follow-up about the missing detail or name a specific file.
+**Search deeper** can appear after **Quick** or when **Auto** runs a quick lookup. Pico hides it when a deeper retry is unavailable or would send private information to the web. If you see **Web search was limited** or **Thorough web search was limited**, Pico reached a request or provider limit. Check the cited sources or ask a narrower follow-up.
 
 ## Start from Explore Pico
 
