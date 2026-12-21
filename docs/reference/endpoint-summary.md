@@ -78,6 +78,17 @@ Connect a Streamable HTTP client to `http://127.0.0.1:7426/mcp`. Clients using s
 
 Requests use the signed-in account's identity or the built-in user when **Require Sign-In** is off. Signed-in accounts see enabled tools that their role permits. See [Share tools with connected apps](../user-guide/enable-built-in-tools.md#share-tools-with-connected-apps) for shared skills.
 
+### Live tool-list updates
+
+Pico's MCP server advertises the `tools.listChanged` capability. Each caller sees only the tools their account and role permit, and Pico notifies a connected client when that set changes — for example after an admin enables or disables a tool, edits a connector, or changes the caller's permissions. The notification is a payload-free `notifications/tools/list_changed`; it carries no tool definitions, so fetch `tools/list` again to read the updated set.
+
+Pico pushes the notification only over a stream the client has opened:
+
+- A **legacy session** receives it on the Server-Sent Events stream of its `GET /mcp` request. A `GET` opened after a change still catches up, because Pico compares the caller's last listing against the current one.
+- A **stateless client** receives it after opening a subscription with `subscriptions/listen` and `notifications.toolsListChanged`. The stateless notification carries a subscription identifier.
+
+A stateless client that sends each request independently without opening such a stream still sees `listChanged: true` at `initialize`, but receives no push; it should re-list tools when it needs the current set. Pico uses the official Model Context Protocol Swift SDK 1.0.0.
+
 ## Recording notice
 
 `GET /v1/pico/recording_notice` returns the current recording policy as JSON. Include an API key when **Require Sign-In** is on.

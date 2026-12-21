@@ -5,6 +5,10 @@ keywords:
   - Model Context Protocol
   - Streamable HTTP
   - /mcp endpoint
+  - tools/list_changed
+  - listChanged capability
+  - subscriptions/listen
+  - MCP Swift SDK 1.0.0
   - Ask First
   - Run Without Asking
   - Add Connector
@@ -18,7 +22,8 @@ keywords:
 # Configure tools and MCP
 
 - Open **Settings → Tools → Server Tools** for built-ins and role permissions. **Search the Web** uses DuckDuckGo by default, switches to TinySearch when you supply a key, and also enables Wikipedia search (`search_wikipedia`) and `browse_web_sources`. A model answers from `search_web` with inline citations in chat and opens the `browse_web_sources` source browser only when you explicitly ask to browse the sources. Click **Manage Skills…** to import a skill or link a folder. Pico loads changes between chat turns.
-- For an incoming MCP client, connect to `http://SERVER:7426/mcp` using Streamable HTTP. Modern stateless requests omit a session ID. A legacy client uses its returned `Mcp-Session-Id` and can close the session with DELETE. Send an account key when **Require Sign-In** is on.
+- For an incoming MCP client, connect to `http://SERVER:7426/mcp` using Streamable HTTP. Modern stateless requests omit a session ID. A legacy client uses its returned `Mcp-Session-Id` and can close the session with DELETE. Send an account key when **Require Sign-In** is on. Pico uses the official MCP Swift SDK 1.0.0.
+- Pico's `/mcp` server advertises `tools.listChanged` and sends a payload-free `notifications/tools/list_changed` when the caller's visible tool set changes — a tool toggled, a connector edited, or that caller's permissions changed. Receive it over a legacy session's `GET /mcp` SSE stream, or a stateless `subscriptions/listen` request with `notifications.toolsListChanged`, then re-fetch `tools/list`. A stateless client that opens no such stream sees the capability at `initialize` but gets no push. The notification carries no tool data, and each caller still re-lists only the tools their role permits.
 - Choose **Settings → Tools → Connectors → Add Connector…** for an app such as Xcode or Pico Sandbox, or choose **Custom MCP Server** for an HTTP endpoint. Review **Trust This Connector** and its per-tool modes. **Ask First** requests approval, **Run Without Asking** removes that per-tool approval prompt, and **Off** hides the tool. Web Chat and Responses MCP can collect approvals for supported calls.
 - To connect Xcode, open Xcode and Pico MCP Bridge on the server Mac first. The Xcode connector requires macOS 26 or later and Xcode 26.3 or later selected with `xcode-select`. Use **Check for Updates…** in the bridge's menu if that command is available.
 - With ColBERT installed, **Settings → Engines → Tools → Select tools automatically** helps Pico choose relevant tools. When an automatic tool request leaves a skill out of the initial lists, `search_tools` can find its catalog entry and `load_skill` reads its instructions.
