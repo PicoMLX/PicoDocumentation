@@ -47,7 +47,7 @@ Web queries go to an external search provider. Without a TinySearch key, Pico us
 
 ## Use skills in chat
 
-With **Skills** enabled, a tool-capable model can load instructions from `SKILL.md` files. Pico uses bundled skills, skills you install, and skills exported by PicoXcodeBridge. Enabled MCP servers can supply standalone skills and skills linked to their tools.
+With **Skills** enabled, a tool-capable model can load instructions from `SKILL.md` files. Pico uses bundled skills, skills you install, and skills exported by Pico MCP Bridge. Enabled MCP servers can supply standalone skills and skills linked to their tools.
 
 Open **Settings → Tools → Server Tools → Manage Skills…** and choose how to add instructions:
 
@@ -123,7 +123,7 @@ To add one, click **Add Connector…**. You can pick an app from the catalog —
 - **Per-tool modes.** Open a server to set each tool to **Ask First** (the default), **Run Without Asking**, or **Off**. An **Off** tool is never offered to your models or to `/mcp` clients. **Run Without Asking** lifts approval for that one tool — your choice, not a claim about the tool. **New Tools** sets the mode for tools the server adds later.
 - **Connector access.** With **Require Sign-In** on, **Connector access** sets who may use each connection — **Everyone**, **Administrators only**, or **Selected users**. This audience is separate from the Server Tools role policy and narrows access on top of it. See [Choose who can use a connector](./accounts-and-tool-permissions.md#choose-who-can-use-a-connector).
 - **Pico Sandbox** (macOS). This optional companion runs commands in a Linux virtual machine. See [Connect Pico Sandbox](./pico-sandbox.md).
-- **Xcode** needs macOS 26 or later and Xcode 26.3 or later selected with `xcode-select`. Open Xcode and **Pico Xcode Bridge** on the server Mac, then select **Xcode** under **Add Connector…** and save the connection. The preset allows read-only tools, asks before builds and tests, and leaves the rest **Off**. In updater-enabled builds, choose **Check for Updates…** from the bridge’s menu bar item. See the [Pico Xcode Bridge setup guide](https://github.com/PicoMLX/PicoXcodeBridge#install).
+- **Xcode** needs macOS 26 or later and Xcode 26.3 or later selected with `xcode-select`. Open Xcode and **Pico MCP Bridge** on the server Mac, then select **Xcode** under **Add Connector…** and save the connection. The preset allows read-only tools, asks before builds and tests, and leaves the rest **Off**. In updater-enabled builds, choose **Check for Updates…** from the bridge’s menu bar item. See the [Pico MCP Bridge setup guide](https://github.com/PicoMLX/PicoXcodeBridge#install).
 
 ## Privacy and LAN access
 
