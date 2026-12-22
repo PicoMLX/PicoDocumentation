@@ -44,6 +44,7 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET`, `DELETE` | `/v1/files/{id}` | Files | Retrieve or delete a file; `/{id}/content` returns its bytes |
 | `GET`, `POST` | `/v1/vector_stores` | Vector Stores | List or [create vector stores](./retrieval/files-and-vector-stores-api.md) (document-storage accounts only) |
 | `GET`, `POST`, `DELETE` | `/v1/vector_stores/{id}` | Vector Stores | Retrieve, delete, or (with `/files`, `/search`) manage and search a store |
+| `GET` | `/v1/pico/me` | Pico | Returns the [current signed-in account](#current-account) profile, or `204` when no human account applies |
 | `GET`, `POST` | `/v1/pico/recording_notice` | Pico | Reads or acknowledges the current [recording notice](#recording-notice) |
 | `GET`, `POST`, `DELETE` | `/mcp` | MCP | [Streamable HTTP](#mcp) with stateless requests and legacy sessions |
 
@@ -88,6 +89,37 @@ Pico pushes the notification only over a stream the client has opened:
 - A **stateless client** receives it after opening a subscription with `subscriptions/listen` and `notifications.toolsListChanged`. The stateless notification carries a subscription identifier.
 
 A stateless client that sends each request independently without opening such a stream still sees `listChanged: true` at `initialize`, but receives no push; it should re-list tools when it needs the current set. Pico uses the official Model Context Protocol Swift SDK 1.0.0.
+
+## Current account
+
+`GET /v1/pico/me` returns the profile of the account that authenticated the request, so a client can show who is signed in and whether that account may save documents. It uses the normal Pico API credentials, takes no parameters, and has no account selector: the server reports only the one account the request authenticated as.
+
+```bash
+curl http://127.0.0.1:7426/v1/pico/me \
+  -H "Authorization: Bearer $PICO_API_KEY"
+```
+
+A signed-in human account returns `200` with a JSON body:
+
+```json
+{
+  "display_name": "Alex Morgan",
+  "role": "admin",
+  "capabilities": { "save_to_my_documents": true }
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `display_name` | string | The account's human display name |
+| `role` | string | `admin` or `member` |
+| `capabilities.save_to_my_documents` | boolean | Whether this account is eligible to save files to its own documents. Check `/props` for the supported file extensions |
+
+Responses set `Cache-Control: no-store`. The eligibility in `capabilities` describes the account only; each operation still enforces authorization independently.
+
+The endpoint returns `204 No Content` when accounts are disabled or the request has no human profile — the built-in owner that serves requests while **Require Sign-In** is off is never reported as the viewer. With accounts enabled, invalid or disabled credentials return `401` as on any other API route. A server too old to implement the route returns `404`.
+
+Treat any non-`200` as "no verified identity": show a generic Settings control rather than a specific account. Clear a previously shown profile the moment the credentials or the server change, discard a response that arrives late, and never place credentials in the URL.
 
 ## Recording notice
 
