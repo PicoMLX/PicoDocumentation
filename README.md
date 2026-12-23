@@ -48,7 +48,10 @@ Add this repository as a SwiftPM dependency and link the `PicoDocumentationSkill
 import PicoDocumentationSkills
 
 let documentationSkills = PicoDocumentationSkills.directoryURL
+let manual = PicoDocumentationSkills.manualURL
 ```
+
+`manualURL` is the bundled `docs/` directory. Pico Server searches its Markdown pages directly, so a page change reaches the app when the app's PicoDocumentation pin moves. Give every page a single-line `title` in its front matter.
 
 To preview the package in a host that imports PicoCore, pass its directory to `SkillManager(extraSkillDirectories:)`. For default distribution, load the directory alongside PicoCore's bundled skills so users can still override them.
 
@@ -56,4 +59,4 @@ Each topic is a sibling directory with its own `SKILL.md` under `Sources/PicoDoc
 
 When the installed skill catalog fits the prompt budget, PicoCore lists every topic. When the catalog exceeds the budget and automatic selection is available, PicoCore ranks the initial list and lets `search_tools` find omitted topics. Both paths use the same topic names with `load_skill`.
 
-Run `swift test` to verify the packaged topic layout.
+Run `swift test` to verify the packaged topic layout and manual pages.
