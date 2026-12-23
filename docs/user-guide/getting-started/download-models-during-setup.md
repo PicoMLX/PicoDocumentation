@@ -7,13 +7,12 @@ Pico AI Server downloads models onto your Mac. The first-run flow offers a recom
 
 ## Download a model during setup
 
-1. Launch Pico AI Server and continue the first-run flow to the model step.
-   Setup offers a recommended chat model and a small (about 380 MB) ColBERT tool retrieval model together. Each entry shows its purpose, its size, and whether it is already installed.
+1. Launch Pico AI Server and continue the first-run flow to the model step. On a single Mac, this is the **About this Mac** step, which rates your Mac and lists the recommendation under **Recommended for this Mac**.
+   Setup offers a recommended chat model and a small (about 380 MB) ColBERT tool retrieval model together. Each entry shows its purpose (`Answers your questions` or `Finds tools for your requests`), its size, and whether it is already installed.
 2. Choose how much to download:
-   - Download both to get the recommended chat model and the ColBERT retrieval model.
-   - Skip to continue without downloading now.
-   - Open the model browser to choose a different chat model instead.
-   Only models you do not already have count toward the download total.
+   - Click `Download` to get the recommended chat and tool models. The button shows the total size, and only models you do not already have count toward it.
+   - Click `Skip` to continue without downloading now.
+   - Click `Show all models…` to choose a different chat model instead.
 3. Finish setup and choose **Open Web UI**. The browser shows **Downloads** while the first chat model is queued or downloading, including a percentage when available. It opens chat as soon as a chat model is ready, even if the retrieval model is still downloading.
 
 ColBERT is registered as an embedding model used for tool retrieval, so it is not offered as a chat default.
