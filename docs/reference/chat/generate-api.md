@@ -15,7 +15,7 @@ The request body is a JSON object with these fields:
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `prompt` | string | Yes | Must not be empty |
-| `model` | string | No | Falls back to the default model set in **Web Chat** settings if omitted. With no default set, the request returns `400` |
+| `model` | string | No | Falls back to the **Default model** set in **Settings → Models** if omitted. With no default set, the request returns `400` |
 | `system` | string | No | A nonempty value replaces the server's default system prompt. Omit it or send an empty string to use the server default |
 | `images` | array of strings | No | Base64-encoded images, for models that accept images |
 | `think` | boolean | No | Turns the model's thinking on or off |

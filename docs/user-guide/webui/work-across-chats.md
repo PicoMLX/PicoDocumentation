@@ -31,7 +31,7 @@ Working across chats happens inside saved chats, so it needs accounts:
   **Settings → Models**. The reply runs on that model, not the chat's selected
   model.
 
-There is no separate switch to turn this on in the **Tools** tab. The tools
+There is no separate switch to turn this on in **Settings → Tools**. The tools
 become available whenever the conditions above hold, and each call still asks for
 your approval.
 
@@ -150,7 +150,7 @@ your current work takes precedence. Without a default model set in
 - **Symptom:** The model says it cannot relay a message, or never offers to.
   **Cause:** You are not signed in, the chat is not saved, the model is not
   tool-capable, or your role withholds the tools.
-  **Fix:** Turn on **Require Sign-In** and sign in, use the built-in Web Chat with
+  **Fix:** Require sign-in (**Settings → Server → Allow Access For**) and sign in, use the built-in Web Chat with
   a tool-capable model, and allow the chat tools for your role.
 - **Symptom:** A relay returns **busy** and nothing arrives.
   **Cause:** The destination chat was generating a reply or had already moved on.

@@ -21,7 +21,7 @@ Pico AI Server must be running. For another device on your LAN, Pico must allow 
 
 ## Verify it worked
 
-List the models before you send a chat request. Replace `SERVER` with the host name or IP address and `YOUR_API_KEY` with the key for your account. If **Require Sign-In** is off, leave out the `-H` argument.
+List the models before you send a chat request. Replace `SERVER` with the host name or IP address and `YOUR_API_KEY` with the key for your account. If sign-in isn't required, leave out the `-H` argument.
 
 ```bash
 curl --fail-with-body --include http://SERVER:7426/v1/models \

@@ -22,7 +22,7 @@ From another device on the same network, check that the server is reachable. Rep
 curl --fail --head http://SERVER:7426/
 ```
 
-Expect `HTTP/1.1 200 OK`. This check works with **Require Sign-In** on. To list models or send chat requests from another app, follow [Connect a Client](../getting-started/connect-a-client.md). To open the browser chat, load `http://SERVER:7426/` on the other device when Web Chat is enabled.
+Expect `HTTP/1.1 200 OK`. This check works when sign-in is required. To list models or send chat requests from another app, follow [Connect a Client](../getting-started/connect-a-client.md). To open the browser chat, load `http://SERVER:7426/` on the other device when Web Chat is enabled.
 
 ## Troubleshooting
 

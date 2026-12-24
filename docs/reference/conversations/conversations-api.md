@@ -6,7 +6,7 @@ sidebar_position: 4
 ## Summary
 The Conversations API stores chats on the server so that a client — including the web chat bundled with Pico AI Server — can save, list, branch, and reopen conversations. It follows OpenAI's [Conversations API](https://platform.openai.com/docs/api-reference/conversations) and adds Pico fields for the web UI's chats, sidebar groups, and a change-notice stream.
 
-Chats are stored per account, so these routes work **only when user accounts are enabled** (sign-in required, under **Settings → Server → Allow access for**). With Require Sign-In off, every route answers `501 Not Implemented`.
+Chats are stored per account, so these routes work **only when user accounts are enabled** (sign-in required, under **Settings → Server → Allow access for**). When sign-in isn't required, every route answers `501 Not Implemented`.
 
 ## Endpoints
 

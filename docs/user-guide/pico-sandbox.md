@@ -12,7 +12,7 @@ Pico Sandbox gives each Pico account its own Ubuntu 24.04 disk on the server Mac
 2. In Pico AI Server, open **Settings → Tools → Connectors**. Choose **Add Connector…**, select **Pico Sandbox**, then click **Add**. Pico reads the address and token from the running companion.
 3. Check the connector row for **Connected** and the number of tools found. Open its details to review the permissions. The preset lets the model read a text file and list checkpoints without asking. Running a command, writing a file, or changing a checkpoint asks for approval.
 
-If several people share the server, turn on **Require Sign-In** so each person uses their own account. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md).
+If several people share the server, require sign-in (**Settings → Server → Allow Access For → Only People You Invite**) so each person uses their own account. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md).
 
 ## Verify it worked
 
@@ -32,6 +32,6 @@ Before changing a sandbox you may want to recover, ask it to create a checkpoint
 
 ## Troubleshooting
 
-- **Pico cannot find the companion.** Check the Pico Sandbox menu on the server Mac. If a development build reports a missing kernel, run `sh scripts/fetch-kernel.sh` from the matching PicoSandbox source checkout, then reopen the app. Once the menu says **Serving Pico**, choose **Refresh Connections** in Pico's **Connectors** pane.
+- **Pico cannot find the companion.** Check the Pico Sandbox menu on the server Mac. If a development build reports a missing kernel, run `sh scripts/fetch-kernel.sh` from the matching PicoSandbox source checkout, then reopen the app. Once the menu says **Serving Pico**, open the connector's **ⓘ** in Pico's **Settings → Tools** and choose **Try Again**.
 - **A site returns 403 from the sandbox proxy.** In the companion's **Settings…**, check **Internet access** and the allowed hosts. If the site should be reachable, add its host and retry.
 - **You need to check for an update.** In an updater-enabled build, choose **Check for Updates…** in the Pico Sandbox menu. To check automatically, turn on **Check for Updates Automatically** in the companion's settings. A prepared automatic update installs when you quit the companion.

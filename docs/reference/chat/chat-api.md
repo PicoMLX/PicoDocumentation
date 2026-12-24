@@ -19,7 +19,7 @@ To send a single prompt in Ollama's generate format, use the [Generate API](./ge
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `messages` | array | Yes | Must contain at least one message |
-| `model` | string | No | Falls back to the default model set in **Web Chat** settings if omitted. With no default set, the request returns `400` |
+| `model` | string | No | Falls back to the **Default model** set in **Settings → Models** if omitted. With no default set, the request returns `400` |
 | `stream` | boolean | No | Omitted means non-streaming |
 | `temperature` | number | No | Sampling temperature |
 | `top_p` | number | No | Nucleus sampling |

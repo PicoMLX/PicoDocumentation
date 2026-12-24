@@ -97,7 +97,7 @@ You can send a message, get a response, and find the conversation again in the s
 - **Document search** is missing. On a desktop, open **+ → Tools** and check that **Search Documents** is enabled under **Pico**. If the tool is missing, ask the administrator to check [document search and role permissions](../documents/search-your-documents.md#search-from-chat).
 - **Symptom:** The WebUI loads, but the model picker is empty.
   **Cause:** No model is available, or the available model is hidden from the WebUI.
-  **Fix:** Check the native app `Models` tab first.
+  **Fix:** Check **Settings → Models** in the native app first.
 - **Symptom:** An image upload is rejected.
   **Cause:** The selected model is not vision-capable.
   **Fix:** Switch to a model with vision support.

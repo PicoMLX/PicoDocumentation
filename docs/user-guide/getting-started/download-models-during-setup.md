@@ -36,7 +36,7 @@ After a chat model finishes downloading, confirm the server lists it:
 curl -fsS http://127.0.0.1:7426/v1/models
 ```
 
-With **Require Sign-In** on, send your API key as shown in [Connect a Client](./connect-a-client.md).
+When sign-in is required, send your API key as shown in [Connect a Client](./connect-a-client.md).
 
 The model you downloaded should appear in the JSON response. These endpoints only list installed models; they do not download anything (see [Models API](../../reference/models/models-api.md)).
 

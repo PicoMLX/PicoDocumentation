@@ -70,7 +70,7 @@ Send some traffic so the section has something live to report:
      }'
    ```
 
-   Replace `MODEL_NAME` with an installed model from `GET /v1/models`. With **Require Sign-In** on, add `-H "Authorization: Bearer $PICO_API_KEY"` to each request after setting `PICO_API_KEY` to your account key.
+   Replace `MODEL_NAME` with an installed model from `GET /v1/models`. When sign-in is required, add `-H "Authorization: Bearer $PICO_API_KEY"` to each request after setting `PICO_API_KEY` to your account key.
 3. To drive batching, send several long requests at once against a batch-capable model:
 
    ```bash
@@ -99,7 +99,7 @@ Send some traffic so the section has something live to report:
   **Fix:** Use the longer request above (raise `max_completion_tokens` and ask for a long answer), or send several at once so at least one is always in flight when the section refreshes.
 - **Symptom:** `Models in Memory` shows `No models loaded`.
   **Cause:** Nothing is resident yet.
-  **Fix:** Open the **Models** tab in the native app and select or load a model. Once it is resident, its row appears.
+  **Fix:** Open **Settings → Models** in the native app and choose a **Default model**, or send a request to load one. Once it is resident, its row appears.
 - **Symptom:** A model always shows **Single stream**, even when you send several requests at once.
   **Cause:** Pico loaded the model for single-stream inference. For example, the model's cache may prevent batching, or its weights may be split across a Mac Cluster.
   **Fix:** For requests that need to share a batch, choose a batch-capable model and confirm that the mode summary reads `Batched` while it serves the requests.

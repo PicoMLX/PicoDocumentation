@@ -76,7 +76,7 @@ Vectors are L2-normalized using each model's native pooling. Token usage is repo
 
 ## Examples
 
-Install the model used below or substitute another installed embedding model. With **Require Sign-In** on, set `PICO_API_KEY` to your account’s API key. With sign-in off, omit the authorization header from both curl commands.
+Install the model used below or substitute another installed embedding model. When sign-in is required, set `PICO_API_KEY` to your account’s API key. With sign-in off, omit the authorization header from both curl commands.
 
 ### OpenAI route (curl)
 

@@ -70,10 +70,10 @@ Choosing audiences needs sign-in on; with sign-in off, every private connector s
 
 ### Browse a DBngin PostgreSQL database read-only
 
-The bundled **DBngin** connector can expose a PostgreSQL database for read-only browsing in chat. It is a separate opt-in, off until you enable it, and it requires **Require Sign-In**. DBngin administration stays limited to administrators with connector access; members can see server listings only when allowed.
+The bundled **DBngin** connector can expose a PostgreSQL database for read-only browsing in chat. It is a separate opt-in, off until you enable it, and it works only when sign-in is required. DBngin administration stays limited to administrators with connector access; members can see server listings only when allowed.
 
 1. In DBngin, start the PostgreSQL server you want to share, and prepare a dedicated read-only PostgreSQL login. Everyone allowed to browse uses that one login and sees the same data.
-2. Edit the DBngin connector and set **List Servers** (`list_servers`) and **Browse PostgreSQL** (`browse_postgres`) to **Run Without Asking**.
+2. Edit the DBngin connector and set **List Servers** (`list_servers`) and **Browse PostgreSQL** (`browse_postgres`) to **Always Allow**.
 3. Set the connector's audience, turn on **Let people read PostgreSQL data**, choose the local server, enter the dedicated role and any password, and select **Verify and Save Login**. Repeat for each server you share.
 
 Pico connects to the running server over loopback; it never starts a server. The reader refuses privileged logins (including the `postgres` superuser) and omits writable tables, views, system schemas, and Pico's private document indexes. The model supplies no SQL, host, port, or login. Credentials are stored in the Mac's Keychain, and **Remove Login** deletes them. Previews are bounded — up to 200 databases, 500 tables, 64 columns, and 25 rows per page. On a shared Mac, configure database authentication separately, because the Pico account check only protects access made through Pico.
@@ -90,7 +90,7 @@ curl http://127.0.0.1:7426/v1/models \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
-Replace `YOUR_API_KEY` with the key issued to the signing-in account. With **Require Sign-In** on, a signed-in request still gets its JSON list of models back; the account's role decides which tools, not which models, it may call.
+Replace `YOUR_API_KEY` with the key issued to the signing-in account. When sign-in is required, a signed-in request still gets its JSON list of models back; the account's role decides which tools, not which models, it may call.
 
 ## Troubleshooting
 

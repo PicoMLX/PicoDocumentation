@@ -70,8 +70,8 @@ If Pico requires sign-in, add your API key:
 `-H "Authorization: Bearer YOUR_API_KEY"`.
 
 From another device, replace `127.0.0.1` with the server's LAN address — see
-[Connect a Client](./connect-a-client.md) — which requires **Allow local network
-connections** to be on.
+[Connect a Client](./connect-a-client.md) — which requires an
+**Allow Access For** choice other than **Only This Mac** in **Settings → Server**.
 
 A running server replies with JSON:
 

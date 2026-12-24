@@ -32,7 +32,7 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 
 ## Verify it worked
 
-Check that the server is listening. This check also works with **Require Sign-In** on.
+Check that the server is listening. This check also works when sign-in is required.
 
 ```bash
 curl --fail --head http://127.0.0.1:7426/
@@ -53,7 +53,7 @@ Expect `HTTP/1.1 200 OK`. Use the port shown in **Settings → Advanced → Netw
   **Fix:** Choose **Only People You Invite** or **Anyone on the Same Network**, then test again from the other device.
 - **Symptom:** The WebUI opens, but no model is usable.
   **Cause:** No model is available yet.
-  **Fix:** Open the `Models` tab in the native app and download a model; see [Download and Manage Models](./download-and-manage-models.md). If the first download stopped and no transfer is active, choose **Open Model Settings** on the browser's **Downloads** screen on the server Mac. From another device, ask the person running Pico to retry.
+  **Fix:** Open **Settings → Models** in the native app, choose **Browse Models…**, and download a model; see [Download and Manage Models](./download-and-manage-models.md). If the first download stopped and no transfer is active, choose **Open Model Settings** on the browser's **Downloads** screen on the server Mac. From another device, ask the person running Pico to retry.
 - **Symptom:** Setup reports that the server could not start.
   **Cause:** Pico AI Server could not bind its port.
   **Fix:** Use the retry option on the startup page. Before it continues, Pico verifies that this instance actually bound the port. If it keeps failing, make sure no other app — or another copy of Pico AI Server — is already using port `7426`.

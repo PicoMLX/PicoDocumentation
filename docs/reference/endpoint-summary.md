@@ -60,7 +60,7 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 curl http://127.0.0.1:7426/v1/models
 ```
 
-A successful request returns a JSON object with a `data` array. With **Require Sign-In** on, include your account's API key as described under [Authentication](#authentication).
+A successful request returns a JSON object with a `data` array. When sign-in is required, include your account's API key as described under [Authentication](#authentication).
 
 ## First-model download status
 
@@ -77,7 +77,7 @@ Once a chat model is available, `has_chat_model` is `true` and `models` is empty
 
 Connect a Streamable HTTP client to `http://127.0.0.1:7426/mcp`. Clients using stateless MCP send each request independently without a session ID. Clients that establish a legacy session send the returned `Mcp-Session-Id` on subsequent requests and can close the session with `DELETE /mcp`.
 
-Requests use the signed-in account's identity or the built-in user when **Require Sign-In** is off. Signed-in accounts see enabled tools that their role permits. See [Share tools with connected apps](../user-guide/enable-built-in-tools.md#share-tools-with-connected-apps) for shared skills.
+Requests use the signed-in account's identity or the built-in user when sign-in isn't required. Signed-in accounts see enabled tools that their role permits. See [Share tools with connected apps](../user-guide/enable-built-in-tools.md#share-tools-with-connected-apps) for shared skills.
 
 ### Live tool-list updates
 
@@ -117,13 +117,13 @@ A signed-in human account returns `200` with a JSON body:
 
 Responses set `Cache-Control: no-store`. The eligibility in `capabilities` describes the account only; each operation still enforces authorization independently.
 
-The endpoint returns `204 No Content` when accounts are disabled or the request has no human profile — the built-in owner that serves requests while **Require Sign-In** is off is never reported as the viewer. With accounts enabled, invalid or disabled credentials return `401` as on any other API route. A server too old to implement the route returns `404`.
+The endpoint returns `204 No Content` when accounts are disabled or the request has no human profile — the built-in owner that serves requests while sign-in isn't required is never reported as the viewer. With accounts enabled, invalid or disabled credentials return `401` as on any other API route. A server too old to implement the route returns `404`.
 
 Treat any non-`200` as "no verified identity": show a generic Settings control rather than a specific account. Clear a previously shown profile the moment the credentials or the server change, discard a response that arrives late, and never place credentials in the URL.
 
 ## Recording notice
 
-`GET /v1/pico/recording_notice` returns the current recording policy as JSON. Include an API key when **Require Sign-In** is on.
+`GET /v1/pico/recording_notice` returns the current recording policy as JSON. Include an API key when sign-in is required.
 
 ```bash
 curl http://127.0.0.1:7426/v1/pico/recording_notice
@@ -154,8 +154,8 @@ To save an account's acknowledgment across devices, send `POST /v1/pico/recordin
 ## Authentication
 The current build attaches auth middleware that keys off whether sign-in is required (**Settings → Server → Allow access for**):
 
-- When **Require Sign-In** is off, inference requests and MCP requests can run without an API key. The [Conversations API](./conversations/conversations-api.md) requires accounts to be enabled.
-- When **Require Sign-In** is on, send a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header on API requests. A missing or invalid token returns `401`. If you send both headers, Pico uses `Authorization`.
+- When sign-in isn't required, inference requests and MCP requests can run without an API key. The [Conversations API](./conversations/conversations-api.md) requires accounts to be enabled.
+- When sign-in is required, send a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header on API requests. A missing or invalid token returns `401`. If you send both headers, Pico uses `Authorization`.
 - The web chat page and its static assets, `HEAD /`, and `OPTIONS` preflight are exempt from API key authentication. API routes, including `/api/download-status`, require authentication even when their path ends in a static extension such as `.json`. Cluster model-file transfers use a separate transfer token. The [dashboard](../user-guide/webui/view-the-dashboard.md) has its own access rules.
 
 ## Edge cases

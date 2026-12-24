@@ -17,7 +17,7 @@ Pico AI Server uses port `7426` by default. Open the server's root URL for the b
 
 ## Verify it worked
 
-List the available models to confirm that the server accepts requests. Use the port shown in **Settings** → **Server** if you changed it. With **Require Sign-In** on, add `-H "Authorization: Bearer YOUR_API_KEY"` to each command and replace `YOUR_API_KEY` with your account's key. See [Connect a Client](./getting-started/connect-a-client.md).
+List the available models to confirm that the server accepts requests. Use the port shown in **Settings → Advanced → Network** if you changed it. When sign-in is required, add `-H "Authorization: Bearer YOUR_API_KEY"` to each command and replace `YOUR_API_KEY` with your account's key. See [Connect a Client](./getting-started/connect-a-client.md).
 
 ```bash
 curl -fsS http://127.0.0.1:7426/v1/models
@@ -38,7 +38,7 @@ This returns the IP address that Pico AI Server can share on the local network.
   **Fix:** Read [LAN Sharing Basics](./networking/lan-sharing-basics.md).
 - **Symptom:** Your client connects but cannot find a model.
   **Cause:** The server has no available model yet.
-  **Fix:** Check the `Models` tab in the native app.
+  **Fix:** Check **Settings → Models** in the native app.
 
 ## Next steps
 
