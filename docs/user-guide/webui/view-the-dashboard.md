@@ -42,7 +42,7 @@ Open **Overview**, send a chat request, and watch the generation speed or active
 
 - If the standalone dashboard opens on a second device but shows no data, sign in with an enabled Pico account. The page itself can load before you authenticate.
 - If you can see **Overview** and need benchmark or history access, use an administrator account or open the dashboard in the native Mac app.
-- If **Activity** has no new records, check **Settings → General → Request History** on the server Mac.
+- If **Activity** has no new records, check **Settings → Advanced → Request History** on the server Mac.
 
 ## Next steps
 

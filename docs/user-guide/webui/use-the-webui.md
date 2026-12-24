@@ -77,7 +77,7 @@ The available tools determine which examples appear. For example, the directions
 
 ## Where your chats are stored
 
-When the admin enables user accounts (**Require Sign-In**, in the **Accounts** settings tab), the bundled web chat saves your conversations on the server under your account, so you can continue a chat in another browser or on another device signed in to the same account on that server. See the [Conversations API](../../reference/conversations/conversations-api.md) for how a client stores and reads those chats.
+When the admin enables user accounts (sign-in, under **Settings → Server → Allow access for**), the bundled web chat saves your conversations on the server under your account, so you can continue a chat in another browser or on another device signed in to the same account on that server. See the [Conversations API](../../reference/conversations/conversations-api.md) for how a client stores and reads those chats.
 
 With user accounts off, server-side chat storage is unavailable: the Conversations API answers `501`.
 

@@ -21,10 +21,10 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 5. Click `Open Web UI`.
    Pico opens the WebUI at `http://localhost:7426/` for you. If you created an account, the WebUI opens already signed in to it; if your browser is already signed in to a different account, that session is kept. The handoff still works while a model is finishing its download.
    If your first chat model is still downloading, the WebUI shows **Downloads** at the same address. Chat opens automatically when a chat model is ready.
-6. If you want LAN access, leave `Allow local network connections` on.
-   With that setting on, Pico AI Server binds to `0.0.0.0`.
-7. If you want local-only access, turn `Allow local network connections` off in the native app settings.
-   With that setting off, Pico AI Server binds to `127.0.0.1`.
+6. If you want LAN access, choose **Only People You Invite** or **Anyone on the Same Network** under **Settings → Server → Allow Access For**.
+   Pico AI Server then binds to `0.0.0.0`.
+7. If you want local-only access, choose **Only This Mac**.
+   Pico AI Server then binds to `127.0.0.1`.
 8. Use the menu extra when you need quick control.
    When the server is running, it shows the status, a `Start` or `Stop` button, and an IP-based server address with a copy button. Check **Models in Memory** for resident models and their [inference activity](../monitoring/monitor-inference-activity.md).
    While the server is starting up or shutting down, the status reads `Starting…` or `Stopping…` and the `Start`/`Stop` button is disabled until the transition finishes.
@@ -38,7 +38,7 @@ Check that the server is listening. This check also works with **Require Sign-In
 curl --fail --head http://127.0.0.1:7426/
 ```
 
-Expect `HTTP/1.1 200 OK`. Use the port shown in **Settings → Server** if you changed it. Open `http://127.0.0.1:7426/` in your browser to verify Web Chat. To verify your account key and list available models, follow [Connect a Client](./connect-a-client.md#verify-it-worked).
+Expect `HTTP/1.1 200 OK`. Use the port shown in **Settings → Advanced → Network** if you changed it. Open `http://127.0.0.1:7426/` in your browser to verify Web Chat. To verify your account key and list available models, follow [Connect a Client](./connect-a-client.md#verify-it-worked).
 
 ## Troubleshooting
 
@@ -49,8 +49,8 @@ Expect `HTTP/1.1 200 OK`. Use the port shown in **Settings → Server** if you c
   **Cause:** The server is mid-transition — the status shows `Starting…` or `Stopping…`, and the control is disabled while a start or stop is in flight.
   **Fix:** Wait for the status to settle, then click again. When it reads `Server Running` or `Server Stopped`, the button re-enables on its own. If it instead reads `Server Error` (red dot), the last start or stop failed — click `Start` to try again, or open the native app to see the reported error.
 - **Symptom:** Another device on your LAN cannot connect.
-  **Cause:** `Allow local network connections` is off, or the network blocks device-to-device traffic.
-  **Fix:** Turn the setting on and test again from the other device.
+  **Cause:** Access is limited to **Only This Mac** (**Settings → Server → Allow Access For**), or the network blocks device-to-device traffic.
+  **Fix:** Choose **Only People You Invite** or **Anyone on the Same Network**, then test again from the other device.
 - **Symptom:** The WebUI opens, but no model is usable.
   **Cause:** No model is available yet.
   **Fix:** Open the `Models` tab in the native app and download a model; see [Download and Manage Models](./download-and-manage-models.md). If the first download stopped and no transfer is active, choose **Open Model Settings** on the browser's **Downloads** screen on the server Mac. From another device, ask the person running Pico to retry.

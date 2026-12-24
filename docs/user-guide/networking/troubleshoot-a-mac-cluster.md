@@ -5,7 +5,7 @@ sidebar_position: 6
 
 If Pico says **Connected** but a model won't run, keep the Macs paired. **Connected** means the Macs can talk to each other for setup. Loading a model also requires a working connection for model data.
 
-On either Mac, open **Settings → Server → Mac Cluster → Configure…**. Choose **Review pair…** if available. Find the first step that didn't finish.
+On either Mac, open **Settings → Connected Macs → Mac Cluster**. Choose **Review pair…** if available. Find the first step that didn't finish.
 
 | What you see | Where to start |
 | --- | --- |
@@ -19,7 +19,7 @@ On either Mac, open **Settings → Server → Mac Cluster → Configure…**. Ch
 
 ## Find the other Mac
 
-1. Open Pico Server on both Macs. In **Settings → Server**, start each server and turn on **Allow local network connections** and **Discoverable on the local network**. Turn on **Enable Clustering** on both Macs.
+1. Open Pico Server on both Macs. In **Settings → Server**, start each server and, under **Allow access for**, choose an option other than **Only This Mac**. Turn on **Discoverable on the network** in **Settings → Advanced → Network**. Turn on **Enable Clustering** on both Macs.
 2. Check the cable or [Bonjour discovery](./bonjour-discovery.md). If several Macs appear, use **Choose a Mac**. If Pico asks for an update, install the same Pico Server version on both Macs. If a Mac is already in another cluster, choose an available Mac.
 3. For a new pair, choose the host and click **Request pairing**. Accept the pending request on the other Mac. Follow the six-digit verification prompt if shown. For a saved pair, leave both apps open while they reconnect.
 
@@ -64,7 +64,7 @@ Installing matching files avoids a transfer. Pico still has to connect the two M
 
 ## Start the model
 
-1. For **No model selected**, choose a compatible **Default model** on the host under **Settings → Web Chat**. If it's already the default, click **Use on Both Macs** when offered.
+1. For **No model selected**, choose a compatible **Default model** on the host under **Settings → Models**. If it's already the default, click **Use on Both Macs** when offered.
 2. For **Preparing…**, check the host for download, copy, or loading progress. If preparation fails with `start` or no specific code, look for the last connection or loading event on both Macs. Check the model's compatibility and available memory. Try a smaller compatible model to narrow down a loading failure.
 3. For **Disconnecting…** or a message about finishing a previous connection, keep both apps open during cleanup. When **Try Again** appears, use it on the host. If Pico asks you to reopen both apps, follow **Show Instructions**.
 
@@ -99,7 +99,7 @@ Each Mac reads its own log, even after disconnection. If **Cluster Attempts…**
 
 When **Review server issues** appears on the welcome screen, a signed-in administrator can expand a startup issue and choose **View attempt**. The timeline shows the latest attempt in that group from the host's log. The member can report a failure to the host before the connection closes. To see what the member recorded afterward, open its local log.
 
-If you can use Web Chat, sign in and use a model that supports tools. Check **Settings → Tools → Server Tools → System Information** if diagnostics are missing. A model that fits on one Mac can help you investigate after returning to standalone operation.
+If you can use Web Chat, sign in and use a model that supports tools. Check that **System Information** is on in **Settings → Tools** if diagnostics are missing. A model that fits on one Mac can help you investigate after returning to standalone operation.
 
 - **For your request**, include the value of `X-Pico-Request-Id` from the original response if available. Ask Pico to check `pico_diagnostics` with `section` set to `cluster` and that `request_id`. Signed-in users see current availability and their own recorded events. Forwarded requests run on the host.
 - **For startup**, an administrator can inspect events across accounts, including preparation before any request. Try this prompt on the Mac you're investigating.

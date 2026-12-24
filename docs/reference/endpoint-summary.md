@@ -152,7 +152,7 @@ To save an account's acknowledgment across devices, send `POST /v1/pico/recordin
 | `503` | Service unavailable | The request was refused for lack of memory (error code `insufficient_memory`) or the chosen engine is temporarily unavailable. The request can succeed later, once apps quit or models unload — retry after a delay |
 
 ## Authentication
-The current build attaches auth middleware that keys off the **Require Sign-In** setting in the **Accounts** tab:
+The current build attaches auth middleware that keys off whether sign-in is required (**Settings → Server → Allow access for**):
 
 - When **Require Sign-In** is off, inference requests and MCP requests can run without an API key. The [Conversations API](./conversations/conversations-api.md) requires accounts to be enabled.
 - When **Require Sign-In** is on, send a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header on API requests. A missing or invalid token returns `401`. If you send both headers, Pico uses `Authorization`.
@@ -162,5 +162,5 @@ The current build attaches auth middleware that keys off the **Require Sign-In**
 - `GET /api/chat/completions` exists, but it is an internal helper that returns an empty `200` JSON body. Do not use it as the public Chat Completions route.
 - Pico checks the `Host` on browser and SDK requests separately from the API key. Use this Mac's hostname, Bonjour name, IP address, a loopback address, or a name under `.internal` such as `host.docker.internal`. Requests with an unrecognized host get `421`.
 - If a request includes an `Origin` header, Pico expects one of this Mac's names and the request's port. A local browser page can also call Pico over loopback from a different loopback port. Other origins get `403` unless **Allow cross-origin requests (CORS)** is on. The host check still applies with CORS enabled.
-- `Enable Web Chat` is in the **Web Chat** settings tab. When it is off, the server returns `404` for unmatched `GET`/`HEAD` requests to the root WebUI; API routes, the `HEAD /` reachability probe, and the dashboard stay reachable. The setting takes effect without a server restart.
+- `Web Chat` is in the **Server** settings pane. When it is off, the server returns `404` for unmatched `GET`/`HEAD` requests to the root WebUI; API routes, the `HEAD /` reachability probe, and the dashboard stay reachable. The setting takes effect without a server restart.
 - The server does not return `429` when busy, and does not return `503` for load alone: concurrent requests are queued and served as capacity frees up (see [Concurrency and Throughput](./concurrency-and-throughput.md)). A `503` instead signals a refusal that a retry can clear, such as a memory refusal (`insufficient_memory`). When Pico refuses a request for lack of memory, the server Mac also posts a "Not enough memory" notification that says how much memory to free.

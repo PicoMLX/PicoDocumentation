@@ -5,15 +5,14 @@ sidebar_position: 3
 
 Bonjour discovery lets Pico clients find Pico AI Server without typing a server address first. Pico AI Server advertises the service type `_pico._tcp.` and includes the IP address, port, local host name, and a stable server identifier in the TXT record.
 
-Two things to know before you start: `Discoverable on the local network` only works when `Allow local network connections` is on, and discovery is optional — clients still need a manual server-address path.
+Two things to know before you start: **Discoverable on the network** only works when Pico allows access beyond **Only This Mac**, and discovery is optional — clients still need a manual server-address path.
 
 ## Turn on discovery and browse for the server
 
-1. Open Settings and select the **Server** tab.
-2. Turn on `Allow local network connections`.
-3. Turn on `Discoverable on the local network`.
-4. Click `Apply and Restart Server`.
-5. Browse for Pico AI Server from a Mac:
+1. Open **Settings → Server** and, under **Allow Access For**, choose an option other than **Only This Mac**.
+2. Open **Settings → Advanced → Network** and turn on **Discoverable on the network**.
+3. The change applies immediately and restarts the server if it is running.
+4. Browse for Pico AI Server from a Mac:
 
    ```bash
    dns-sd -B _pico._tcp
@@ -21,7 +20,7 @@ Two things to know before you start: `Discoverable on the local network` only wo
 
    Leave it running for a few seconds. Pico AI Server should appear if discovery is enabled and the network allows multicast DNS.
 
-6. When you find a service, resolve it to see the details:
+5. When you find a service, resolve it to see the details:
 
    ```bash
    dns-sd -L "SERVICE_NAME" _pico._tcp local
@@ -29,7 +28,7 @@ Two things to know before you start: `Discoverable on the local network` only wo
 
    Replace `SERVICE_NAME` with the name reported by the browse command.
 
-7. Build your client flow around these TXT record fields:
+6. Build your client flow around these TXT record fields:
    - `IPAddress`
    - `Port`
    - `LocalHostName`

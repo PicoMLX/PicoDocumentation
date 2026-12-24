@@ -34,7 +34,7 @@ This returns the IP address that Pico AI Server can share on the local network.
 ## Troubleshooting
 
 - **Symptom:** You can use the server locally, but another device cannot connect.
-  **Cause:** `Allow local network connections` is off, or the network blocks device-to-device traffic.
+  **Cause:** Access is limited to **Only This Mac** (**Settings → Server → Allow Access For**), or the network blocks device-to-device traffic.
   **Fix:** Read [LAN Sharing Basics](./networking/lan-sharing-basics.md).
 - **Symptom:** Your client connects but cannot find a model.
   **Cause:** The server has no available model yet.

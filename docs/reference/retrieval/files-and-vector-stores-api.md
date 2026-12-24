@@ -7,7 +7,7 @@ sidebar_position: 1
 Pico AI Server exposes OpenAI-compatible **Files** and **Vector Stores** APIs so a client can upload documents, index them into a searchable store, and search them directly or through the `file_search` tool in the [Responses API](../openresponses-api.md). Each upload and store is private to the account that created it and is backed by a local PicoCore index embedded with the installed Nemotron 3.5 model.
 
 ## Requirements and access
-- **Require Sign-In** must be on (the **Accounts** tab), and you must call these routes as a signed-in human account whose role allows document storage. Other callers, including the built-in user when sign-in is off, receive `401`.
+- Sign-in must be required (**Settings → Server → Allow access for**), and you must call these routes as a signed-in human account whose role allows document storage. Other callers, including the built-in user when sign-in is off, receive `401`.
 - A request for a file or store owned by another account returns `404`. Accounts never see each other's uploads or stores.
 - Install the `nvidia/Nemotron-3.5-Embed-1B-BF16` embedding model so stores can be indexed, and install a local chat model to answer with `file_search`.
 

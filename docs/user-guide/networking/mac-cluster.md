@@ -9,7 +9,7 @@ If the host requires sign-in, use an API key issued by the **host**, even when y
 
 ## Turn on clustering
 
-An administrator can [set up a Mac Cluster](./set-up-a-mac-cluster.md) in **Settings → Server → Mac Cluster → Configure…**. Turn on **Enable Clustering** on both Macs, pair them, then choose the model on the host.
+An administrator can [set up a Mac Cluster](./set-up-a-mac-cluster.md) in **Settings → Connected Macs → Mac Cluster**. Turn on **Enable Clustering** on both Macs, pair them, then choose the model on the host.
 
 ## How a cluster answers requests
 

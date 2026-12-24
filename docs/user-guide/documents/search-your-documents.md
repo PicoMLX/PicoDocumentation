@@ -8,7 +8,7 @@ Ask Pico to find a detail in your files and cite its source. If your administrat
 
 ## Before you start
 
-On the server Mac, turn on **Require Sign-In** in **Settings → Accounts** and add at least one person. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
+On the server Mac, require sign-in (**Settings → Server → Allow Access For → Only People You Invite**) and add at least one person. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
 
 Pico uses Nemotron 3.5 Embed 1B (3.1 GB) to index text, images, and scanned pages. The Mac that builds the index needs internet access for the initial model download. To inspect charts, choose a vision-capable chat model. Text models receive recognized text.
 
@@ -37,7 +37,7 @@ To stop document search, choose **Turn Off…** and confirm.
 
 Each person has one private library. Its index covers **My Documents** and any additional folders you link for that person. The rest of their personal folder stays outside search.
 
-1. In the **Documents** tab, under **Private Folders**, choose the person in the
+1. In **Settings → Documents**, under **Personal Folders**, choose the person in the
    **Pico user** picker.
 2. Next to **My Documents**, choose **Show in Finder** to open the folder Pico indexes automatically.
 3. To add an existing folder, choose **Link Folder…** and pick it. Pico indexes
@@ -69,7 +69,7 @@ Before removing sensitive content, choose **Pause Search**. For a private librar
 
 ## Search from chat
 
-Once the index is active, a tool-capable model can use **Search Documents** (`search_documents`) to find passages in your private folders and libraries shared with you. The **Read-only tools** policy includes it. For a **Custom** policy, open **Settings → Tools → Server Tools → Role permissions** and allow **Search Documents**. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md#limit-tools-by-role).
+Once the index is active, a tool-capable model can use **Search Documents** (`search_documents`) to find passages in your private folders and libraries shared with you. The **Read-only actions** policy includes it. For a **Selected actions** policy, open **Settings → Tools → Allowed Actions** and allow **Search Documents**. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md#limit-tools-by-role).
 
 ### Try it now
 
@@ -110,7 +110,7 @@ If `updating` is `true`, the passage comes from an earlier version. Both the tex
 
 ## Troubleshooting
 
-- **Enable Search…** is disabled. In **Accounts**, turn on **Require Sign-In** and confirm at least one person has an enabled account. If you selected a document Mac, check that it’s online.
+- **Enable Search…** is disabled. Require sign-in (**Settings → Server → Allow Access For → Only People You Invite**) and confirm at least one person has an enabled account. If you selected a document Mac, check that it’s online.
 - **Document search needs attention.** Check the index, available storage, and embedding model on the Mac shown in the **Search** row.
 - **Document search is unavailable.** If the active document Mac is offline, choose **Retry Connection** when available or open **Connected Macs…** to check the pairing. To rebuild locally, set **Process documents on** to **This Mac**, choose **Return to This Mac…**, then **Build Index**. If the document Mac hosts shared folders, remove those libraries before switching. Mount the folders on the server Mac and add them again with the intended access.
 - **Some files couldn’t be indexed.** Check folder access and available storage, then choose **Rescan**. Look for an updated **Last scan** time.

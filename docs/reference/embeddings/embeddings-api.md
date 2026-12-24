@@ -14,7 +14,7 @@ Pico AI Server serves text embeddings from an installed embedding model over two
 | `POST` | `/api/embed` | Ollama-compatible |
 
 ## Authentication
-The embeddings routes follow the same rule as the other inference endpoints. With **Require Sign-In** off (the **Accounts** tab), you can call them without a key. With it on, send a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header. See [Authentication](../endpoint-summary.md#authentication).
+The embeddings routes follow the same rule as the other inference endpoints. With sign-in not required (**Settings → Server → Allow access for**), you can call them without a key. With it on, send a valid `Authorization: Bearer <api-key>` or `X-API-Key: <api-key>` header. See [Authentication](../endpoint-summary.md#authentication).
 
 ## Supported embedding models
 Pico serves embeddings only from this set of models, and only when the model is already installed. Name a model by its full Hugging Face ID or by its repository name (the part after `/`), ignoring case — for example, `Nemotron-3.5-Embed-1B-BF16` resolves to `nvidia/Nemotron-3.5-Embed-1B-BF16`.

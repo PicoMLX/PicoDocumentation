@@ -24,11 +24,11 @@ Use the `pico` command to chat in Terminal or send a prompt from a script. [Fini
    pico server status
    ```
 
-   Look for `PicoServer is listening at http://127.0.0.1:7426/`. If you changed the port in **Settings → Server**, add `--port` and that port number to each command.
+   Look for `PicoServer is listening at http://127.0.0.1:7426/`. If you changed the port in **Settings → Advanced → Network**, add `--port` and that port number to each command.
 
    `pico serve` is short for `pico server start`. It leaves a running server alone. The status check uses `HEAD /` and works even when sign-in is required.
 
-3. If **Require Sign-In** is on, ask the administrator for your API key from **Settings → Accounts → People**. This command reads the key without displaying it or putting it in your shell history.
+3. If sign-in is required, ask the administrator for your API key from **Settings → Server → People**. This command reads the key without displaying it or putting it in your shell history.
 
    ```bash
    read -rs 'PICO_API_KEY?Pico API key: ' && export PICO_API_KEY && echo
@@ -145,7 +145,7 @@ Start the server on the host Mac. The CLI can check another Mac's status but can
 ## Troubleshoot a command
 
 - **A text editor opens.** Exit the editor and repeat the `PATH` step. Check `command -v pico` before trying again.
-- **The server doesn't respond.** Check the port under **Settings → Server**. For a local server on port `8080`, run `pico serve --port 8080` and `pico list --port 8080`.
+- **The server doesn't respond.** Check the port under **Settings → Advanced → Network**. For a local server on port `8080`, run `pico serve --port 8080` and `pico list --port 8080`.
 - **Status succeeds but the model list returns 401.** Set `PICO_API_KEY` for this account, then retry `pico list`.
 - **A model returns 404.** Copy the full ID from `pico list`, including the repository name. Models that another engine provides directly can run without a local catalog entry for `pico show` or `pico stop`.
 - **A model is missing from `pico ps`.** Check `pico list` for availability. Models that another engine opens on demand can be available without appearing in the local MLX list.

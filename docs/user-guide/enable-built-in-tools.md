@@ -6,14 +6,14 @@ description: Turn on Pico AI Server's built-in tools, including the system info 
 
 Pico AI Server ships with **built-in tools** that a model can call during a conversation. When a tool-capable model decides it needs one, Pico AI Server runs the tool and feeds the result back into the model's answer. Some tools, such as the calculator and System Info, run entirely on your Mac; others, such as web search and web fetch, reach out to the internet on your behalf.
 
-Built-in tools are separate from the tools you connect through the Model Context Protocol (MCP). MCP connects Pico to *external* servers; built-in tools run *inside* Pico AI Server. Both are managed in Pico's settings, in the **Tools** tab, which has two views you switch between at the top: **Server Tools** (Pico's own tools and the role permissions) and **Connectors** (the external MCP servers Pico connects to).
+Built-in tools are separate from the tools you connect through the Model Context Protocol (MCP). MCP connects Pico to *external* servers; built-in tools run *inside* Pico AI Server. Both are managed in **Settings → Tools**: the **Connectors** section lists the external MCP servers Pico connects to, and the built-in tools appear below it, grouped by what they reach.
 
-This page shows how to enable built-in tools and uses the **System Info** tool as the worked example. You need a version of Pico AI Server that includes the **Tools** settings tab, and a model that supports tool (function) calling.
+This page shows how to enable built-in tools and uses the **System Info** tool as the worked example. You need a version of Pico AI Server that includes the **Tools** settings pane, and a model that supports tool (function) calling.
 
 ## Enable a built-in tool
 
 1. Open **Settings** in Pico AI Server.
-2. Select the **Tools** tab and choose the **Server Tools** view.
+2. Select the **Tools** pane.
 3. Turn on the individual tools you want to make available to models.
 
 Tools must be enabled before Pico can offer them to a model. A request can see a smaller set based on the caller's role, the endpoint's approval rules, and automatic tool selection.
@@ -49,7 +49,7 @@ Web queries go to an external search provider. Without a TinySearch key, Pico us
 
 With **Skills** enabled, a tool-capable model can load instructions from `SKILL.md` files. Pico uses bundled skills, skills you install, and skills exported by Pico MCP Bridge. Enabled MCP servers can supply standalone skills and skills linked to their tools.
 
-Open **Settings → Tools → Server Tools → Manage Skills…** and choose how to add instructions:
+Open **Settings → Tools**, open the **ⓘ** next to **Skills**, then choose **Manage Skills…** and how to add instructions:
 
 - Choose **Import Skills…** to copy a standalone `SKILL.md`, or select the skill's folder to include its reference files. You can also drag the file or folder into the skill manager.
 - Choose **Link Skills Folder…** to keep a collection in its existing location. For example, press **Shift-Command-G** in the picker to enter `~/.agents/skills`. Edit linked skills in their source folder. Pico picks up changes between chat turns. **Unlink** removes the collection from Pico and preserves its files.
@@ -116,14 +116,14 @@ A plain `/v1/chat/completions`, Ollama, or Responses request that does not opt i
 
 ## Connect external MCP servers
 
-The **Connectors** view of the **Tools** tab lists the external MCP servers Pico connects to. Their tools appear alongside the built-in ones and follow the same approval rules.
+The **Connectors** section of **Settings → Tools** lists the external MCP servers Pico connects to. Their tools appear alongside the built-in ones and follow the same approval rules.
 
-To add one, click **Add Connector…**. You can pick an app from the catalog — which includes **Xcode** — for setup instructions, or choose **Custom MCP Server** to add any server by its URL. Each connector in the list has an **info** button beside its switch; open it to see the connector's details.
+To add one, click **Add Connector…**. Pick an app or online service from the list — which includes **Xcode** — or choose **Enter Address…** to add any server by its URL. Each connector in the list has an **ⓘ** button beside its switch; open it to see the connector's details.
 
 - **On/Off switch.** A connector's details open with a live **On/Off** switch as the first row, matching the switch in the list. Turning it off disconnects the connector and withdraws its tools.
 - **Trust This Connector.** Turn this on if you trust the connector to identify its read-only tools. Under the default per-tool policy, trusted read-only tools run without asking.
 - **Per-tool modes.** Open a server to set each tool to **Ask First** (the default), **Run Without Asking**, or **Off**. An **Off** tool is never offered to your models or to `/mcp` clients. **Run Without Asking** lifts approval for that one tool — your choice, not a claim about the tool. **New Tools** sets the mode for tools the server adds later.
-- **Connector access.** With **Require Sign-In** on, **Connector access** sets who may use each connection — **Everyone**, **Administrators only**, or **Selected users**. This audience is separate from the Server Tools role policy and narrows access on top of it. See [Choose who can use a connector](./accounts-and-tool-permissions.md#choose-who-can-use-a-connector).
+- **Who can use a connector.** With sign-in required, the **Who Can Use Connectors** section sets who may use each connection — **Everyone**, **Administrators**, or **Selected people**. This audience is separate from the **Allowed Actions** role policy and narrows access on top of it. See [Choose who can use a connector](./accounts-and-tool-permissions.md#choose-who-can-use-a-connector).
 - **Pico Sandbox** (macOS). This optional companion runs commands in a Linux virtual machine. See [Connect Pico Sandbox](./pico-sandbox.md).
 - **Xcode** needs macOS 26 or later and Xcode 26.3 or later selected with `xcode-select`. Open Xcode and **Pico MCP Bridge** on the server Mac, then select **Xcode** under **Add Connector…** and save the connection. The preset allows read-only tools, asks before builds and tests, and leaves the rest **Off**. In updater-enabled builds, choose **Check for Updates…** from the bridge’s menu bar item. See the [Pico MCP Bridge setup guide](https://github.com/PicoMLX/PicoXcodeBridge#install).
 
@@ -132,5 +132,5 @@ To add one, click **Add Connector…**. You can pick an app from the catalog —
 Some tools reveal information about your machine. The **System Info** tool, for example, participates in the LAN-access privacy warning: if you expose Pico AI Server over your local network, enabling it lets connecting clients learn details about your host.
 
 - Enable only the tools you actually need.
-- If you share Pico AI Server on a LAN, turn on **Require Sign-In** in the **Accounts** tab so untrusted clients cannot trigger tool calls. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md).
-- Review the privacy warning shown in the **Tools** tab before turning on tools that expose host or network information.
+- If you share Pico AI Server on a LAN, require sign-in (**Settings → Server → Allow access for → Only People You Invite**) so untrusted clients cannot trigger tool calls. See [Accounts and Tool Permissions](./accounts-and-tool-permissions.md).
+- Review the privacy warning shown in the **Tools** pane before turning on tools that expose host or network information.

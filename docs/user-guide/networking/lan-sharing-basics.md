@@ -3,15 +3,15 @@ title: LAN Sharing Basics
 sidebar_position: 1
 ---
 
-LAN Mode is controlled by the `Allow local network connections` setting in the native app. When that setting is on, Pico AI Server listens on every interface. When it is off, only the local Mac can connect.
+LAN Mode is controlled by the **Allow access for** setting in **Settings → Server**. When you allow access beyond **Only This Mac**, Pico AI Server listens on every interface. When you choose **Only This Mac**, only the local Mac can connect.
 
 The default port is `7426`. A client on another device needs a routed path to the host Mac — same Wi-Fi or wired LAN is the simple case.
 
 ## Turn on LAN sharing
 
-1. Open Settings and select the **Server** tab.
-2. Turn on `Allow local network connections`.
-3. Click `Apply and Restart Server`. If the server is stopped, click `Apply and Start Server`.
+1. Open **Settings → Server**.
+2. Under **Allow Access For**, choose **Only People You Invite** to require sign-in, or **Anyone on the Same Network** to allow access without a key.
+3. The change applies immediately and restarts the server if it is running.
 4. Copy the server address from the menu bar.
 
 ## Verify it worked

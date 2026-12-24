@@ -17,18 +17,18 @@ reachable, and only text you can already see in them.
 
 Working across chats happens inside saved chats, so it needs accounts:
 
-- The admin has turned on **Require Sign-In** in **Settings → Accounts**, and you
+- The admin has required sign-in (**Settings → Server → Allow access for**), and you
   are signed in. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
 - You are using the built-in [Web Chat](./use-the-webui.md), so your chats are
   saved under your account. A stateless API request has no saved chat to work
   from.
 - The chat uses a tool-capable model, so it can call the chat tools.
 - Your role is allowed to call the tools. Reading tools are read-only; relaying
-  is a write. A **Read-only tools** role can still find and read chats but cannot
-  relay — add **Send to Chat** to a **Custom** policy to allow that. See
+  is a write. A **Read-only actions** role can still find and read chats but cannot
+  relay — add **Send to Chat** to a **Selected actions** policy to allow that. See
   [Limit tools by role](../accounts-and-tool-permissions.md#limit-tools-by-role).
 - To ask a destination chat for a reply, a **Default model** is set in
-  **Settings → Web Chat**. The reply runs on that model, not the chat's selected
+  **Settings → Models**. The reply runs on that model, not the chat's selected
   model.
 
 There is no separate switch to turn this on in the **Tools** tab. The tools
@@ -112,7 +112,7 @@ The reply runs as a fresh turn in the destination chat on the server's **Default
 model**, with no tools of its own, and posts there. If you continue the source
 conversation or switch branches before it finishes, Pico skips the late reply so
 your current work takes precedence. Without a default model set in
-**Settings → Web Chat**, Pico asks you to choose one before it can reply.
+**Settings → Models**, Pico asks you to choose one before it can reply.
 
 ## What cross-chat can and can't see
 
@@ -156,7 +156,7 @@ your current work takes precedence. Without a default model set in
   **Cause:** The destination chat was generating a reply or had already moved on.
   **Fix:** Wait until that chat is idle and ask again.
 - **Symptom:** You asked for a reply, but none is posted.
-  **Cause:** No **Default model** is set in **Settings → Web Chat**, or you
+  **Cause:** No **Default model** is set in **Settings → Models**, or you
   continued the source chat and Pico skipped the late reply.
   **Fix:** Set a default model, and let the destination finish before you keep
   typing.
@@ -165,10 +165,10 @@ your current work takes precedence. Without a default model set in
   read or relayed to, or you are signed in as someone other than its owner.
   **Fix:** Restore the chat in Web Chat, or ask Pico to include archived chats
   when it searches; make sure you are signed in as the chat's owner.
-- **Symptom:** A **Read-only tools** role can read other chats but cannot relay.
+- **Symptom:** A **Read-only actions** role can read other chats but cannot relay.
   **Cause:** Relaying is a write, which a read-only policy withholds.
-  **Fix:** Switch the role to a **Custom** policy and allow **Send to Chat**, or
-  use **All enabled tools**.
+  **Fix:** Switch the role to a **Selected actions** policy and allow **Send to Chat**, or
+  use **All actions**.
 
 ## Next steps
 

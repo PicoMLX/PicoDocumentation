@@ -5,7 +5,7 @@ sidebar_position: 2
 
 Use this page when you need a stable server address for another person or another app. Pico AI Server exposes helper endpoints for both host name and IP address, and the menu extra copies an IP-based server address by default.
 
-Pico AI Server must be running. Turn on **Allow local network connections** to connect from another device. With **Require Sign-In** on, add `-H "Authorization: Bearer YOUR_API_KEY"` to the commands below and replace `YOUR_API_KEY` with your account's key. See [Connect a Client](../getting-started/connect-a-client.md).
+Pico AI Server must be running. Allow access beyond **Only This Mac** (**Settings → Server → Allow Access For**) to connect from another device. With **Require Sign-In** on, add `-H "Authorization: Bearer YOUR_API_KEY"` to the commands below and replace `YOUR_API_KEY` with your account's key. See [Connect a Client](../getting-started/connect-a-client.md).
 
 ## Choose an address to share
 

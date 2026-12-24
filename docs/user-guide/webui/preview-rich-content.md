@@ -52,7 +52,7 @@ Several of Pico's built-in tools return their results as interactive app views i
 
 These views are read-only displays, and they make no network requests of their own. Any follow-up action a view offers is limited to read-only tools that need no approval, and Pico rechecks the signed-in person's permissions on every call — a saved card cannot grant permission to call a tool. An app view can be wider than the normal chat reading width, and the **Calendar** view adapts to the space it has: an agenda in a narrow panel, a compact week grid at medium widths, and a full seven-day grid when wide, always keeping the day you selected.
 
-1. Enable the matching tool in **Settings → Tools → Server Tools** (some, such as **Weather**, are off until you turn them on and grant the macOS permission they need). See [Enable Built-in Tools](../enable-built-in-tools.md).
+1. Enable the matching tool in **Settings → Tools** (some, such as **Weather**, are off until you turn them on and grant the macOS permission they need). See [Enable Built-in Tools](../enable-built-in-tools.md).
 2. In Web Chat, ask a question the tool answers — for example, "What's the weather today?" or "Show me next week on my calendar."
 3. Read the inline view, and use its controls where it has them.
 
