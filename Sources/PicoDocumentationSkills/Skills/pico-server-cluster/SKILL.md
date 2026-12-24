@@ -26,7 +26,7 @@ Identify the host, the member, and the last step that worked. Start at that step
 
 ## Act on the first failed step
 
-- **Discovery or pairing.** In **Settings → Server → Mac Cluster → Configure…** on both Macs, enable clustering. Check that both servers are running with local connections and discovery on. Choose the host, request pairing, and accept on the other Mac only when prompted. For network pairing, follow the six-digit verification prompt. If setup shows **Update Pico Server on both Macs**, the Macs use different cluster protocols. Update both to the same Pico Server release and retry pairing.
+- **Discovery or pairing.** On both Macs, open **Settings → Connected Macs**, click **Set Up…** next to **Mac Cluster**, and turn on **Enable Clustering**. Check that both servers are running, that **Settings → Server → Allow Access For** is not **Only This Mac**, and that **Discoverable on the network** is on in **Settings → Advanced → Network**. Choose the host, request pairing, and accept on the other Mac only when prompted. For network pairing, follow the six-digit verification prompt. If setup shows **Update Pico Server on both Macs**, the Macs use different cluster protocols. Update both to the same Pico Server release and retry pairing.
 - **Image prompts.** Check that the host has selected a vision-capable model. The host encodes the images for both Macs. Cluster mode does not support audio or video attachments.
 - **Connected but waiting.** Check **Connection Details** on the named Mac. Use the highlighted socket on its picture. A service label such as Thunderbolt 4 doesn't establish the link generation. For `noIPv4` check the active service, for `linkChanged` wait for the link to settle, and for `noPort` let the previous session release its TCP port.
 - **Connection check.** `beforeCopy` and `beforeStart` go from member to host. `reverse` goes from host to member. For `bind` check the starting Mac's address. For `timeout` check both apps and whether the receiving Mac permits Pico connections. An unbound route comparison cannot establish where the failed check went. Avoid guessing at DHCP, firewall, VPN, or cable faults.
@@ -36,6 +36,6 @@ Identify the host, the member, and the last step that worked. Start at that step
 
 ## Verify recovery
 
-On the host, select a compatible **Default model** in **Settings → Web Chat**. If already selected, click **Use on Both Macs** when offered. Confirm **Cluster ready**, then complete a short prompt with that model. A model list tests forwarding alone. Repeat the original client request if needed.
+On the host, select a compatible **Default model** in **Settings → Models**. If already selected, click **Use on Both Macs** when offered. Confirm **Cluster ready**, then complete a short prompt with that model. A model list tests forwarding alone. Repeat the original client request if needed.
 
 [Set up a Mac Cluster](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/networking/set-up-a-mac-cluster.md) · [Troubleshoot a Mac Cluster](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/networking/troubleshoot-a-mac-cluster.md) · [Check member forwarding](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/user-guide/networking/mac-cluster.md)

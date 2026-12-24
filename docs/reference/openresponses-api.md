@@ -17,7 +17,7 @@ A signed-in client can [attach a generation request to a stored chat](./conversa
 | --- | --- | --- | --- |
 | `input` | string or array | Yes | Pass text or a list of input items. Message items accept text and [images](#image-input) |
 | `instructions` | string | No | Replaces the server's default system prompt. Send an empty string to opt out of the default |
-| `model` | string | No | Falls back to the default model set in **Web Chat** settings if omitted. With no default set, the request returns `400` |
+| `model` | string | No | Falls back to the **Default model** set in **Settings → Models** if omitted. With no default set, the request returns `400` |
 | `stream` | boolean | No | `true` enables `text/event-stream` |
 | `pico_search_depth` | string | No | With the [Pico search extension](#search-depth), select `auto`, `quick`, or `thorough` for supported document and web searches |
 | `pico_search_confirmation` | object | No | Return a [one-time search decision](#search-confirmation) for the original question |
@@ -531,6 +531,6 @@ Error body shape
 ```
 
 ## Edge cases
-- If `model` is omitted, the request uses the default model set in **Web Chat** settings. If no default is set, or the default is no longer installed, the request returns `400`.
+- If `model` is omitted, the request uses the **Default model** set in **Settings → Models**. If no default is set, or the default is no longer installed, the request returns `400`.
 - Pico generates Responses results on demand. The retrieve, delete, cancel, and input-items routes under `/v1/responses/{response_id}` return `501 Not Implemented`.
 - A request with no instructions receives the server's [default system prompt](../user-guide/getting-started/default-system-prompt.md), if the admin set one. A top-level `instructions` value or a `developer` input item replaces that default. Sending `instructions: ""` keeps an empty system message, which means no default.

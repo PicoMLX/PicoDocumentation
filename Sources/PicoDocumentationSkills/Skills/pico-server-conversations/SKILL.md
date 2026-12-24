@@ -14,7 +14,7 @@ keywords:
 
 # Use the Conversations API
 
-- The Conversations API requires **Require Sign-In** and an account key. Each account owns its own stored conversations. With accounts disabled, these routes return 501.
+- The Conversations API requires sign-in to be on (**Settings → Server → Allow Access For → Only People You Invite**) and an account key. Each account owns its own stored conversations. With accounts disabled, these routes return 501.
 - Use `/v1/conversations` to list or create conversations and `/v1/conversations/{id}` to retrieve, update, or delete a conversation. Use the `items` routes for messages and related items.
 - Supply `X-Pico-Conversation-Id` with `X-Pico-Item-Id` on Chat Completions or Responses to give tools a saved chat's workspace. Clients still send history and save their own items. The optional `X-Pico-Time-Zone` takes an IANA identifier.
 - The `highlights` array on a message stores Web Chat passage marks. Omit the field on edit to keep it, supply an array to replace it, or send `null` to clear it.

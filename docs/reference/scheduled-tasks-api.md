@@ -13,7 +13,7 @@ are **created and edited by the model** during a chat, through the
 user's approval — there is no endpoint that creates a task. For the chat-side
 workflow, see [Schedule Tasks in Chat](../user-guide/webui/schedule-tasks-in-chat.md).
 
-Scheduled tasks require accounts. When **Require Sign-In** is off, these routes
+Scheduled tasks require accounts. When sign-in isn't required, these routes
 return `501 Not Implemented`. When sign-in is on, set `PICO_API_KEY` to the key for the account whose tasks you want to manage.
 
 ## Endpoints
@@ -123,7 +123,7 @@ A task ID that does not exist, or that belongs to another account, returns
 | `400` | The `conversation_id` query parameter is not a lowercase UUID v4. |
 | `401` | Missing or invalid API key. |
 | `404` | The `conversation_id`, or the task being canceled, does not exist or belongs to another account. |
-| `501` | **Require Sign-In** is off, so scheduled tasks are unavailable. |
+| `501` | Sign-in isn't required, so scheduled tasks are unavailable. |
 | `503` | The task scheduler is not running on the server. |
 
 ## Notes

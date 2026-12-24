@@ -1,35 +1,37 @@
 ---
 title: Accounts and Tool Permissions
 sidebar_position: 4
-description: Require sign-in for Pico AI Server and limit which built-in tools admins and non-admins can call.
+description: Require sign-in for Pico AI Server and limit which built-in tools administrators and members can call.
 ---
 
-Pico AI Server starts open: anyone who can reach the Mac can send requests, and every enabled tool is available to every caller. The **Accounts** settings let you tighten both halves of that — who may connect at all, and which tools each person's role may call. This page is for the admin running the server.
+Pico AI Server starts open: anyone who can reach the Mac can send requests, and every enabled tool is available to every caller. Pico's **Server** and **Tools** settings let you tighten both halves of that — who may connect at all, and which tools each person's role may call. This page is for the admin running the server.
 
-You need a version of Pico AI Server whose settings include the **Accounts** tab. If you remember this tab as **Access**, it was renamed; the stored tab is the same, so Pico still opens where you left it.
+Who may connect is set in **Settings → Server**, under **Allow Access For**; the people who can sign in are managed on the **People** page there. If you remember these as the **Accounts** or **Access** tab, they moved into the **Server** pane.
 
 ## Require people to sign in
 
-The setup wizard turns on **Require Sign-In** when you create your account; it stays off only if you chose **Continue without accounts…**. With it off, Pico does not ask for credentials.
+The setup wizard requires sign-in when you create your account; it stays off only if you chose **Continue without accounts…**. With it off, Pico does not ask for credentials.
 
-1. Open **Settings** in Pico AI Server.
-2. Select the **Accounts** tab.
-3. Turn on **Require Sign-In**.
+1. Open **Settings → Server** in Pico AI Server.
+2. Under **Allow Access For**, choose **Only People You Invite**.
 
-The toggle's footnote tells you which rule is in force:
+The three choices under **Allow Access For** decide who can reach Pico:
 
-- **On** — "People sign in with the link in their invitation. Apps connect with that person's API key."
-- **Off** — "Anyone who can connect to this Mac can use Pico without an API key."
+- **Only This Mac** — "Other devices can't connect." If sign-in is on, apps on this Mac still need an API key.
+- **Only People You Invite** — "People sign in from any device on your network." When no one can sign in yet, Pico asks you to invite the first person.
+- **Anyone on the Same Network** — "No sign-in required. This includes the tools you turn on."
 
-With sign-in on, an app authenticates as a person by sending that person's API key. A request that arrives with no key, or a key you have not issued, is refused with `401 Unauthorized`. Buttons elsewhere in the app that used to read "Access Settings…" now read "Accounts Settings…" and bring you to this same tab.
+To require a key from apps on this Mac without letting other devices connect, keep **Only This Mac** and turn on **Require sign-in on this Mac** in **Settings → Advanced → Network**.
+
+With sign-in on, an app authenticates as a person by sending that person's API key. A request that arrives with no key, or a key you have not issued, is refused with `401 Unauthorized`.
 
 ### Pico asks before it opens the door
 
-Turning **Require Sign-In** back off is the moment that exposes your machine, so Pico confirms it — but only when the exposure is real. When local network connections are on *and* at least one tool or MCP server is enabled, you'll see:
+Choosing **Anyone on the Same Network** is the moment that exposes your machine, so Pico confirms it:
 
-> **Turn Off Sign-In?** Anyone on your local network will be able to use Pico and its enabled tools without an API key.
+> **Allow anyone on the same network?** They can use Pico and the tools you turn on without signing in.
 
-Choose **Turn Off** to proceed or **Cancel** to keep sign-in on. If local network access is off, or every tool is disabled, there's nothing extra to expose, so Pico turns sign-in off immediately without the prompt.
+Choose **Allow Anyone** to proceed, or cancel to keep sign-in on. When no tools or MCP servers are enabled, the message leaves out the part about tools.
 
 ## Open the Dashboard from another device
 
@@ -37,15 +39,15 @@ With accounts enabled, each person can open **Dashboard** in Web Chat and use th
 
 ## Limit tools by role
 
-Signing people in also gives you two roles to assign tools to: **admin** and **non-admin**. Each role has its own tool policy, and until you choose a restriction, both roles keep full access to every enabled tool.
+Signing people in also gives you two roles to assign tools to: **Administrators** and **Members**. Each role has its own tool policy, and until you choose a restriction, both roles keep full access to every enabled tool.
 
-In **Settings → Tools → Server Tools → Role permissions**, set the **Admins** and **Non-admins** policies to one of:
+In **Settings → Tools**, under **Allowed Actions**, set the **Administrators** and **Members** policies to one of:
 
-- **All enabled tools** — the role can call any tool you've turned on in the **Tools** tab. This is the starting point for both roles.
-- **Read-only tools** — the role can call only tools that read; tools that write files, send non-GET web requests, drive the browser, or change Calendar, Reminders, or Contacts are withheld.
-- **Custom** — you select the tool actions the role may call. New actions require an explicit selection.
+- **All actions** — the role can call any tool you've turned on in **Settings → Tools**, including actions from tools and connectors you add later. This is the starting point for both roles.
+- **Read-only actions** — the role can call only actions that Pico or a connector you trust marks as read-only, such as listing files; actions that write files, send non-GET web requests, drive the browser, or change Calendar, Reminders, or Contacts are withheld.
+- **Selected actions** — you select the tool actions the role may call. New actions stay off until you turn them on.
 
-Role limits only make sense once people sign in. With **Require Sign-In** off, everyone connects the same anonymous way, so the role controls stay visible but disabled, next to a **Set up accounts** link that points you back to sign-in. Your saved policies are preserved while sign-in is off and take effect again when you turn it back on.
+Role limits only make sense once people sign in, so the **Allowed Actions** section appears only while sign-in is required. Your saved policies are preserved while sign-in is off and take effect again when you turn it back on.
 
 ### How a limit is enforced
 
@@ -54,34 +56,32 @@ A role's policy shapes both what a caller sees and what actually runs:
 - Restricted tools are filtered out of the tool list that chat requests and MCP clients receive, so a model in that role is never offered a tool it may not use.
 - Before any tool runs, Pico rechecks the current account, role, policy, and the global tool switches — including for a call that was approved earlier. A tool that leaves a role's allowance between approval and execution does not run.
 
-The role policy applies to both chat and `/mcp`. With **Skills** enabled, both roles can use `load_skill` and `load_skill_reference`, including with **Custom** or **Read-only tools** selected. A shared skill can describe a restricted tool. The role policy still governs calls to that tool.
+The role policy applies to both chat and `/mcp`. With **Skills** enabled, both roles can use `load_skill` and `load_skill_reference`, including with **Selected actions** or **Read-only actions** selected. A shared skill can describe a restricted tool. The role policy still governs calls to that tool.
 
 ## Choose who can use a connector
 
-Role limits apply to Pico's own built-in tools. The external MCP servers you add as **Connectors** have a separate, per-connection audience. Open **Settings → Tools → Connectors → Connector access** and set each configured connection to one of:
+Role limits apply to Pico's own built-in tools. The external MCP servers you add as **Connectors** have a separate, per-connection audience. Open **Settings → Tools** and, under **Who Can Use Connectors**, set each connection to one of:
 
 - **Everyone** — the shared default, which keeps a connector's existing behavior for every caller.
-- **Administrators only** — only an active administrator account may use it.
-- **Selected users** — only the accounts you check. Check administrators explicitly if they also need access.
+- **Administrators** — only an active administrator account may use it.
+- **Selected people** — only the accounts you check. Check administrators explicitly if they also need access.
 
-Choosing audiences needs **Require Sign-In** on; with sign-in off, every private connector stays locked. The audience narrows access on top of the Server Tools role policy and the connector's own per-tool action settings — it never widens them. Renaming a connector or a person keeps their permissions. A change to an audience takes effect on later tool calls, including calls from an open chat or MCP session, but does not remove results already saved in a conversation.
+Choosing audiences needs sign-in on; with sign-in off, every private connector stays locked. The audience narrows access on top of the **Allowed Actions** role policy and the connector's own per-tool action settings — it never widens them. Renaming a connector or a person keeps their permissions. A change to an audience takes effect on later tool calls, including calls from an open chat or MCP session, but does not remove results already saved in a conversation.
 
 ### Browse a DBngin PostgreSQL database read-only
 
-The bundled **DBngin** connector can expose a PostgreSQL database for read-only browsing in chat. It is a separate opt-in, off until you enable it, and it requires **Require Sign-In**. DBngin administration stays limited to administrators with connector access; members can see server listings only when allowed.
+The bundled **DBngin** connector can expose a PostgreSQL database for read-only browsing in chat. It is a separate opt-in, off until you enable it, and it works only when sign-in is required. DBngin administration stays limited to administrators with connector access; members can see server listings only when allowed.
 
 1. In DBngin, start the PostgreSQL server you want to share, and prepare a dedicated read-only PostgreSQL login. Everyone allowed to browse uses that one login and sees the same data.
-2. Edit the DBngin connector and set **List Servers** (`list_servers`) and **Browse PostgreSQL** (`browse_postgres`) to **Run Without Asking**.
-3. Set the connector's audience, turn on **Allow read-only PostgreSQL browsing**, choose the local server, enter the dedicated role and any password, and select **Verify and Save Login**. Repeat for each server you share.
+2. Edit the DBngin connector and set **List Servers** (`list_servers`) and **Browse PostgreSQL** (`browse_postgres`) to **Always Allow**.
+3. Set the connector's audience, turn on **Let people read PostgreSQL data**, choose the local server, enter the dedicated role and any password, and select **Verify and Save Login**. Repeat for each server you share.
 
 Pico connects to the running server over loopback; it never starts a server. The reader refuses privileged logins (including the `postgres` superuser) and omits writable tables, views, system schemas, and Pico's private document indexes. The model supplies no SQL, host, port, or login. Credentials are stored in the Mac's Keychain, and **Remove Login** deletes them. Previews are bounded — up to 200 databases, 500 tables, 64 columns, and 25 rows per page. On a shared Mac, configure database authentication separately, because the Pico account check only protects access made through Pico.
 
 ## Verify it worked
 
-In the **Accounts** tab:
-
-1. Turn on **Require Sign-In**, enable at least one tool in the **Tools** tab, and make sure local network connections are on. Turn **Require Sign-In** off again — the **Turn Off Sign-In?** confirmation appears.
-2. With sign-in on, open the **Tools** tab and set **Non-admins** to **Read-only tools**. A non-admin's requests no longer list a write-capable tool such as a file writer.
+1. In **Settings → Server**, choose **Only People You Invite** under **Allow Access For** and enable at least one tool in **Settings → Tools**. Then choose **Anyone on the Same Network** — the **Allow anyone on the same network?** confirmation appears.
+2. With sign-in on, open **Settings → Tools** and set **Members** to **Read-only actions** under **Allowed Actions**. A member's requests no longer list a write-capable tool such as a file writer.
 
 From a client that signs in as a person, list the models the server offers, sending that person's API key:
 
@@ -90,22 +90,22 @@ curl http://127.0.0.1:7426/v1/models \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
-Replace `YOUR_API_KEY` with the key issued to the signing-in account. With **Require Sign-In** on, a signed-in request still gets its JSON list of models back; the account's role decides which tools, not which models, it may call.
+Replace `YOUR_API_KEY` with the key issued to the signing-in account. When sign-in is required, a signed-in request still gets its JSON list of models back; the account's role decides which tools, not which models, it may call.
 
 ## Troubleshooting
 
-- **Symptom:** The role (admin / non-admin) tool policies are grayed out.
-  **Cause:** **Require Sign-In** is off, so there are no roles to apply a policy to.
-  **Fix:** Turn on **Require Sign-In** (or follow the **Set up accounts** link), then set each role's policy. Your earlier choices are still there.
+- **Symptom:** You can't find the role tool policies.
+  **Cause:** Sign-in is off, so there are no roles to apply a policy to, and the **Allowed Actions** section is hidden.
+  **Fix:** Require sign-in (**Settings → Server → Allow Access For → Only People You Invite**), then set each role's policy under **Allowed Actions**. Your earlier choices are still there.
 - **Symptom:** A model stopped calling a tool you expected it to use.
-  **Cause:** The caller's role is on **Read-only tools** or a **Custom** list that excludes the tool.
-  **Fix:** Add the tool's action to that role's **Custom** list, or switch the role to **All enabled tools**.
+  **Cause:** The caller's role is on **Read-only actions** or a **Selected actions** list that excludes the tool.
+  **Fix:** Add the tool's action to that role's **Selected actions** list, or switch the role to **All actions**.
 - **Symptom:** You added a new tool, but a restricted role can't reach it.
-  **Cause:** A **Custom** policy names actions explicitly and excludes anything it hasn't been told to allow.
-  **Fix:** Open the role's **Custom** list and select the new action.
-- **Symptom:** Turning off **Require Sign-In** didn't prompt you.
-  **Cause:** Local network connections were off, or every tool was disabled, so there was nothing extra to expose.
-  **Fix:** None needed — Pico skips the confirmation when it has nothing to warn about.
+  **Cause:** A **Selected actions** policy names actions explicitly and excludes anything it hasn't been told to allow.
+  **Fix:** Open the role's **Selected actions** list and select the new action.
+- **Symptom:** Choosing **Anyone on the Same Network** didn't mention the tools you turned on.
+  **Cause:** No tools or MCP servers were enabled, so there was nothing extra to expose.
+  **Fix:** None needed — Pico leaves that part out of the confirmation when it has nothing to warn about.
 
 ## Next steps
 

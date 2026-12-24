@@ -16,6 +16,6 @@ keywords:
 - Set `model` to a supported, already-installed embedding model, by full Hugging Face ID or by repository name. For example, use `nvidia/Nemotron-3.5-Embed-1B-BF16` if installed. An unsupported or missing model returns `404` without starting a download.
 - On the OpenAI route, `encoding_format` is `float` (default) or `base64` (little-endian `float32`). `dimensions`, if sent, must equal the model's native dimension or the request returns `400`. Token usage is reported as `0`.
 - The Ollama route returns vectors under `embeddings` with a `total_duration`, and ignores `truncate`, `options`, `keep_alive`, and `dimensions`.
-- The embeddings routes follow the same **Require Sign-In** authentication as the other inference endpoints.
+- The embeddings routes follow the same sign-in rule as the other inference endpoints.
 
 [Embeddings API](https://github.com/PicoMLX/PicoDocumentation/blob/master/docs/reference/embeddings/embeddings-api.md)

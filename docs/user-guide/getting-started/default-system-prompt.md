@@ -14,10 +14,10 @@ behavior once, on the server, instead of relying on every client to send its own
 ## Set the default
 
 1. Open the native Pico AI Server app settings.
-2. Open the **Engines** tab.
-3. Edit the text under **System Prompt**.
+2. Open **Settings → Models** and, under **Responses**, choose **Edit…** on the **Instructions** row.
+3. Edit the text.
    The shipped prompt asks Pico to lead with the answer and its main reason, then give supporting facts in order of importance. It also asks Pico to reply in the user's language.
-4. To go back to the shipped text, click **Restore Default System Prompt**.
+4. To go back to the shipped text, click **Use Default**.
 5. To send no default at all, clear the field and leave it empty.
 
 The default is stored on the server and applies to new requests immediately. It

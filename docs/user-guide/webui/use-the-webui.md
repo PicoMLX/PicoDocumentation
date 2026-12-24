@@ -77,7 +77,7 @@ The available tools determine which examples appear. For example, the directions
 
 ## Where your chats are stored
 
-When the admin enables user accounts (**Require Sign-In**, in the **Accounts** settings tab), the bundled web chat saves your conversations on the server under your account, so you can continue a chat in another browser or on another device signed in to the same account on that server. See the [Conversations API](../../reference/conversations/conversations-api.md) for how a client stores and reads those chats.
+When the admin enables user accounts (sign-in, under **Settings → Server → Allow access for**), the bundled web chat saves your conversations on the server under your account, so you can continue a chat in another browser or on another device signed in to the same account on that server. See the [Conversations API](../../reference/conversations/conversations-api.md) for how a client stores and reads those chats.
 
 With user accounts off, server-side chat storage is unavailable: the Conversations API answers `501`.
 
@@ -97,7 +97,7 @@ You can send a message, get a response, and find the conversation again in the s
 - **Document search** is missing. On a desktop, open **+ → Tools** and check that **Search Documents** is enabled under **Pico**. If the tool is missing, ask the administrator to check [document search and role permissions](../documents/search-your-documents.md#search-from-chat).
 - **Symptom:** The WebUI loads, but the model picker is empty.
   **Cause:** No model is available, or the available model is hidden from the WebUI.
-  **Fix:** Check the native app `Models` tab first.
+  **Fix:** Check **Settings → Models** in the native app first.
 - **Symptom:** An image upload is rejected.
   **Cause:** The selected model is not vision-capable.
   **Fix:** Switch to a model with vision support.

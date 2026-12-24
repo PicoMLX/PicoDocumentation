@@ -22,13 +22,13 @@ There are two kinds of task:
 
 Scheduled tasks live in saved chats, so they need accounts:
 
-- The admin has turned on **Require Sign-In** in **Settings → Accounts**, and
+- The admin has required sign-in (**Settings → Server → Allow access for**), and
   you are signed in. See [Accounts and Tool Permissions](../accounts-and-tool-permissions.md).
-- **Scheduled Tasks** is enabled in **Settings → Tools → Server Tools**. It is
+- **Scheduled Tasks** is enabled in **Settings → Tools**. It is
   on by default. The role you sign in as must be allowed to call the scheduling
   tools; see [Limit tools by role](../accounts-and-tool-permissions.md#limit-tools-by-role).
 - The chat uses a tool-capable model, so it can call the scheduling tools.
-- For a **run task**, a **Default model** is set in **Settings → Web Chat**.
+- For a **run task**, a **Default model** is set in **Settings → Models**.
   Runs execute on the server's default model at the time they are due, not the
   chat's selected model. Without one, the run posts "There's no default model to
   run it on."
@@ -95,16 +95,16 @@ A client that reads the API directly can confirm the same task over
 
 - **Symptom:** The model answers that scheduled tasks are not available, or
   never offers to schedule anything.
-  **Cause:** **Scheduled Tasks** is off in **Settings → Tools → Server Tools**,
+  **Cause:** **Scheduled Tasks** is off in **Settings → Tools**,
   your role can't call the scheduling tools, or the chat isn't saved.
-  **Fix:** Turn on **Scheduled Tasks**, confirm **Require Sign-In** is on and you
+  **Fix:** Turn on **Scheduled Tasks**, confirm sign-in is required and you
   are signed in, and use the built-in Web Chat so the chat is stored.
 - **Symptom:** The model says a task has nowhere to post.
   **Cause:** The request isn't tied to a saved chat.
   **Fix:** Schedule from the built-in Web Chat, where chats are saved under your
   account, not from a stateless API request.
 - **Symptom:** A run task posts "There's no default model to run it on."
-  **Cause:** No **Default model** is set in **Settings → Web Chat**.
+  **Cause:** No **Default model** is set in **Settings → Models**.
   **Fix:** Choose a default model, then let the run fire again.
 - **Symptom:** A new task is refused with "the most allowed."
   **Cause:** You already have 20 scheduled tasks.

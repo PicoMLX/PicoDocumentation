@@ -26,7 +26,7 @@ After a fatal MLX error, a badge appears on the menu bar icon and the next launc
 
 Below the status area are the menu commands:
 
-- **Open Pico Web Chat** opens the built-in chat in your browser when the server is running and **Enable Web Chat** is on.
+- **Open Pico Web Chat** opens the built-in chat in your browser when the server is running and **Web Chat** is on.
 - **Open Dashboard** (`⌘⇧D`) opens the native dashboard. Choose **Benchmarks** there to run model health or speed checks. See [View the Dashboard](../webui/view-the-dashboard.md).
 - **Downloads** — opens the Downloads window.
 - **Documentation** — `⌘⇧?` — opens the online documentation. Hold Option to switch this command to **Open Discord**.
@@ -50,7 +50,7 @@ If the web chat loads in both cases, the menu command is working.
 ## Troubleshooting
 
 - **Symptom:** **Open Pico Web Chat** is dimmed and cannot be chosen.
-  **Fix:** Start the server. In **Settings → Web Chat**, turn on **Enable Web Chat**. Reopen the menu.
+  **Fix:** Start the server. In **Settings → Server**, turn on **Web Chat**. Reopen the menu.
 
 ## Next steps
 

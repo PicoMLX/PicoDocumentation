@@ -9,8 +9,8 @@ Open Pico Server on both Macs. For a direct connection, connect the Macs with a 
 
 ## Open the cluster setup
 
-1. On each Mac, open **Settings → Server** and start the server. Turn on **Allow local network connections** and **Discoverable on the local network**.
-2. Under **Run with Another Mac**, next to **Mac Cluster**, click **Configure…**.
+1. On each Mac, open **Settings → Server** and start the server. Under **Allow access for**, choose an option other than **Only This Mac** so the Macs can reach each other. Then open **Settings → Advanced → Network** and turn on **Discoverable on the network**.
+2. Open **Settings → Connected Macs** and, next to **Mac Cluster**, click **Set Up…**.
 3. Turn on **Enable Clustering**. If setup doesn't open, click **Set up pair…**. For a saved pair, click **Review pair…** when available.
 
 During first-run setup, you can also turn on **Enable Clustering** on the **Mac cluster** step.
@@ -21,7 +21,7 @@ During first-run setup, you can also turn on **Enable Clustering** on the **Mac 
 2. On **Choose the host**, leave **Host on this Mac** on to host here, or turn it off to host on the other Mac. Click **Request pairing**.
 3. On the other Mac, confirm the request with **Accept and host** or **Join**. For network pairing, enter the six-digit code on the requesting Mac when prompted.
 4. When the pair shows **Connected**, click **Done**. During first-run setup, use **Choose a model** on the host if offered.
-5. On the host, click **Choose Model…** or open **Settings → Web Chat**. Select a cluster-compatible **Default model**. If it's already the default, click **Use on Both Macs** when available. Keep both apps open while Pico prepares the model.
+5. On the host, click **Choose Model…** or open **Settings → Models**. Select a cluster-compatible **Default model**. If it's already the default, click **Use on Both Macs** when available. Keep both apps open while Pico prepares the model.
 
 ## Verify it worked
 
@@ -44,7 +44,7 @@ Remote direct memory access (RDMA) lets the Macs transfer data directly over Thu
 
 ## End the cluster
 
-Choose **Unpair…** in **Settings → Server → Mac Cluster → Configure…** or in Pico's menu bar item. Confirm **Unpair Macs**. This turns clustering off on both Macs and restores independent operation. If the other Mac is offline, it unpairs when the Macs can reach each other again.
+Choose **Unpair…** in **Settings → Connected Macs → Mac Cluster** or in Pico's menu bar item. Confirm **Unpair Macs**. This turns clustering off on both Macs and restores independent operation. If the other Mac is offline, it unpairs when the Macs can reach each other again.
 
 ## Troubleshooting
 
