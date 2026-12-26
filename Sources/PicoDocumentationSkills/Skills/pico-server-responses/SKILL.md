@@ -1,9 +1,10 @@
 ---
 name: pico-server-responses
-description: "Use Pico AI Server's OpenResponses endpoint. Send text and image items, handle reasoning events, and continue turns with function or MCP approval results."
+description: "Use Pico AI Server's OpenResponses endpoint. Send text, image, and video items, handle reasoning events, and continue turns with function or MCP approval results."
 keywords:
   - POST /v1/responses
   - input_image
+  - input_video
   - reasoning_text.delta
   - mcp_approval_request
   - mcp_approval_response
@@ -25,7 +26,7 @@ keywords:
 - Repeat the original request with both extensions and add `pico_search_confirmation` containing its `id`, `action: "search"` and the exact approved `query` (1–180 UTF-8 bytes), or `action: "documents_only"` and no query. The first makes one Quick web lookup before documents. The second skips web search. Never save or replay the decision. IDs work once, for up to 10 minutes or until a server restart.
 - For web citations, link the exact span of each `url_citation` to its URL. A label such as `[W1]` applies to that answer only. Keep the original text for history and leave unannotated numbers as text.
 
-- Use `POST /v1/responses` with a string or list of input items. To send an image, include an `input_image` content part with `image_url` set to a reachable image URL or a data URL, and use a vision-capable model.
+- Use `POST /v1/responses` with a string or list of input items. To send an image, include an `input_image` content part with `image_url` set to a reachable image URL or a data URL, and use a vision-capable model. To send video, include an `input_video` content part with `video_url` set to a reachable video URL or a data URL (or an object with a `url` field), and use a model that can read video.
 - Set top-level `instructions` to override the server default. An empty string opts out. With `stream: true`, keep `response.output_text` and `response.reasoning_text` events separate.
 - Include earlier input and relevant output items when continuing a conversation. Routes that retrieve, delete, or cancel a stored response return 501.
 - Use `max_tool_calls` to bound the number of tool-calling passes in one request. The default is 10. Values below 1 return 400 and values above 32 use a limit of 32. Several calls can run in one pass.
