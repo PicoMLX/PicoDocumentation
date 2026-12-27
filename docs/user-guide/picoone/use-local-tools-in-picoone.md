@@ -3,7 +3,7 @@ title: Use local tools in PicoOne
 sidebar_position: 4
 ---
 
-Choose a local model that supports tool calls. Click the wrench beside **Message** to open **Tools and Images**. A network tool can send information outside your Mac. Use a separate chat for sensitive material and review the arguments before allowing each call.
+Choose a local model that supports tool calls. Click the wrench below **Message** to open **Tools and Images**. A network tool can send information outside your Mac. Use a separate chat for sensitive material and review the arguments before allowing each call.
 
 ## Try the calculator
 
@@ -20,8 +20,17 @@ Look for a calculation request followed by the result `7981`. A model can answer
 - **Web Search** lets a model propose searches. Check the query before allowing it.
 - **MCP** connects to external tools using the Model Context Protocol. Configure a trusted server and enable it for local tools.
 - **Skills** lets you review the instructions available to a model. Enable **Skills** in **Tools** to use them.
-- **Tasks** lets you enable scheduled messages. Ask the model to schedule a message in this chat, review the time and text, then approve it. Check **Tasks** to view or cancel it. Return to **This Mac** to receive messages that came due while you were away.
+- **Tasks** lists scheduled messages and local model runs. Choose **Cancel Task** to stop a schedule.
 - **Images** uses a local Stable Diffusion 2.1 Base or SDXL Turbo folder. Select the matching model, describe the image and choose **Choose Model Folder and Generate…**. Drag the result to Finder before closing the panel.
+
+## Schedule a local reply
+
+1. In **Tasks**, turn on **Allow scheduling tasks**. Keep **Use tools in this chat** on.
+2. Send `In five minutes, run a task once to suggest a short writing exercise about the ocean.` Ask for a fixed message instead if you want a reminder with exact wording.
+3. Review the time, repetition and instructions before you choose **Allow Once**. A model run uses memory and power when it starts.
+4. Return to **This Mac** to see the answer in the original chat. If you quit PicoOne or switch to a server, pending local tasks resume when you return.
+
+A run uses the most recent model in that chat. Keep the model installed. Write instructions that make sense on their own. The run has no chat history, document libraries or tools. A repeating run can see its own previous answer.
 
 ## Troubleshoot missing tool requests
 
