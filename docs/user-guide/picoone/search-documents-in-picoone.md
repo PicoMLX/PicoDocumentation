@@ -8,7 +8,7 @@ Use **This Mac** to search private documents. PicoOne extracts text with PicoDoc
 ## Try a single file
 
 1. Save a plain text file named `guide.txt` with the sentence `Use cobalt for the sign.`
-2. Open a local chat with a chat model selected. Click the folder button beside **Message** to open **Document Libraries**.
+2. Open a local chat with a chat model selected. Click the folder button below **Message** to open **Document Libraries**.
 3. Choose **Set Up Document Search** if prompted. The first setup downloads MiniLM, a separate model that helps find relevant passages.
 4. Choose **Import Files…**, select `guide.txt` and wait for indexing. Turn on that library under **Search in this chat**.
 5. Search for `cobalt` under **Preview passages**. Expand the numbered result. Click **Done** and ask `What color should the sign be? Cite the passage.`
@@ -16,6 +16,12 @@ Use **This Mac** to search private documents. PicoOne extracts text with PicoDoc
 ## Verify it worked
 
 Expand the numbered source below your question. Check that the excerpt contains the word `cobalt`. Compare the model’s answer with that text. Numbers identify the passages supplied for this question.
+
+## Attach documents to a question
+
+After setting up search, click the paperclip or press Command-O to import files. You can also drop files or a folder onto the local message field. PicoOne selects each new library for this chat. Wait for indexing before sending. Click the cross beside a source to deselect it. Its index stays in **Document Libraries**.
+
+The question uses the selected libraries. The saved chat keeps the excerpts that went with it. With document search active, the model cannot call tools for that question.
 
 ## Keep a folder up to date
 

@@ -10,11 +10,17 @@ Run a local chat on an Apple silicon Mac with PicoOne installed. If Pico AI Serv
 1. Open PicoOne and choose **Use This Mac**. If a chat is open, click the location at the bottom of the sidebar to change it.
 2. Open the model menu below the message field and select an installed model. If the list is empty, click **Choose a Model…**. Download a chat model in **Browse**, follow the transfer in **Downloads**, then click **Done**.
 3. Type `Suggest three short names for a blue sailboat.` Press Shift-Return and type `Use one word per name.` The second sentence should appear on a new line in the same message.
-4. Press Return or Command-Return to send both lines.
+4. Press Command-Return to send both lines. Return also sends by default.
 
 ## Verify it worked
 
 The answer appears under the model name. Click **New Chat**, then reopen the sailboat chat in the sidebar. The saved answer should reappear. You can search local chats by title or message text.
+
+## Organize conversations
+
+Choose **File → New Folder…**, enter a name and click **Save**. Control-click a chat in the sidebar and choose **Move to Folder**. Choose **No Folder** to move it back. **Pin** keeps a chat at the top of the sidebar. **Unpin** returns the chat to its folder.
+
+Deleting a folder keeps the chats. Deleting a chat removes its messages. On a server, these changes apply to your account across clients.
 
 ## Adjust the next reply
 
@@ -26,7 +32,27 @@ Open the model menu and choose **Generation Settings…**. Lower the temperature
 
 Leave the message field empty and select a model. Click **Regenerate** below the last answer, or **Retry** if no reply was saved. PicoOne sends the same question again. If the question had document excerpts, it uses the saved excerpts.
 
+To change a question, clear the message field and Control-click your earlier message. Choose **Edit in New Branch**, revise the question and send it. For a local question, check which document libraries are selected before sending. **Cancel Edit** leaves the original question intact.
+
 Open **Branches** in the toolbar to return to the previous answer. In server mode, the branch selection is saved on Pico AI Server.
+
+Unsent drafts stay in memory as you move between chats at one location. Save important text before quitting or changing locations.
+
+## Set keyboard and startup preferences
+
+Open **PicoOne → Settings…** with Command-Comma. In **General**, turn off **Send messages with Return** to use Return for a new line. Shift-Return always starts a new line. Command-Return always sends. The local reasoning preview appears only during a reply when the model provides it.
+
+| Action | Shortcut |
+| --- | --- |
+| New chat | Command-N |
+| New folder | Shift-Command-N |
+| Refresh chats and models | Command-R |
+| Locations and accounts | Shift-Command-L |
+| Manage local models | Shift-Command-M |
+| Document libraries | Shift-Command-D |
+| Tools and images | Shift-Command-T |
+| Attach documents locally | Command-O |
+| Stop a reply or cancel an edit | Escape |
 
 ## Troubleshoot a missing model
 

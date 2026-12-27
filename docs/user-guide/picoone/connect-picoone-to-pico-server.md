@@ -18,7 +18,11 @@ Open a saved WebUI conversation under the same account. In PicoOne, send `What w
 
 ## Switch locations
 
-Click your account at the bottom of the sidebar. **Forget Account** removes the saved login from Keychain. Chats remain on the server. Renaming or deleting a server chat changes it for other clients using that account. **Use This Mac** opens a separate history.
+Finish the current reply and send or clear your draft. Click the location at the bottom of the sidebar. Choose **This Mac**, a saved account or **Connect to Pico Server…**. Each location has its own history. A temporary connection leaves saved accounts intact.
+
+Choose **Locations and Accounts…** to see the saved addresses. Click the minus button beside one account and confirm **Forget** to remove its key from this Mac. Your chats stay on the server. Renaming or deleting a server chat changes it for other clients using the same account.
+
+In **PicoOne → Settings… → General**, turn off **Reopen the last location at launch** to start at the chooser.
 
 ## Troubleshoot missing chats
 
