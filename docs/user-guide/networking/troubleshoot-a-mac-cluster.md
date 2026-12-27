@@ -12,6 +12,7 @@ On either Mac, open **Settings → Connected Macs → Mac Cluster**. Choose **Re
 | The other Mac is missing, or pairing stops | [Find the other Mac](#find-the-other-mac) |
 | A connected pair is waiting for an address or can't connect | [Check the connection](#check-the-connection) |
 | The Macs run over Thunderbolt without RDMA | [Check RDMA](#check-rdma) |
+| You suspect a bad or miswired Thunderbolt cable, or support asks for a cable report | [Check the Thunderbolt cables](#check-the-thunderbolt-cables) |
 | The model won't copy, or the copies differ | [Finish the model copy](#finish-the-model-copy) |
 | No model is selected, preparation fails, or Pico is disconnecting | [Start the model](#start-the-model) |
 | The model is ready but a request fails | [Finish a request](#finish-a-request) |
@@ -48,6 +49,21 @@ A cluster can run over TCP without remote direct memory access (RDMA). If the mo
 2. Open **Set Up RDMA** on each Mac. Follow the steps Pico shows for enabling RDMA and configuring the connected port's own network service.
 3. Compare **IPv4 on link** and **IPv4 on port** in [Link details](#compare-the-two-macs). If only the bridge has an address, TCP may work while RDMA remains unavailable. An active RDMA port alone doesn't confirm that Pico used RDMA.
 4. If Pico highlights another socket with its own service, check that socket on the pictured Mac. After any change, check the link again and start the model on the host. Look for RDMA on the active connection.
+
+## Check the Thunderbolt cables
+
+**Thunderbolt Diagnostics** reads each Mac's Thunderbolt ports so you can confirm the cabling before you pair, or collect a report for a support request. On each Mac, open **Settings → Connected Macs → Mac Cluster → Thunderbolt Diagnostics**. The check works without pairing, without loading a model, and without changing Network settings. Click **Refresh** to take a new snapshot. A speed is the negotiated link rate; an active RDMA port can still be bridged or lack its own IPv4 address, so read the port details rather than the speed alone.
+
+### Compare the cabling on both Macs
+
+1. Enter the same **Comparison code** on both Macs. The code only pairs two snapshots for comparison; it never selects a connection or changes how many cables inference uses. Closing and reopening the panel creates a new code.
+2. Connect one cable and wait for the link to settle. On each Mac, click **Refresh**, then **Copy Diagnostic Report**. Save the two reports separately, labeled A and B.
+3. To compare a pair, put Mac B's report on Mac A's clipboard and click **Compare with Clipboard** on Mac A. A match requires both ends to report each other's hardware tags. Missing or conflicting tags can leave a working link unmatched, so check the matched port pairs against the physical cable.
+4. If you use more than one cable, repeat the capture with each cable connected, then swap the two plugs on one Mac and capture again. Keep inference idle while you change cables.
+
+### What the report contains
+
+The copied report is JSON. It includes the macOS and app build, port and interface numbers, link speeds, bridge and RDMA state, and the temporary hardware tags used for matching. Names, IP addresses, raw hardware IDs, and the comparison code stay out of the report, and Pico never uploads it. Share the labeled reports with support if asked, and leave out the comparison code.
 
 ## Finish the model copy
 
