@@ -3,14 +3,14 @@ title: Start a chat in PicoOne
 sidebar_position: 1
 ---
 
-Run a local chat on an Apple silicon Mac with PicoOne installed. You need an internet connection for the initial model download. If someone already runs Pico AI Server for you, you can [use their server](./connect-picoone-to-pico-server.md) without downloading a model.
+Run a local chat on an Apple silicon Mac with PicoOne installed. If Pico AI Server already downloaded a compatible model on this Mac, you can use it in PicoOne. You need an internet connection to download a new model. If someone already runs Pico AI Server for you, you can [use their server](./connect-picoone-to-pico-server.md) without downloading a model.
 
 ## Send your first message
 
 1. Open PicoOne and choose **Use This Mac**. If a chat is open, click the location at the bottom of the sidebar to change it.
-2. Click **Choose a Model…**. If a model is already selected, open its menu and choose **Manage Models…**.
-3. In **Browse**, download a chat model that fits your Mac. Follow the transfer in **Downloads**. Click **Done** and select the model from the toolbar.
-4. Type `Suggest three short names for a blue sailboat.` and press Command-Return.
+2. Open the model menu below the message field and select an installed model. If the list is empty, click **Choose a Model…**. Download a chat model in **Browse**, follow the transfer in **Downloads**, then click **Done**.
+3. Type `Suggest three short names for a blue sailboat.` Press Shift-Return and type `Use one word per name.` The second sentence should appear on a new line in the same message.
+4. Press Return or Command-Return to send both lines.
 
 ## Verify it worked
 
@@ -24,6 +24,10 @@ Open the model menu and choose **Generation Settings…**. Lower the temperature
 
 ## Troubleshoot a missing model
 
-Check **Downloads** for an unfinished transfer. Close the panel and choose **Refresh** from the model menu. An embedding model helps search documents and cannot answer a chat. If memory is tight, choose **Memory…** and unload an idle model. Its files stay on disk.
+PicoOne and Pico AI Server share model files by default. Your local chats stay in PicoOne. Open **Manage Models…** and check the folder at the bottom of **Browse**. The default folder is `~/Library/Group Containers/group.com.starlingprotocol.pico/PicoCore/models`.
+
+Wait for the download to finish, close the panel and choose **Refresh** from the model menu. The menu lists compatible MLX chat and vision models. An embedding model helps search documents and cannot answer a chat.
+
+If memory is tight, choose **Memory…** and unload an idle model. Its files stay on disk.
 
 Next, [search your documents](./search-documents-in-picoone.md) or [use local tools](./use-local-tools-in-picoone.md).
