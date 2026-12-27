@@ -14,7 +14,7 @@ Run a local chat on an Apple silicon Mac with PicoOne installed. If Pico AI Serv
 
 ## Verify it worked
 
-The answer appears under the model name. Click **New Chat**, then reopen the sailboat chat in the sidebar. The saved answer should reappear. You can search local chats by title or message text.
+The answer appears below your question. Click **Copy Markdown** to copy its source or **Reply Info** to see the model and available timing and token counts. Click **New Chat**, then reopen the sailboat chat in the sidebar. The saved answer should reappear. You can search local chats by title or message text.
 
 ## Organize conversations
 
@@ -24,9 +24,15 @@ Deleting a folder keeps the chats. Deleting a chat removes its messages. On a se
 
 ## Adjust the next reply
 
+Use **Reasoning** beside the model menu to choose an effort level. **Automatic** uses the model default. Available levels depend on the model. PicoOne remembers separate choices for **This Mac** and Pico AI Server.
+
 Open the model menu and choose **Generation Settings…**. Lower the temperature for more consistent wording. A longer context keeps more input available and uses more memory. The maximum output setting includes reasoning. Select another downloaded model to switch for the next reply.
 
-**Stop** keeps the text already shown. If a save fails, choose **Retry Save** to keep the reply or **Discard** to return to the saved history.
+## Queue a follow-up
+
+Type another question while an answer is streaming. **Stop** changes to **Send**. Send the question to queue it or press Escape to stop the current answer. Click the × beside a queued message to remove it. PicoOne sends the questions in order after each answer saves.
+
+With an empty message field, **Stop** keeps the text already shown. If you stop a reply or the connection fails, review any unsent questions in the message field before sending again. If a save fails, choose **Retry Save** to keep the reply or **Discard** to return to the saved history.
 
 ## Try another answer
 
@@ -50,7 +56,7 @@ Open **PicoOne → Settings…** with Command-Comma. In **General**, turn off **
 | Locations and accounts | Shift-Command-L |
 | Manage local models | Shift-Command-M |
 | Document libraries | Shift-Command-D |
-| Tools and images | Shift-Command-T |
+| Generate image | Shift-Command-T |
 | Attach documents locally | Command-O |
 | Stop a reply or cancel an edit | Escape |
 
