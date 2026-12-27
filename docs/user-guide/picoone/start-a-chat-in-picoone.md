@@ -22,6 +22,12 @@ Open the model menu and choose **Generation Settings…**. Lower the temperature
 
 **Stop** keeps the text already shown. If a save fails, choose **Retry Save** to keep the reply or **Discard** to return to the saved history.
 
+## Try another answer
+
+Leave the message field empty and select a model. Click **Regenerate** below the last answer, or **Retry** if no reply was saved. PicoOne sends the same question again. If the question had document excerpts, it uses the saved excerpts.
+
+Open **Branches** in the toolbar to return to the previous answer. In server mode, the branch selection is saved on Pico AI Server.
+
 ## Troubleshoot a missing model
 
 PicoOne and Pico AI Server share model files by default. Your local chats stay in PicoOne. Open **Manage Models…** and check the folder at the bottom of **Browse**. The default folder is `~/Library/Group Containers/group.com.starlingprotocol.pico/PicoCore/models`.
