@@ -3,13 +3,21 @@ title: About This Manual
 sidebar_position: 1
 ---
 
-Pico AI Server is a local AI server for macOS. It serves the WebUI at the root URL, exposes OpenAI-compatible and Ollama-compatible endpoints, adds an OpenResponses endpoint, and can share the service on your local network.
+Choose where you want to run the model and save the conversation.
 
-This manual is for three groups: the admin who runs Pico AI Server, the person who uses the WebUI, and the developer who connects a client. Start with the task you want to finish today, not at page one.
+| What you want to do | Where to start |
+| --- | --- |
+| Chat on a Mac with your own model and documents | [Start a chat in PicoOne](./picoone/start-a-chat-in-picoone.md) |
+| Continue a WebUI chat in a native Mac app | [Connect PicoOne to Pico Server](./picoone/connect-picoone-to-pico-server.md) |
+| Host models, manage accounts or serve an API | [Install and Run Pico AI Server](./getting-started/install-and-run-pico-ai-server.md) |
+
+PicoOne is a desktop app. In **Use This Mac**, it runs models and saves chats on your Mac without starting an HTTP server. In **Connect to Pico Server**, it uses the models and history of your server account. Switching locations leaves each history where it was.
+
+Pico AI Server hosts the WebUI, exposes OpenAI-compatible and Ollama-compatible endpoints, and can share the service on your local network.
 
 ## Check that the server is reachable
 
-Most pages in this manual assume Pico AI Server is running on the host Mac. Confirm that first:
+For server tasks, run this command on the host Mac. Skip this check for local PicoOne chats.
 
 ```bash
 curl -fsS http://127.0.0.1:7426/v1/models
@@ -21,14 +29,14 @@ Unless a page says otherwise, examples use `http://127.0.0.1:7426` and run on th
 
 ## How this manual is organized
 
-- **Getting Started** installs the app, walks through settings, and connects a first client.
+- **Getting Started with Pico AI Server** installs the app, walks through settings, and connects a first client.
 - **Networking & Sharing** covers LAN Mode, server addresses, and Bonjour discovery.
 - **WebUI** covers browser chat, passage highlights, [scheduled tasks](./webui/schedule-tasks-in-chat.md), and the [Dashboard](./webui/view-the-dashboard.md).
 - **MCP & Tools** covers built-in tools, account permissions, and [Pico Sandbox](./pico-sandbox.md).
 - **Documents** explains how to [index and search an account’s private folders](./documents/search-your-documents.md).
 - **Reference** documents the HTTP API surface, endpoint by endpoint.
 
-## Where to go next
+## Verify it worked
 
-- Want the shortest path to a working result? Read the [Quick Start Roadmap](./quick-start-roadmap.md).
+In PicoOne, send `Reply with the word ready.` and look for a reply under the selected model. For the server, check the model list above. See the [Quick Start Roadmap](./quick-start-roadmap.md) for the next task.
 - Only need the endpoint list? Open the [Endpoint Summary](../reference/endpoint-summary.md).

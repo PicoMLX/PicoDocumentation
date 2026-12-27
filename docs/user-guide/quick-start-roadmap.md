@@ -3,7 +3,7 @@ title: Quick Start Roadmap
 sidebar_position: 2
 ---
 
-Use this page when you want the shortest path to a working result. Pick one route, prove it works early, then come back for detail only if you need it.
+For the desktop app, [start a local chat](./picoone/start-a-chat-in-picoone.md) or [connect PicoOne to a server account](./picoone/connect-picoone-to-pico-server.md). The remaining steps cover hosting Pico AI Server and using its API.
 
 Pico AI Server uses port `7426` by default. Open the server's root URL for the browser chat.
 

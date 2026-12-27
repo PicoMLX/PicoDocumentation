@@ -9,7 +9,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Getting Started',
+      label: 'PicoOne',
+      items: [
+        'user-guide/picoone/start-a-chat-in-picoone',
+        'user-guide/picoone/connect-picoone-to-pico-server',
+        'user-guide/picoone/search-documents-in-picoone',
+        'user-guide/picoone/use-local-tools-in-picoone',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Getting Started with Pico AI Server',
       items: [
         'user-guide/getting-started/install-and-run-pico-ai-server',
         'user-guide/getting-started/configure-settings',
