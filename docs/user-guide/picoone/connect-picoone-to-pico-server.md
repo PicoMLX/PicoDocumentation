@@ -28,4 +28,4 @@ In **PicoOne → Settings… → General**, turn off **Reopen the last location 
 
 - If the server does not appear, enter its address manually and check [Bonjour discovery](../networking/bonjour-discovery.md).
 - If the sidebar is empty, verify your account and confirm the WebUI saved the chat on the server. Browser-only chats stay in that browser.
-- If a connection drops, wait for the account to reconnect. Refresh the chat before repeating a message. A new request starts a new answer.
+- If a connection drops, wait for the account to reconnect or click **Reconnect Now**. PicoOne also checks for changes when you return to its window. Refresh the chat before repeating a message. A new request starts a new answer.

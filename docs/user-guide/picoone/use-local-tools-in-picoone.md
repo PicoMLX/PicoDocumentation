@@ -7,13 +7,15 @@ Choose a local model that supports tool calls. Open **PicoOne → Settings… �
 
 ## Try the calculator
 
-1. Check that **Use tools on This Mac** and **Calculator** are on. Leave document libraries unselected. Document search disables tools for that question.
+1. Check that **Use tools on This Mac** and **Calculator** are on. Remove attached files and deselect document libraries. Document search disables tools for that question.
 2. Return to your chat and send `Use the calculator tool to multiply 347 by 23.`
 3. Check the proposed calculation and click **Allow Once**. Choose **Decline** if the request differs from what you intended.
 
 ## Verify it worked
 
-Open **Reply Info** below the answer and look for **calculate** under **Tools used**. Check the result `7981`. A model can answer on its own. A correct answer alone does not show that it used the calculator.
+Watch **calculate** move from **Awaiting approval** to **Running**. Open **Reply Info** below the answer and check that **calculate** shows **Completed**. Check the result `7981`. A model can answer on its own. A correct answer alone does not show that it used the calculator.
+
+If the call failed or stopped, check the tool’s settings and connection. Check for any changes the tool already made before retrying. **Regenerate** starts a new answer and can request the same action again. **Declined** means you chose to skip the call.
 
 ## Choose other tools
 
@@ -21,7 +23,7 @@ Open **Reply Info** below the answer and look for **calculate** under **Tools us
 - **MCP** connects to external tools using the Model Context Protocol. Configure a trusted server and enable it for local tools.
 - **Skills** lets you review the instructions available to a model. Enable **Skills** in **Tools** to use them.
 - **Tasks** lists scheduled messages and local model runs. Choose **Cancel Task** to stop a schedule.
-- Click **Generate Image** below the message field to use a local Stable Diffusion 2.1 Base or SDXL Turbo folder. Select the matching model, describe the image and choose **Choose Model Folder and Generate…**. Drag the result to Finder before closing the panel.
+- Click **+** below the message field and choose **Generate Image…** to use a local Stable Diffusion 2.1 Base or SDXL Turbo folder. Select the matching model, describe the image and choose **Choose Model Folder and Generate…**. Drag the result to Finder before closing the panel.
 
 ## Schedule a local reply
 

@@ -24,7 +24,7 @@ Deleting a folder keeps the chats. Deleting a chat removes its messages. On a se
 
 ## Adjust the next reply
 
-Use **Reasoning** beside the model menu to choose an effort level. **Automatic** uses the model default. Available levels depend on the model. PicoOne remembers separate choices for **This Mac** and Pico AI Server.
+Use **Reasoning** beside the model menu to choose an effort level. **Automatic** uses the model default. Available levels depend on the model. **Reply Info** shows the requested setting. For a local answer, it also shows whether a reasoning preview arrived. A model can reason without returning a preview. PicoOne remembers separate choices for **This Mac** and Pico AI Server.
 
 Open the model menu and choose **Generation Settings…**. Lower the temperature for more consistent wording. A longer context keeps more input available and uses more memory. The maximum output setting includes reasoning. Select another downloaded model to switch for the next reply.
 
@@ -57,7 +57,7 @@ Open **PicoOne → Settings…** with Command-Comma. In **General**, turn off **
 | Manage local models | Shift-Command-M |
 | Document libraries | Shift-Command-D |
 | Generate image | Shift-Command-T |
-| Attach documents locally | Command-O |
+| Add files to a message | Command-O |
 | Stop a reply or cancel an edit | Escape |
 
 ## Troubleshoot a missing model
