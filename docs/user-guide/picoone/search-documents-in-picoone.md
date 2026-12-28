@@ -5,13 +5,20 @@ sidebar_position: 3
 
 ## Add files to a message
 
+In a server chat, sending shares filenames and selected text with the server shown above the message field. The original files stay on your Mac. Choose **This Mac** to keep the chat local.
+
 1. Click **+** below **Message** and choose **Add Files…**. You can also press Command-O or drag files onto the message field.
-2. Click a filename above your draft to preview its extracted text. Click the cross beside any file to remove it.
-3. Type a question and send it. Expand a numbered source below your question to read the extracted text.
+2. Type your question. Include a distinctive name or phrase from the document to help PicoOne find relevant passages.
+3. Click a filename above your draft to preview the text for this question. Changing the question can change the selection. Click the cross beside a file to remove it.
+4. Send the question. Click a numbered source below the answer to compare it with the saved passage.
 
-PicoOne uses PicoDocs on your Mac to read Word, Excel, PowerPoint, Pages, Numbers and Keynote files, PDFs, EPUB books and plain text. Use modern Office files such as DOCX and XLSX. Save iWork documents as single files. You can attach up to five files, each up to 16 MB, with 32 KB of extracted text in total. For longer documents, use a local library.
+PicoOne uses PicoDocs on your Mac to read Word, Excel, PowerPoint, Pages, Numbers and Keynote files, PDFs, EPUB books and plain text. Use modern Office files such as DOCX and XLSX. Save iWork documents as single files.
 
-In **This Mac**, the text stays in the local chat. In a server chat, sending shares filenames and extracted text with the server shown above the message field. The original files stay on your Mac. The model gets the text for that question and its retries. Attach the file again to use it in a later question. Tools are off for document questions.
+Attach up to 10 files of up to 32 MB each. PicoOne can extract up to 8 MB of text in total. When the text exceeds 32 KB, PicoOne selects up to 32 KB across the files. A summary can miss details outside those passages. For repeated searches of the full document, use a local library.
+
+## Ask a follow-up
+
+**Using previous passages** means the next question uses the saved excerpts on this branch. A selected library runs a fresh search instead. To ask about another part of a long file, attach it again and preview the new selection. To leave the saved passages out, click the cross beside **Using previous passages**. Tools stay off while the question includes passages.
 
 ## Search a local library
 
@@ -27,7 +34,7 @@ Use **This Mac** to search private documents. PicoOne stores the search index on
 
 Expand the numbered source below your question. Check that the excerpt contains the word `cobalt`. Compare the model’s answer with that text. Numbers identify the passages supplied for this question.
 
-Click the cross beside a library to stop using it in this chat. Its index stays in **Document Libraries**. The saved question keeps its excerpts.
+Click the cross beside a library to stop searching it. Its index stays in **Document Libraries**. To also leave out the last saved excerpts, dismiss **Using previous passages**.
 
 ## Keep a folder up to date
 
