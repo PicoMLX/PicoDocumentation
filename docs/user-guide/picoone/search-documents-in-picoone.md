@@ -20,6 +20,10 @@ Attach up to 10 files of up to 32 MB each. PicoOne can extract up to 8 MB of tex
 
 **Using previous passages** means the next question uses the saved excerpts on this branch. A selected library runs a fresh search instead. To ask about another part of a long file, attach it again and preview the new selection. To leave the saved passages out, click the cross beside **Using previous passages**. Tools stay off while the question includes passages.
 
+When you queue a question during a reply, PicoOne remembers your source choice. A selected library runs a search for the queued question when its turn starts. Check the numbered passages under that question before relying on the answer.
+
+**Regenerate** reuses the saved passages for the question. A long attachment from WebUI can exceed the 32 KB limit. Open the numbered sources under the new answer to see which text PicoOne used.
+
 ## Search a local library
 
 Use **This Mac** to search private documents. PicoOne stores the search index on your Mac. For documents on Pico AI Server, see [Search Your Documents](../documents/search-your-documents.md).

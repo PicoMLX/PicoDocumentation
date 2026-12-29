@@ -8,8 +8,8 @@ Run a local chat on an Apple silicon Mac with PicoOne installed. If Pico AI Serv
 ## Send your first message
 
 1. Open PicoOne and choose **Use This Mac**. If a chat is open, click the location at the bottom of the sidebar to change it.
-2. Open the model menu below the message field and select an installed model. If the list is empty, click **Choose a Model…**. Download a chat model in **Browse**, follow the transfer in **Downloads**, then click **Done**.
-3. Type `Suggest three short names for a blue sailboat.` Press Shift-Return and type `Use one word per name.` The second sentence should appear on a new line in the same message.
+2. Open the model menu below the message field and select an installed model. If another app just downloaded a model, click **Refresh Models** on the empty chat screen. If the list stays empty, click **Choose a Model…**. Download a chat model in **Browse**, follow the transfer in **Downloads**, then click **Done**.
+3. In a new chat, click **Try a Prompt**. PicoOne fills in `Suggest three short names for a blue sailboat.` and waits for you to send it. Press Shift-Return and type `Use one word per name.` The second sentence should appear on a new line in the same message.
 4. Press Command-Return to send both lines. Return also sends by default.
 
 ## Verify it worked
@@ -32,7 +32,7 @@ Scroll up to read an earlier part of a long answer. Click **Jump to Latest** to 
 
 ## Queue a follow-up
 
-Type another question while an answer is streaming. **Stop** changes to **Send**. Send the question to queue it or press Escape to stop the current answer. Click the × beside a queued message to remove it. PicoOne sends the questions in order after each answer saves.
+Type another question while an answer is streaming. You can change the model or reasoning level for the next answer while the current one finishes. **Stop** changes to **Send**. Send the question to queue it or press Escape to stop the current answer. Click the × beside a queued message to remove it. PicoOne sends the questions in order after each answer saves.
 
 With an empty message field, **Stop** keeps the text already shown. If you stop a reply or the connection fails, review any unsent questions in the message field before sending again. If a save fails, choose **Retry Save** to keep the reply or **Discard** to return to the saved history.
 
