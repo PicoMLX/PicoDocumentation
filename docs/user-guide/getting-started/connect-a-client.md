@@ -19,6 +19,12 @@ Pico AI Server must be running. For another device on your LAN, Pico must allow 
    Replace `SERVER` with the host name or IP address. Use the port shown in **Settings → Advanced → Network** if it differs from the default.
 3. If sign-in is required, enter your account's API key in the client. In the native app, an administrator can find keys under **Settings → Server → People**. Pico accepts either `Authorization: Bearer YOUR_API_KEY` or `X-API-Key: YOUR_API_KEY` on API requests. [Accounts and Tool Permissions](../accounts-and-tool-permissions.md)
 
+## Find a setup guide in Web Chat
+
+If you are unsure what to paste where, open **Settings → Apps** in [Pico Web Chat](../webui/open-web-chat-and-launch-client-apps.md). Pico keeps a searchable directory of common OpenAI-compatible apps — OpenCode, Hermes Agent, OpenClaw, AnythingLLM, Cline, Zed, Raycast, and Obsidian Copilot — plus a generic entry for any other OpenAI-compatible app. Each guide fills in this server's address and your selected model, tells you where the app keeps its settings, and offers a copy-paste configuration where the app supports one.
+
+A copied configuration never contains your API key. Where the app needs one, the guide points to where you enter it yourself (for example, a `PICO_API_KEY` environment variable). Apps can also read the same directory over the API; see [Client app directory](../../reference/endpoint-summary.md#client-app-directory).
+
 ## Verify it worked
 
 List the models before you send a chat request. Replace `SERVER` with the host name or IP address and `YOUR_API_KEY` with the key for your account. If sign-in isn't required, leave out the `-H` argument.
