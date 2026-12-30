@@ -127,6 +127,15 @@ To add one, click **Add Connector…**. Pick an app or online service from the l
 - **Pico Sandbox** (macOS). This optional companion runs commands in a Linux virtual machine. See [Connect Pico Sandbox](./pico-sandbox.md).
 - **Xcode** needs macOS 26 or later and Xcode 26.3 or later selected with `xcode-select`. Open Xcode and **Pico MCP Bridge** on the server Mac, then select **Xcode** under **Add Connector…** and save the connection. The preset allows read-only tools, asks before builds and tests, and leaves the rest **Off**. In updater-enabled builds, choose **Check for Updates…** from the bridge’s menu bar item. See the [Pico MCP Bridge setup guide](https://github.com/PicoMLX/PicoXcodeBridge#install).
 
+### Connectors after an update
+
+Pico AI Server stores its connectors privately, so no other Pico app can read or change them — including their custom headers, folder bookmarks, and trust decisions. After you update Pico AI Server, open **Settings → Tools** and check the **Connectors** section:
+
+- If every connection you expect is listed, there's nothing to do.
+- If a connection is missing, choose **Add Connector…** to set it up again.
+
+An earlier version may have shared connectors with other Pico apps through storage all of them could reach. To keep each app's permissions to itself, Pico AI Server leaves those older shared connections in place and doesn't import them automatically, so set up any you still need as new connectors.
+
 ## Privacy and LAN access
 
 Some tools reveal information about your machine. The **System Info** tool, for example, participates in the LAN-access privacy warning: if you expose Pico AI Server over your local network, enabling it lets connecting clients learn details about your host.
