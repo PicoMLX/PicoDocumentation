@@ -44,6 +44,7 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET`, `DELETE` | `/v1/files/{id}` | Files | Retrieve or delete a file; `/{id}/content` returns its bytes |
 | `GET`, `POST` | `/v1/vector_stores` | Vector Stores | List or [create vector stores](./retrieval/files-and-vector-stores-api.md) (document-storage accounts only) |
 | `GET`, `POST`, `DELETE` | `/v1/vector_stores/{id}` | Vector Stores | Retrieve, delete, or (with `/files`, `/search`) manage and search a store |
+| `GET` | `/v1/pico/apps` | Pico | Lists [client app setup guides](#client-app-directory) for OpenAI-compatible apps |
 | `GET` | `/v1/pico/me` | Pico | Returns the [current signed-in account](#current-account) profile, or `204` when no human account applies |
 | `GET`, `POST` | `/v1/pico/recording_notice` | Pico | Reads or acknowledges the current [recording notice](#recording-notice) |
 | `GET`, `POST`, `DELETE` | `/mcp` | MCP | [Streamable HTTP](#mcp) with stateless requests and legacy sessions |
@@ -89,6 +90,48 @@ Pico pushes the notification only over a stream the client has opened:
 - A **stateless client** receives it after opening a subscription with `subscriptions/listen` and `notifications.toolsListChanged`. The stateless notification carries a subscription identifier.
 
 A stateless client that sends each request independently without opening such a stream still sees `listChanged: true` at `initialize`, but receives no push; it should re-list tools when it needs the current set. Pico uses the official Model Context Protocol Swift SDK 1.0.0.
+
+## Client app directory
+
+`GET /v1/pico/apps` returns setup guides for OpenAI-compatible clients and MCP connectors. Pico Web Chat uses it to build the searchable list under **Settings → Apps**, and any client can read the same directory. The request takes no parameters and uses the normal Pico API credentials. When sign-in is required, send an API key; when it isn't, call it without one.
+
+```bash
+curl http://127.0.0.1:7426/v1/pico/apps \
+  -H "Authorization: Bearer $PICO_API_KEY"
+```
+
+The response lists one guide per supported app. This example shows only the Raycast entry. The server omits optional fields when they have no value.
+
+```json
+{
+  "accounts": true,
+  "apps": [
+    {
+      "name": "Raycast",
+      "instructions": "In Raycast Pro, open Settings → AI → Models & Providers → Reveal Providers Config. Merge this entry into providers.yaml.",
+      "configuration": "providers:\n  - id: pico\n    name: Pico\n    base_url: \"__PICO_URL__\"\n    api_keys:\n      pico:\n    models:\n      - id: \"__PICO_MODEL__\"\n        name: \"__PICO_MODEL__\"",
+      "key_hint": "Save the file, then click Add API Key beside Pico in Raycast and paste your own key."
+    }
+  ]
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `accounts` | boolean | Whether the request authenticated as a human account. When `true`, the guides reference a per-person API key; when `false`, they describe a local, keyless setup |
+| `apps` | array | One guide per supported client app |
+| `apps[].name` | string | The app's display name |
+| `apps[].instructions` | string | Where to paste the configuration in that app |
+| `apps[].note` | optional string | An extra tip for that app, when one applies |
+| `apps[].configuration` | optional string | A configuration snippet for apps that accept one |
+| `apps[].key_hint` | optional string | How to configure the key or environment variable for this app |
+| `apps[].endpoint` | optional string | MCP connector address, such as `http://127.0.0.1:4747/mcp` for Fil |
+
+The directory covers OpenCode, Hermes Agent, OpenClaw, AnythingLLM, Cline, Zed, Raycast, and Obsidian Copilot, plus a generic **Other OpenAI-compatible app** entry.
+
+Fil connects in the other direction. Pico Server calls Fil over MCP using a key you create in Fil. The Fil guide includes `endpoint` and omits `configuration` and `key_hint`.
+
+A `configuration` snippet uses the placeholders `__PICO_URL__` and `__PICO_MODEL__`. Web Chat replaces them with the server's address and the selected model before showing the guide; a direct caller substitutes its own base URL and model ID. A snippet never contains your API key: at most it references an environment variable such as `PICO_API_KEY`, so a configuration is safe to copy, share, or check into a file. Responses set `Cache-Control: no-store`.
 
 ## Current account
 
