@@ -10,12 +10,13 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
 ## Start the server
 
 1. Launch Pico AI Server and click `Set up Pico`.
-   On **How would you like to start?**, choose **Run AI on one Mac** and click `Set up this Mac` — choose a cluster option instead if you're pairing two Macs. The next step, **About this Mac**, rates your Mac's chip, memory, and storage and recommends a model. Click `Download` to get it (the button shows the total size), `Skip` to continue without it, or `Show all models…` to pick a different one. See [Download Models During Setup](./download-models-during-setup.md).
-2. On **Who can use Pico?**, click `Create your account…`, or click `Continue without accounts…` and choose `Only This Mac` or `Allow Network Access`.
-   The setup wizard lets you create a personal account or continue without accounts, and it explains the difference between local-only and network access. If you create an account, enter your first name; a last name is optional.
-   The first account you create becomes an **administrator**. You can change account roles later in **Settings**.
-3. Invite other people (optional).
-   During setup you can prepare invitations for several people at once. Pico creates a separate, personalized invitation for each person as an email draft; if a draft fails, you can retry it.
+   On **How will you use this Mac?**, choose a role. Under **Set up a new server**, pick **Run Pico on this Mac** for a single Mac (recommended — your team can still connect from a browser), or **Run Pico on two Macs** to combine two Macs' memory for a larger model. Under **Extend an existing server**, **Join as the second Mac** adds a worker to an existing server and **Add a document server** indexes and searches files for one; both two-Mac roles require Thunderbolt 5 on both Macs (see [Set Up a Mac Cluster](../networking/set-up-a-mac-cluster.md)).
+   For a single Mac, choose **Run Pico on this Mac**. The next step, **Choose your AI.**, rates your Mac's chip, memory, and storage and recommends a model. Click `Download` to get it (the button shows the total size), `Skip` to continue without it, or `Show all models…` to pick a different one. See [Download Models During Setup](./download-models-during-setup.md).
+2. On the **Access** step (**Create your account.**), enter your **First name** and **Email** — both required — and an optional **Last name**. The email address is also used when you invite people. This account lives on your server, with no cloud account required, and the first one you create becomes an **administrator**. You can change account roles later in **Settings**.
+   To run without accounts, click `Skip account setup…` and confirm **Only this Mac (recommended)** or **Anyone on my local network** in the **Continue without accounts?** dialog. The **Allow other devices to connect** toggle decides whether people can sign in from other devices on your local network.
+3. Invite your team (optional).
+   When you allow other devices to connect — or pair two Macs — setup adds an **Invite your team.** step. Pico opens a separate email draft for each person you add; you review and send them in your mail app, and can retry any draft that fails to open.
+   If you set up accounts, setup then shows a **Put your knowledge to work.** step for document libraries you can search in chat. See [Search Your Documents](../documents/search-your-documents.md).
 4. On the Ready page, set `Open Pico at login` and, with network access, `Keep This Mac Awake`, then click `Start Server`.
    Once the server is running with these settings, an Apple silicon Mac on macOS 26 shows a `Faster text generation` tip noting that some models generate text faster on macOS Golden Gate, with an `Open Software Update…` link. The upgrade is optional — you can finish setup without it.
 5. Click `Open Web UI`.

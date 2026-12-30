@@ -10,7 +10,7 @@ Who may connect is set in **Settings → Server**, under **Allow Access For**; t
 
 ## Require people to sign in
 
-The setup wizard requires sign-in when you create your account; it stays off only if you chose **Continue without accounts…**. With it off, Pico does not ask for credentials.
+The setup wizard requires sign-in when you create your account; it stays off only if you clicked **Skip account setup…** during setup and continued without accounts. With it off, Pico does not ask for credentials.
 
 1. Open **Settings → Server** in Pico AI Server.
 2. Under **Allow Access For**, choose **Only People You Invite**.
