@@ -28,6 +28,8 @@ Use **Reasoning** beside the model menu to choose an effort level. **Automatic**
 
 Open the model menu and choose **Generation Settings…**. Lower the temperature for more consistent wording. A longer context keeps more input available and uses more memory. The maximum output setting includes reasoning. Select another downloaded model to switch for the next reply.
 
+Scroll up to read an earlier part of a long answer. Click **Jump to Latest** to return to the end.
+
 ## Queue a follow-up
 
 Type another question while an answer is streaming. **Stop** changes to **Send**. Send the question to queue it or press Escape to stop the current answer. Click the × beside a queued message to remove it. PicoOne sends the questions in order after each answer saves.

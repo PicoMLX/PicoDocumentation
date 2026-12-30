@@ -16,6 +16,14 @@ Continue a WebUI conversation on your Mac. Ask the server administrator for a pe
 
 Open a saved WebUI conversation under the same account. In PicoOne, send `What was my previous question?` and wait for the reply to finish. Reopen the conversation in the WebUI and check for the new question and answer.
 
+## Check server tools
+
+1. Click the location at the bottom of the sidebar and choose **Server Tool Permissions…**. Some tools appear only in a saved chat.
+2. Check the account and server address. Tools marked **Automatic** can run without another prompt. For **Ask each time**, check the arguments before choosing **Allow Once** or **Decline**.
+3. If the calculator is available, open a chat without document passages and send `Use the calculator tool to multiply 347 by 23.` Check **Reply Info** for the call and compare the answer with 7,981.
+
+The server controls which tools your account can use. To turn off tools for future server messages, open **PicoOne → Settings… → Tools** and turn off **Use Pico Server tools**. If PicoOne cannot read the tool list, it sends the question without tools.
+
 ## Switch locations
 
 Finish the current reply and send or clear your draft. Click the location at the bottom of the sidebar. Choose **This Mac**, a saved account or **Connect to Pico Server…**. Each location has its own history. A temporary connection leaves saved accounts intact.

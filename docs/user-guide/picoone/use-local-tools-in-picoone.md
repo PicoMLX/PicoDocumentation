@@ -7,7 +7,7 @@ Choose a local model that supports tool calls. Open **PicoOne → Settings… �
 
 ## Try the calculator
 
-1. Check that **Use tools on This Mac** and **Calculator** are on. Remove attached files and deselect document libraries. Document search disables tools for that question.
+1. Check that **Use tools on This Mac** and **Calculator** are on. Remove attached files, deselect document libraries and dismiss **Using previous passages** if it appears. Document search disables tools for that question.
 2. Return to your chat and send `Use the calculator tool to multiply 347 by 23.`
 3. Check the proposed calculation and click **Allow Once**. Choose **Decline** if the request differs from what you intended.
 
