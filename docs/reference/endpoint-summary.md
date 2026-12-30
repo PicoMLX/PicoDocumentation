@@ -93,14 +93,14 @@ A stateless client that sends each request independently without opening such a 
 
 ## Client app directory
 
-`GET /v1/pico/apps` returns ready-to-paste setup guides for connecting OpenAI-compatible client apps to this server. Pico Web Chat uses it to build the searchable list under **Settings → Apps**, and any client can read the same directory. The request takes no parameters and uses the normal Pico API credentials. When sign-in is required, send an API key; when it isn't, call it without one.
+`GET /v1/pico/apps` returns setup guides for OpenAI-compatible clients and MCP connectors. Pico Web Chat uses it to build the searchable list under **Settings → Apps**, and any client can read the same directory. The request takes no parameters and uses the normal Pico API credentials. When sign-in is required, send an API key; when it isn't, call it without one.
 
 ```bash
 curl http://127.0.0.1:7426/v1/pico/apps \
   -H "Authorization: Bearer $PICO_API_KEY"
 ```
 
-The response lists one guide per supported app:
+The response lists one guide per supported app. This example shows only the Raycast entry. The server omits optional fields when they have no value.
 
 ```json
 {
@@ -109,8 +109,7 @@ The response lists one guide per supported app:
     {
       "name": "Raycast",
       "instructions": "In Raycast Pro, open Settings → AI → Models & Providers → Reveal Providers Config. Merge this entry into providers.yaml.",
-      "note": null,
-      "configuration": "providers:\n  - id: pico\n    name: Pico\n    base_url: \"__PICO_URL__\"\n    ...",
+      "configuration": "providers:\n  - id: pico\n    name: Pico\n    base_url: \"__PICO_URL__\"\n    api_keys:\n      pico:\n    models:\n      - id: \"__PICO_MODEL__\"\n        name: \"__PICO_MODEL__\"",
       "key_hint": "Save the file, then click Add API Key beside Pico in Raycast and paste your own key."
     }
   ]
@@ -123,11 +122,14 @@ The response lists one guide per supported app:
 | `apps` | array | One guide per supported client app |
 | `apps[].name` | string | The app's display name |
 | `apps[].instructions` | string | Where to paste the configuration in that app |
-| `apps[].note` | string or null | An extra tip for that app, when one applies |
-| `apps[].configuration` | string or null | A copy-paste configuration snippet, or `null` for apps you configure entirely in their own settings form |
-| `apps[].key_hint` | string or null | How to supply your API key for that app, when a key is needed |
+| `apps[].note` | optional string | An extra tip for that app, when one applies |
+| `apps[].configuration` | optional string | A configuration snippet for apps that accept one |
+| `apps[].key_hint` | optional string | How to configure the key or environment variable for this app |
+| `apps[].endpoint` | optional string | MCP connector address, such as `http://127.0.0.1:4747/mcp` for Fil |
 
 The directory covers OpenCode, Hermes Agent, OpenClaw, AnythingLLM, Cline, Zed, Raycast, and Obsidian Copilot, plus a generic **Other OpenAI-compatible app** entry.
+
+Fil connects in the other direction. Pico Server calls Fil over MCP using a key you create in Fil. The Fil guide includes `endpoint` and omits `configuration` and `key_hint`.
 
 A `configuration` snippet uses the placeholders `__PICO_URL__` and `__PICO_MODEL__`. Web Chat replaces them with the server's address and the selected model before showing the guide; a direct caller substitutes its own base URL and model ID. A snippet never contains your API key: at most it references an environment variable such as `PICO_API_KEY`, so a configuration is safe to copy, share, or check into a file. Responses set `Cache-Control: no-store`.
 
