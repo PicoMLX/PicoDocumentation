@@ -130,6 +130,29 @@ curl http://127.0.0.1:7426/v1/responses \
   }'
 ```
 
+## Video input
+
+Send video the same way, with an `input_video` content part whose `video_url` is a video URL reachable by the server or a base64-encoded data URL. Use a model that can read video; a model that cannot process the attachment fails the request rather than answering without it. The `video_url` can be a string, as below, or an object with a `url` field.
+
+Replace `VIDEO_MODEL_NAME` with an available video-capable model and `VIDEO_URL` with the video URL or a data URL such as `data:video/mp4;base64,BASE64_BYTES`.
+
+```bash
+curl http://127.0.0.1:7426/v1/responses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "VIDEO_MODEL_NAME",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {"type": "input_text", "text": "What happens in this video?"},
+          {"type": "input_video", "video_url": "VIDEO_URL"}
+        ]
+      }
+    ]
+  }'
+```
+
 ## Pico tools over MCP
 
 A Responses client can let the model use Pico AI Server's own tools — the built-in tools and any connected MCP servers' tools — by opting in. Without the opt-in, a Responses request is offered only tools that need no approval, and no tool items appear in the output.
