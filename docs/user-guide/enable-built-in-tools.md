@@ -95,6 +95,25 @@ The model calls the System Info tool and answers with your machine's model, chip
 - The reply names your actual Mac model, chip, and RAM — not a generic or made-up machine.
 - With the **System Info** tool turned **off**, the same question can no longer be answered from live host data.
 
+## Generate images
+
+The **Image Generation** tool lets a tool-capable model create a picture from a description with `generate_image`. It is off until you load an image model, because it needs one to run.
+
+1. Open **Settings → Tools** and find **Image Generation**.
+2. Download and load an image model, such as **DreamLite**, as the pane describes.
+3. In a chat, ask for an image — for example, "Generate a picture of a red teapot." The finished picture appears in the reply.
+
+When a signed-in person generates an image in a saved chat, Pico also copies the picture into that account's **Gallery**, where it survives deleting the chat. See [Manage Your Files](./webui/manage-your-files.md#keep-a-generated-image-in-your-gallery).
+
+### Generate on a paired Mac
+
+If you have paired a second Mac as a [Document Server](./getting-started/configure-settings.md), that Mac can run image generation for you, which keeps the image model's memory off your main Mac. Both Macs opt in:
+
+1. On the Document Server, download and load the image model, and turn on **Allow the paired Mac to generate images** under **Settings → Tools → Image Generation**.
+2. On the main Mac, choose **Generate images on → Document Server** and wait for **Ready**. Use **Refresh** if the other Mac finished loading later.
+
+The main Mac keeps the chat, approvals, and your private Gallery; only the rendering runs on the paired Mac. The first supported model is DreamLite. Selecting the Document Server, or choosing **Refresh**, asks the paired Mac to load its copy of the model, and copies it over the paired connection when it is missing. Either Mac can cancel the copy while it runs.
+
 ## Share tools with connected apps
 
 A tool's switch controls its availability in chat and to MCP clients at `/mcp`. The tools a caller can actually use depend on their role and the request. For example, scheduling tools require a stored chat.

@@ -38,6 +38,9 @@ Use this page to choose a Pico AI Server endpoint and check its authentication a
 | `GET`, `POST` | `/v1/conversation_groups` | Conversations | List or create sidebar groups |
 | `POST`, `DELETE` | `/v1/conversation_groups/{id}` | Conversations | Rename or delete a group |
 | `GET` | `/v1/conversation_events` | Conversations | Server-Sent change notices |
+| `GET`, `POST` | `/v1/conversations/{id}/sharing` | Conversations | Read or set a chat's [readers and link](./conversations/conversations-api.md#sharing) (owner only) |
+| `GET` | `/v1/pico/shared_chats` | Conversations | List [chats shared with the caller](./conversations/conversations-api.md#sharing), and `/{id}` to read one |
+| `GET` | `/v1/pico/share_links/{token}` | Conversations | Read a [shared chat by link](./conversations/conversations-api.md#read-a-chat-by-link) without an account (with `/events`, `/files/{id}/content`) |
 | `GET` | `/v1/scheduled_tasks` | Scheduled Tasks | Lists the caller's [scheduled tasks](./scheduled-tasks-api.md) (user accounts only) |
 | `DELETE` | `/v1/scheduled_tasks/{id}` | Scheduled Tasks | Cancels one scheduled task (user accounts only) |
 | `GET`, `POST` | `/v1/files` | Files | List or [upload files](./retrieval/files-and-vector-stores-api.md) (document-storage accounts only) |

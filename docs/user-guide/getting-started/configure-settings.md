@@ -25,11 +25,12 @@ There is no **Apply** button. A server change takes effect immediately, and rest
 ## What each pane controls
 
 - **Server** — Whether the server is on, its **Address**, who may reach it (**Allow access for**), the **People** who can sign in, **Web Chat**, **Open at Login**, and whether the Mac stays awake. Problems appear here, each with the button that fixes it. See [Choose who can reach Pico](#choose-who-can-reach-pico).
-- **Models** — The **Default model**, model **Memory** (loading and unloading), **Responses** (the default **Instructions** and **Maximum length**), and **Storage & Accounts** (where models are kept, LM Studio, and Hugging Face). **Browse Models…** opens the model browser in its own window.
+- **Models** — The **Default model**, model **Memory** (loading and unloading), **Responses** (the default **Instructions** and **Maximum length**), and **Storage & Accounts** (where models are kept, LM Studio, and Hugging Face). **Browse Models…** opens the model browser in its own window, and **Manage Engines** jumps to the **Engines** pane.
+- **Engines** — The engines that run your models: built-in **MLX**, the **EngineRouter** companion connection, and any **external engines** it provides. The **Default model** row sits at the top, and each engine's model folders are configured here. See [Choose an engine](#choose-an-engine).
 - **Tools** — **Connectors** (the external MCP servers Pico connects to), the built-in tools grouped by what they reach, **Who Can Use Connectors**, and **Allowed actions** by role. See [Enable Built-in Tools](../enable-built-in-tools.md).
 - **Documents** — **Document Search** on this Mac, the **Shared Libraries** people can search together, and each person's **Personal Folders**. See [Search Your Documents](../documents/search-your-documents.md).
 - **Connected Macs** — **Mac Cluster** (run larger models across two Macs), the **Document Server** another Mac provides, and whether **this Mac** offers itself as a document server.
-- **Advanced** — Settings most people never need: the **Network** options (**Name**, **Port**, **Discoverable on the network**, CORS, and **Require sign-in on this Mac**), the **Engine** that runs chat models and automatic tool selection, and **Request History**.
+- **Advanced** — Settings most people never need: the **Network** options (**Name**, **Port**, **Discoverable on the network**, CORS, and **Require sign-in on this Mac**), tool selection, and **Request History**.
 
 ## Choose who can reach Pico
 
@@ -51,18 +52,21 @@ The server's **Address** appears here while the server is running. Use **Copy Ad
 
 On a [Mac Cluster](../networking/set-up-a-mac-cluster.md), choosing a compatible model on the host selects it on both Macs. If the default and cluster selection differ, choose **Use on Both Macs** when available. Loading or unloading a model through the API leaves the saved default unchanged.
 
-## Choose the engine
+## Choose an engine
 
-The **Engine** runs chat models. MLX is built in; EngineRouter can provide additional engines.
+An **engine** runs your models. **Built-in MLX** runs the models you download in Pico. The **EngineRouter** companion app can add external engines that run models from their own folders, so an external model needs no catalog entry or copy in Pico's library.
 
-1. Open **Settings → Advanced**. In the **Models** section, choose the **Engine**.
-2. Open **Settings → Models** and check which models appear under **Default model**. The engine menu in **Browse Models…** only filters the catalog.
+Engines live in **Settings → Engines**, directly below **Models** in the sidebar. There is no single global engine choice any more — you pick which models each engine runs, and the **Default model** row decides what new chats and model-free API requests use.
 
-If an engine is missing, check the EngineRouter row in **Settings → Advanced**:
+1. Open **Settings → Engines**. **Available** lists built-in MLX and, under **EngineRouter**, each external engine your companion build provides.
+2. At the top, the **Default model** row shows the selected model and its engine. Its picker shares its selection and Mac Cluster behavior with the one in **Settings → Models**.
+3. Expand an external engine to see the models in its folder. Use its configuration button — **Choose Folder…**, **Configure…**, or **Restore Access…** — to set or repair the model folder or its linked cache in EngineRouter.
+4. Open **Settings → Models** to see external models listed beside your downloaded MLX models.
+
+If an external engine is missing, check the **EngineRouter** section in **Settings → Engines**:
 
 - **Connected.** After installing a different EngineRouter build, let active requests finish and click **Reconnect** to refresh the list.
-- **Can't be found.** Pico can temporarily use MLX for compatible models. Click **Use MLX** to keep that choice, or **Try Again** to reconnect when offered.
-- **(not available).** Check that your installed EngineRouter build provides the engine, or choose another engine from the menu.
+- EngineRouter is **not installed or won't connect.** Choose **Download EngineRouter…** to open its GitHub Releases page, download a build, and install it. External engines stay unavailable until the companion connects, while built-in MLX keeps working as an offline default.
 
 ## Choose what Request History records
 
