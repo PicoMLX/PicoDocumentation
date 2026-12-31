@@ -52,7 +52,7 @@ A reader gets only what people and the assistant said, plus the files shown with
 
 - **Left out:** your private reasoning, raw tool output, and system or synthetic prompts. A reply step that only called tools, with no visible text, does not appear.
 - **Citations:** web-source citations stay, because they point at public pages. Citations of your own documents are removed, so a reader never learns a private filename.
-- **Attached files:** a file shown in a visible message can be opened, but it is never cached by the reader's browser, so stopping the share stops the file too.
+- **Attached files:** a file shown in a visible message can be opened. Pico asks the reader's browser not to cache it, and stopping the share blocks any further request for it. What revocation can't do is pull back a copy a reader already downloaded — as with any file you hand someone, what they have already saved or seen, they keep.
 
 ## Verify it worked
 

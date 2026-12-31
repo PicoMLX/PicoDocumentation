@@ -371,7 +371,7 @@ curl http://127.0.0.1:7426/v1/pico/shared_chats \
 
 `GET /v1/pico/shared_chats/{conversation_id}` returns one chat shared with the caller, messages included. A chat the caller may not read answers `404`, like a missing one.
 
-The route `GET /v1/pico/shared_chats/{conversation_id}/files/{file_id}/content` returns the bytes of a file shown in a visible message of that chat. A file not shown in a visible message answers `404`. These bytes carry `Cache-Control: private, no-store`, so the browser never keeps them after the share ends.
+The route `GET /v1/pico/shared_chats/{conversation_id}/files/{file_id}/content` returns the bytes of a file shown in a visible message of that chat. A file not shown in a visible message answers `404`. These bytes carry `Cache-Control: private, no-store`, so a reader's browser is asked not to cache them, and once the share ends the server stops serving them. Revocation blocks later requests but cannot retract a copy a reader already downloaded.
 
 ### Read a chat by link
 
