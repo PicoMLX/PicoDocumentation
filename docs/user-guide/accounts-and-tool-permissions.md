@@ -33,6 +33,26 @@ Choosing **Anyone on the Same Network** is the moment that exposes your machine,
 
 Choose **Allow Anyone** to proceed, or cancel to keep sign-in on. When no tools or MCP servers are enabled, the message leaves out the part about tools.
 
+## Remove a person
+
+To remove an account, open **Settings → Server → People**, open the person's details, and choose **Delete Person…**. Pico asks you to confirm in an alert that names the person and offers a single checkbox, **Also delete files and workspaces**, unchecked each time you open it:
+
+- Leave the box unchecked to remove only the account. The confirmation button reads **Delete Person**, and the person's files are retained on the Mac under their original account ID.
+- Check the box to remove the account **and** its files. The button changes to **Delete Person and Files**.
+
+Deleting files covers that account's Pico-managed personal folder — including its Images gallery — and all of its session workspaces. It does not touch shared folders, external document libraries, or other people's accounts. Cancel is the default button, so pressing Return or Escape by reflex keeps the account.
+
+Pico removes the account from the conversation store first; if that step fails, nothing is deleted and the person keeps their access and files. You cannot delete the last administrator.
+
+## Allow or forbid links to shared chats
+
+People can [share a saved chat](./webui/share-a-chat.md) read-only. Sharing with named accounts is always available, but the link that lets someone read a chat **without** signing in is yours to allow:
+
+1. Open **Settings → Server** and open the **ⓘ** on **Web Chat**.
+2. Turn **Allow links to shared chats** on or off. It ships on.
+
+The footer explains the stakes: *Anyone on your network who has the link can read the chat without signing in.* Turning it off ends any links that are already open — a reader on a link loses access at once — while chats shared with named accounts keep working.
+
 ## Open the Dashboard from another device
 
 With accounts enabled, each person can open **Dashboard** in Web Chat and use their account key to view the live **Overview**. Administrators can also see request history and activity, export recorded requests, and run benchmarks. [View the Dashboard](./webui/view-the-dashboard.md) explains how local access works.

@@ -54,6 +54,8 @@ const sidebars: SidebarsConfig = {
         'user-guide/webui/open-web-chat-and-launch-client-apps',
         'user-guide/webui/schedule-tasks-in-chat',
         'user-guide/webui/work-across-chats',
+        'user-guide/webui/share-a-chat',
+        'user-guide/webui/manage-your-files',
       ],
     },
     {

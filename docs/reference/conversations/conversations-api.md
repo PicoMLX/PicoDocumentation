@@ -6,7 +6,7 @@ sidebar_position: 4
 ## Summary
 The Conversations API stores chats on the server so that a client — including the web chat bundled with Pico AI Server — can save, list, branch, and reopen conversations. It follows OpenAI's [Conversations API](https://platform.openai.com/docs/api-reference/conversations) and adds Pico fields for the web UI's chats, sidebar groups, and a change-notice stream.
 
-Chats are stored per account, so these routes work **only when user accounts are enabled** (sign-in required, under **Settings → Server → Allow access for**). When sign-in isn't required, every route answers `501 Not Implemented`.
+Chats are stored per account, so these routes work **only when user accounts are enabled** (sign-in required, under **Settings → Server → Allow access for**). When sign-in isn't required, every route answers `501 Not Implemented` — except the no-account [share-link routes](#read-a-chat-by-link), which answer `404` so they never reveal whether a token exists.
 
 ## Endpoints
 
@@ -27,6 +27,11 @@ Chats are stored per account, so these routes work **only when user accounts are
 | `POST` | `/v1/conversation_groups/{group_id}` | Rename a group |
 | `DELETE` | `/v1/conversation_groups/{group_id}` | Delete a group (its chats stay, ungrouped) |
 | `GET` | `/v1/conversation_events` | Stream change notices (Server-Sent Events) |
+| `GET` | `/v1/conversations/{conversation_id}/sharing` | Read who may read a chat (owner only) |
+| `POST` | `/v1/conversations/{conversation_id}/sharing` | Set the readers and the link (owner only) |
+| `GET` | `/v1/pico/shared_chats` | List chats shared with the caller, and who reads the caller's own |
+| `GET` | `/v1/pico/shared_chats/{conversation_id}` | Read a chat shared with the caller |
+| `GET` | `/v1/pico/share_links/{token}` | Read a chat by its link, without an account |
 
 ## Authentication
 
@@ -293,6 +298,129 @@ data: {"origin_client_id":"window-1","conversation_id":"0b9f3c2a-1d4e-4a6b-8c7d-
 
 Every route that saves a change publishes to the account's open streams. To let a client skip the notices its own writes cause, send a window identifier in the `X-Pico-Client-Id` request header on write requests; the matching notice echoes it as `origin_client_id` (otherwise `null`).
 
+## Sharing
+
+An owner can share a saved chat read-only, with named accounts on the server, with a token link that needs no account, or both. Sharing is live: a reader always reads the owner's current chat, and revoking access takes effect at once. Every sharing response carries `Cache-Control: private, no-store`.
+
+### Read a chat's sharing
+
+`GET /v1/conversations/{conversation_id}/sharing` returns the people who may read the chat and who could be given access. Only the owner may call it.
+
+```bash
+curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/sharing \
+  -H "Authorization: Bearer $PICO_API_KEY"
+```
+
+```json
+{
+  "people": [
+    { "id": "u_ada", "name": "Ada Lovelace", "email": "ada@example.com", "has_access": true }
+  ],
+  "link_token": "7f3c…",
+  "links_allowed": true,
+  "lan_url": "http://192.168.1.20:7426"
+}
+```
+
+- `people` lists the human accounts, other than the owner and the built-in default account, that can be granted access. `has_access` says whether each one can read the chat now. When available, `email` helps distinguish people with the same name.
+- `link_token` contains the current share token. The server omits this field when the chat has no link.
+- `links_allowed` reflects the administrator's **Allow links to shared chats** setting. When it is `false`, an existing `link_token` opens nothing.
+- `lan_url` gives the server’s base address on the local network. The server includes it when LAN access is enabled and it can determine the address, even if the chat has no link.
+
+When `links_allowed` is `true` and `link_token` is present, Web Chat builds the reader’s link. For a chat shared from the server Mac, it uses `lan_url` when available. With Web Chat at the server root, the example above gives `http://192.168.1.20:7426/#/shared/7f3c…`. The example shortens the token for display.
+
+### Set the readers and the link
+
+`POST /v1/conversations/{conversation_id}/sharing` updates sharing. An omitted field is left as it is.
+
+```bash
+curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d/sharing \
+  -H "Authorization: Bearer $PICO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "viewer_ids": ["u_ada"], "link": true }'
+```
+
+- `viewer_ids` replaces the whole set of accounts that may read the chat. Send `[]` to remove everyone.
+- `link` turns the token link on or off. Turning it off, or replacing it, breaks the old token immediately.
+- Requesting `link: true` while the administrator has turned links off answers `403 share_links_off`.
+
+The response is the same object as the read above. People who gained or lost access, and the owner's other windows, are told through the [change-event stream](#change-events) so their lists update.
+
+### List the caller's shared chats
+
+`GET /v1/pico/shared_chats` returns the chats others share with the caller, without their messages, and a summary of who can read the caller's own chats.
+
+```bash
+curl http://127.0.0.1:7426/v1/pico/shared_chats \
+  -H "Authorization: Bearer $PICO_API_KEY"
+```
+
+```json
+{
+  "data": [
+    { "id": "…", "name": "Launch plan", "owner_name": "Ada Lovelace", "last_modified_ms": 1743180000000 }
+  ],
+  "shared_by_me": [
+    { "id": "…", "people": [{ "id": "u_ada", "name": "Ada Lovelace" }], "has_link": true }
+  ]
+}
+```
+
+- `data` holds one [shared-chat summary](#the-shared-chat-object) per chat. The list omits `messages`.
+- `shared_by_me` summarizes the caller's own shared chats. `has_link` is `true` only while links are allowed and a link is on. A chat with no readers and no live link is omitted.
+
+### Read a shared chat
+
+`GET /v1/pico/shared_chats/{conversation_id}` returns one chat shared with the caller, messages included. A chat the caller may not read answers `404`, like a missing one.
+
+The route `GET /v1/pico/shared_chats/{conversation_id}/files/{file_id}/content` returns the bytes of a file shown in a visible message of that chat. A file not shown in a visible message answers `404`. These bytes carry `Cache-Control: private, no-store`, so a reader's browser is asked not to cache them, and once the share ends the server stops serving them. Revocation blocks later requests but cannot retract a copy a reader already downloaded.
+
+### Read a chat by link
+
+These routes work without an account, so each checks the token itself. They run only while user accounts are enabled **and** the administrator allows links; otherwise, and for any wrong or turned-off token, they answer the same `404` with the message `This link doesn't work anymore.`
+
+Set `PICO_SHARE_TOKEN` to the full `link_token` value from the sharing response. Anyone with this token can read the shared chat while the link is active.
+
+```bash
+curl "http://127.0.0.1:7426/v1/pico/share_links/$PICO_SHARE_TOKEN"
+```
+
+- `GET /v1/pico/share_links/{token}` returns the [shared-chat object](#the-shared-chat-object) with its messages.
+- `GET /v1/pico/share_links/{token}/events` streams `shared_chat.changed` Server-Sent events whenever the chat should be read again, and ends when the link is turned off. A link that already has too many live readers answers `429 too_many_readers`.
+- `GET /v1/pico/share_links/{token}/files/{file_id}/content` returns a file shown in a visible message, with `Cache-Control: private, no-store`.
+
+### The shared-chat object
+
+A shared chat is assembled field by field, so nothing the owner adds to an item reaches a reader unless it is listed here.
+
+```json
+{
+  "id": "0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d",
+  "name": "Launch plan",
+  "owner_name": "Ada Lovelace",
+  "last_modified_ms": 1743180000000,
+  "messages": [
+    {
+      "id": "…",
+      "role": "assistant",
+      "text": "Here is the plan…",
+      "timestamp_ms": 1743180000000,
+      "annotations": [],
+      "attachments": [],
+      "files": [
+        { "id": "…", "name": "diagram.png", "mime_type": "image/png", "bytes": 20480 }
+      ]
+    }
+  ]
+}
+```
+
+- The server omits `messages` from list responses. Reading one chat returns a `messages` array. A reply step that only called tools, with no visible text, no attachments, and no files, is dropped.
+- `text`, `role`, and `timestamp_ms` come from the user and assistant messages. Private reasoning, raw tool output, and system or synthetic prompts are never included.
+- `annotations` keeps only `url_citation` entries — web sources. A citation of the owner's documents is removed so a reader never learns a private filename.
+- `attachments` keeps only the kinds a person attaches (`IMAGE`, `TEXT`, `PDF`, `AUDIO`, `VIDEO`, and `context`).
+- `files` lists the files shown with a message; fetch each through the shared-chat or link file route above.
+
 ## Errors
 
 Errors use OpenAI's envelope, `{"error": {"message", "type", "param", "code"}}`. A `stale_version` error also carries a top-level `current` with the record as it stands now.
@@ -305,10 +433,12 @@ Errors use OpenAI's envelope, `{"error": {"message", "type", "param", "code"}}`.
 | `400` | `invalid_parent` | An item's `parent_id` is not a valid parent |
 | `401` | `invalid_api_key` | Missing or invalid token |
 | `403` | `permission_denied` | The account can't own chats (not a person) |
+| `403` | `share_links_off` | A link was requested while the administrator has links to shared chats turned off |
 | `404` | `not_found` | No such record for this account |
 | `409` | `id_exists` | The `id` is already in use |
 | `409` | `stale_version` | `if_version` did not match |
 | `409` | `has_children` | Deleting an item with children without `cascade=true` |
+| `429` | `too_many_readers` | A share link already has the maximum number of live readers |
 | `501` | — | User accounts are off, so conversations aren't stored |
 
 ## Edge cases
