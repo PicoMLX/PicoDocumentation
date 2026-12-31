@@ -316,16 +316,18 @@ curl http://127.0.0.1:7426/v1/conversations/0b9f3c2a-1d4e-4a6b-8c7d-2e1f0a9b8c7d
   "people": [
     { "id": "u_ada", "name": "Ada Lovelace", "email": "ada@example.com", "has_access": true }
   ],
-  "link_token": "s_7f3c…",
+  "link_token": "7f3c…",
   "links_allowed": true,
-  "lan_url": "http://192.168.1.20:7426/#/shared/s_7f3c…"
+  "lan_url": "http://192.168.1.20:7426"
 }
 ```
 
-- `people` lists the human accounts, other than the owner and the built-in default account, that can be granted access. `has_access` says whether each one can read the chat now. `email` is present only to tell two people with the same name apart.
-- `link_token` is the current link's token, or `null` when no link is on.
+- `people` lists the human accounts, other than the owner and the built-in default account, that can be granted access. `has_access` says whether each one can read the chat now. When available, `email` helps distinguish people with the same name.
+- `link_token` contains the current share token. The server omits this field when the chat has no link.
 - `links_allowed` reflects the administrator's **Allow links to shared chats** setting. When it is `false`, an existing `link_token` opens nothing.
-- `lan_url` is a ready-made link address for other devices, present when a link is on and the server allows LAN access.
+- `lan_url` gives the server’s base address on the local network. The server includes it when LAN access is enabled and it can determine the address, even if the chat has no link.
+
+When `links_allowed` is `true` and `link_token` is present, Web Chat builds the reader’s link. For a chat shared from the server Mac, it uses `lan_url` when available. With Web Chat at the server root, the example above gives `http://192.168.1.20:7426/#/shared/7f3c…`. The example shortens the token for display.
 
 ### Set the readers and the link
 
@@ -356,7 +358,7 @@ curl http://127.0.0.1:7426/v1/pico/shared_chats \
 ```json
 {
   "data": [
-    { "id": "…", "name": "Launch plan", "owner_name": "Ada Lovelace", "last_modified_ms": 1743180000000, "messages": null }
+    { "id": "…", "name": "Launch plan", "owner_name": "Ada Lovelace", "last_modified_ms": 1743180000000 }
   ],
   "shared_by_me": [
     { "id": "…", "people": [{ "id": "u_ada", "name": "Ada Lovelace" }], "has_link": true }
@@ -364,7 +366,7 @@ curl http://127.0.0.1:7426/v1/pico/shared_chats \
 }
 ```
 
-- `data` holds a [shared-chat object](#the-shared-chat-object) per chat, with `messages` as `null` because this is a listing.
+- `data` holds one [shared-chat summary](#the-shared-chat-object) per chat. The list omits `messages`.
 - `shared_by_me` summarizes the caller's own shared chats. `has_link` is `true` only while links are allowed and a link is on. A chat with no readers and no live link is omitted.
 
 ### Read a shared chat
@@ -377,8 +379,10 @@ The route `GET /v1/pico/shared_chats/{conversation_id}/files/{file_id}/content` 
 
 These routes work without an account, so each checks the token itself. They run only while user accounts are enabled **and** the administrator allows links; otherwise, and for any wrong or turned-off token, they answer the same `404` with the message `This link doesn't work anymore.`
 
+Set `PICO_SHARE_TOKEN` to the full `link_token` value from the sharing response. Anyone with this token can read the shared chat while the link is active.
+
 ```bash
-curl http://127.0.0.1:7426/v1/pico/share_links/s_7f3c… 
+curl "http://127.0.0.1:7426/v1/pico/share_links/$PICO_SHARE_TOKEN"
 ```
 
 - `GET /v1/pico/share_links/{token}` returns the [shared-chat object](#the-shared-chat-object) with its messages.
@@ -411,7 +415,7 @@ A shared chat is assembled field by field, so nothing the owner adds to an item 
 }
 ```
 
-- `messages` is `null` in a listing and an array when a single chat is read. A reply step that only called tools, with no visible text, no attachments, and no files, is dropped.
+- The server omits `messages` from list responses. Reading one chat returns a `messages` array. A reply step that only called tools, with no visible text, no attachments, and no files, is dropped.
 - `text`, `role`, and `timestamp_ms` come from the user and assistant messages. Private reasoning, raw tool output, and system or synthetic prompts are never included.
 - `annotations` keeps only `url_citation` entries — web sources. A citation of the owner's documents is removed so a reader never learns a private filename.
 - `attachments` keeps only the kinds a person attaches (`IMAGE`, `TEXT`, `PDF`, `AUDIO`, `VIDEO`, and `context`).
