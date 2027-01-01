@@ -17,6 +17,16 @@ Pico AI Server downloads models onto your Mac. The first-run flow offers a recom
 
 ColBERT is registered as an embedding model used for tool retrieval, so it is not offered as a chat default.
 
+## Turn on local image generation (optional)
+
+The **Choose your AI.** step can also offer **Generate images locally**, an on-device image model.
+
+1. The option is unchecked by default and shows the download size and a license note, such as **DreamLite · Noncommercial use only**. It appears only for an image model this Mac can load, and only when that model is not already installed or downloading.
+2. Leave it unchecked to skip image generation, or check it to download the image model with the rest of your selection.
+3. Pico loads the image model automatically after its download finishes. Skipping the option or canceling the download never loads a model. The Ready screen shows loading status and offers a retry if loading fails.
+
+Local image generation needs user accounts, so set those up during setup if you plan to use it. You can add or change the image model later in **Settings → Tools**; the image model is never used as the chat default. DreamLite is the default image model, and FLUX.2 Klein is an alternative that needs about 7.3 GB to download plus a 6.7 GB compiled cache. See [Enable Built-in Tools](../enable-built-in-tools.md#generate-images).
+
 ## Watch and manage downloads
 
 When a download starts — during setup or later from Settings — a compact Downloads window opens in the upper-right corner and shows each model's progress.

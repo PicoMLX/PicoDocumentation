@@ -108,6 +108,7 @@ You can send a message, get a response, and find the conversation again in the s
 ## Next steps
 
 - [Schedule Tasks in Chat](./schedule-tasks-in-chat.md)
+- [Talk with Live Voice](./talk-with-live-voice.md)
 - [View the Dashboard](./view-the-dashboard.md)
 - [Preview Rich Content in Chat](./preview-rich-content.md)
 - [Open Pico Web Chat](./open-web-chat-and-launch-client-apps.md)

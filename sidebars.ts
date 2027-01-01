@@ -38,6 +38,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'user-guide/networking/lan-sharing-basics',
         'user-guide/networking/hostnames-ip-addresses-and-what-to-copy',
+        'user-guide/networking/use-https',
         'user-guide/networking/bonjour-discovery',
         'user-guide/networking/mac-cluster',
         'user-guide/networking/set-up-a-mac-cluster',
@@ -56,6 +57,8 @@ const sidebars: SidebarsConfig = {
         'user-guide/webui/work-across-chats',
         'user-guide/webui/share-a-chat',
         'user-guide/webui/manage-your-files',
+        'user-guide/webui/talk-with-live-voice',
+        'user-guide/webui/format-documents-with-a-paired-mac',
       ],
     },
     {
