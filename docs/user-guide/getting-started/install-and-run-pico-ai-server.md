@@ -16,7 +16,7 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
    To run without accounts, click `Skip account setup…` and confirm **Only this Mac (recommended)** or **Anyone on my local network** in the **Continue without accounts?** dialog. The **Allow other devices to connect** toggle decides whether people can sign in from other devices on your local network.
 3. Invite your team (optional).
    When you allow other devices to connect — or pair two Macs — setup adds an **Invite your team.** step. Pico opens a separate email draft for each person you add; you review and send them in your mail app, and can retry any draft that fails to open.
-   If you set up accounts, setup then shows a **Put your knowledge to work.** step for document libraries you can search in chat. See [Search Your Documents](../documents/search-your-documents.md).
+   If you set up accounts, setup then shows a **Put your knowledge to work.** step. Pick or drop one folder on this Mac or a mounted network drive, then review who can search it — by default only you, or **Selected people**, **Administrators**, or **Everyone signed in**. If a paired Mac will process the files, setup shows the destination and asks for your consent before sending them. Choose **Set up later** to leave document search off. The same step also offers **Connect** buttons for apps such as Pages, Numbers, and Keynote, with the rest in a searchable directory. See [Search Your Documents](../documents/search-your-documents.md).
 4. On the Ready page, set `Open Pico at login` and, with network access, `Keep This Mac Awake`, then click `Start Server`.
    Once the server is running with these settings, an Apple silicon Mac on macOS 26 shows a `Faster text generation` tip noting that some models generate text faster on macOS Golden Gate, with an `Open Software Update…` link. The upgrade is optional — you can finish setup without it.
 5. Click `Open Web UI`.
@@ -30,6 +30,10 @@ Pico AI Server is a macOS app for Apple Silicon Macs — it runs models with MLX
    When the server is running, it shows the status, a `Start` or `Stop` button, and an IP-based server address with a copy button. Check **Models in Memory** for resident models and their [inference activity](../monitoring/monitor-inference-activity.md).
    While the server is starting up or shutting down, the status reads `Starting…` or `Stopping…` and the `Start`/`Stop` button is disabled until the transition finishes.
    The menu extra also has a `Memory` section with a usage bar and legend. The legend breaks memory into `Apps` (everything other than the models), `Inactive` (inactive pages macOS can reclaim), `MLX` (memory the loaded models are actively using), `Cache` (reclaimable MLX memory, which the system can free under pressure), and `Free`, alongside a memory `Pressure` indicator. Use the `GB` / `%` button to switch the legend between gigabytes and percentages.
+
+## Run setup again later
+
+To reopen the first-run flow after initial setup, choose **Help → Setup Assistant…** in Pico AI Server. The command always appears below **Pico Server Help**. If the setup window is already open, choosing it again brings that window to the front. You can also hold Option over **Settings…** in the menu extra to switch it to **Set Up Pico…**.
 
 ## Verify it worked
 

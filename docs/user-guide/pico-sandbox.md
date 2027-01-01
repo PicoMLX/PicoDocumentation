@@ -24,6 +24,16 @@ Use Pico Sandbox to read /etc/os-release. Quote the PRETTY_NAME line from the fi
 
 Look for a sandbox file-read call in the conversation. Its result should identify Ubuntu 24.04. The file comes from the Linux guest on the server Mac.
 
+## Edit a private Fil workspace
+
+When the connected Pico Sandbox advertises Fil, Pico offers two more tools, `fil` and `fil_open`, so a chat model can build and edit a private workspace canvas. Each account's canvas lives on that account's own sandbox disk and is private to it, the same way sandbox files are. The canvas content stays out of debug response previews.
+
+- Pico adds `fil` and `fil_open` with the **Ask First** permission when the companion first advertises them. It upgrades the saved preset once and keeps any explicit administrator choices, including tools you turned off.
+- The first Fil call may take longer while the companion installs its workspace support. Later calls are quicker.
+- The older standalone Fil connector, which uses an agent key instead of a per-account sandbox canvas, still works. Choose the per-account sandbox canvas when you want each person's workspace kept private on the server Mac.
+
+An older Pico Sandbox build that does not advertise Fil exposes only its existing tools. Update the companion to offer Fil.
+
 ## Manage internet access and disk space
 
 In the **Pico Sandbox** menu, open **Settings…**. Under **Internet access**, **Allowed hosts only** lets you list one host per line. **Any public website** permits public sites. **Off** disables guest internet access. Changes apply to the next connection. The sandbox can reach ports 80 and 443 on permitted public hosts. It cannot reach the Mac or other devices on your LAN.

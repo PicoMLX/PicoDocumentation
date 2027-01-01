@@ -7,6 +7,8 @@ LAN Mode is controlled by the **Allow access for** setting in **Settings → Ser
 
 The default port is `7426`. A client on another device needs a routed path to the host Mac — same Wi-Fi or wired LAN is the simple case.
 
+By default Pico serves plain HTTP, so anyone who can observe the LAN could read chats, files, and API keys. To encrypt the traffic and let clients verify the server, [turn on HTTPS](./use-https.md).
+
 ## Turn on LAN sharing
 
 1. Open **Settings → Server**.
@@ -40,4 +42,5 @@ Expect `HTTP/1.1 200 OK`. This check works when sign-in is required. To list mod
 
 - [Accounts and Tool Permissions](../accounts-and-tool-permissions.md)
 - [Hostnames, IP Addresses, and What to Copy](./hostnames-ip-addresses-and-what-to-copy.md)
+- [Use HTTPS](./use-https.md)
 - [Bonjour Discovery](./bonjour-discovery.md)

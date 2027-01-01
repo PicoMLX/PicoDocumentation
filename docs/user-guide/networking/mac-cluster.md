@@ -16,6 +16,7 @@ An administrator can [set up a Mac Cluster](./set-up-a-mac-cluster.md) in **Sett
 - The member forwards `Authorization` and `X-API-Key` to the host. The host applies its own sign-in settings and accounts. The member handles browser origin and connection headers locally.
 - Streamed responses stay streamed. A client can receive tokens through the member as the host generates them.
 - The member keeps advertising itself over Bonjour. Dashboard and cluster model file requests stay on the Mac that receives them.
+- You can run the cluster over HTTPS. Turn on **Use HTTPS** on each Mac and keep the same scheme on both, or forwarding stops. The member refuses requests while the host or the secure route is unavailable. See [Use HTTPS](./use-https.md).
 - For image prompts, select a vision-capable model on the host. The host encodes each image once and both Macs run the model. Clients can check for image support in `GET /props` or `POST /api/show`. A cluster also accepts video when the selected model can read video; a model that reads only images or only text refuses a video by name. Audio attachments are not supported in cluster mode.
 
 ## Verify it worked
@@ -59,4 +60,5 @@ Read the response body to see which server reported the error. The host can also
 
 - [Troubleshoot a Mac Cluster](./troubleshoot-a-mac-cluster.md)
 - [End the cluster](./set-up-a-mac-cluster.md#end-the-cluster) to serve each Mac's own models again.
+- [Use HTTPS](./use-https.md)
 - [Connect a Client](../getting-started/connect-a-client.md)
