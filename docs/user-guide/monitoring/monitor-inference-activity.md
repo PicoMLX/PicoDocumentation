@@ -32,6 +32,16 @@ Beneath a busy model, Pico shows a details block. The first line identifies the 
 
 Batching depends on the model's architecture and the request. Compatible vision models can batch text and image requests. Video requests use a single stream.
 
+### Streaming experts from SSD
+
+Some models have more expert weights than fit in memory. On a supported build, Pico keeps such a model loaded by reading its experts from SSD instead of holding them all in memory, reserving the fixed weights and a cache sized to the memory available. When a model's live container is reading experts this way, Pico adds a secondary **Streaming from SSD** line beneath that model.
+
+The line reflects what the running container is doing, not a setting you chose:
+
+- It appears only while a busy model streams its experts. A model whose experts fit in memory does not show it.
+- Offloading only a model's n-gram tables does not count as expert streaming, so a model using those alone does not show the line.
+- A model's aliases and backends share one row, so the line appears once per model. Idle readers and active models that are not streaming do not show it.
+
 ### Per-request stats
 
 Under the mode summary, each active request running in a batch can show a stat line:

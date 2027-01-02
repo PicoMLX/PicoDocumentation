@@ -21,7 +21,7 @@ Web Chat uses the account already connected in that browser. See [Accounts and T
 
 ## Inspect activity
 
-1. Open **Overview** while a chat request is running. Compare generation speed, prompt processing, and concurrency on the live timeline.
+1. Open **Overview** while a chat request is running. Four live readings sit across the top: **Decode** and **Active requests** above the decode chart, and **Prefill** and **Context** above an equally sized prefill chart. Each reading shows the peak and average for the time window you select. The two charts share a time cursor and use independent scales, so you can compare decode and prefill trends side by side. Secondary charts move under **Additional trends**, while the model details and the live data table stay in view. On the web, you can move between the linked charts with the keyboard.
 2. With full access, open **History** to compare usage and outcomes over a longer period. Open **Activity** to inspect an individual request's model, timing, and token counts.
 3. To save recorded request metadata, set the filters under **History** or **Activity**, choose CSV or JSONL, and select **Export**. An export includes up to 10,000 matching records. Narrow the date range if the export reports that it reached the limit.
 
